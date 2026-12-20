@@ -162,3 +162,7 @@ EXAMPLE: The Payments team owns 12 services. A new Must (encryption with custome
 - [Cloud Exceptions Process](../04-aws-cloud-enforcement/exceptions-process.md)
 - [Detective Guardrails and Findings SLAs](../04-aws-cloud-enforcement/detective-guardrails.md)
 - [Preventive Guardrails (SCPs and IAM)](../04-aws-cloud-enforcement/preventive-guardrails.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

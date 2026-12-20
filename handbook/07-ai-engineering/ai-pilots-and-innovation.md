@@ -140,3 +140,7 @@ EXAMPLE: AI-assisted pull request pre-review pilot.
 - [Architecture Committee](../08-operating-rhythm-and-metrics/architecture-committee.md)
 - [Technology Radar](../06-architecture-governance/technology-radar.md)
 - [How to Propose a Change](../how-to-propose-a-change.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

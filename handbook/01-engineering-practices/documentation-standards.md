@@ -142,3 +142,7 @@ A team wants to move a queue consumer from EC2 to Lambda. They write a four-page
 - [Template: Design Document (Narrative)](../09-templates/design-document-template.md)
 - [Template: ADR](../09-templates/adr-template.md)
 - [API Design](../02-system-design/api-design.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

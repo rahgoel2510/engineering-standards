@@ -192,3 +192,7 @@ Revisit trigger: more than 40 cells, or routing layer incidents above 2 per quar
 - [Standards Lifecycle and Exceptions](standards-lifecycle-and-exceptions.md)
 - [Documentation Standards](../01-engineering-practices/documentation-standards.md)
 - [Template: ADR](../09-templates/adr-template.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

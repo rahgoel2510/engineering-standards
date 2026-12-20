@@ -280,3 +280,7 @@ True exactly-once delivery to a human is impossible; the design target is at-lea
 - [Event-Driven Architecture and CQRS](../02-system-design/event-driven-and-cqrs.md)
 - [Reference: Rate Limiter](rate-limiter.md)
 - [Security Engineering](../01-engineering-practices/security-engineering.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

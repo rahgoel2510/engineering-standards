@@ -174,3 +174,7 @@ Choices: API Gateway HTTP API with a JWT authorizer fronts a Lambda (arm64) that
 - [Capacity Planning and Cost](../03-scaling-and-reliability/capacity-planning-and-cost.md)
 - [Technology Radar](../06-architecture-governance/technology-radar.md)
 - [Security and Network Baselines](security-and-network-baselines.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

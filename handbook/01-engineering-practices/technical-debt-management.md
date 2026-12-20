@@ -195,3 +195,7 @@ A team of eight owns a monolithic job runner. Evidence: builds take 38 minutes (
 - [Template: Migration Proposal](../09-templates/migration-proposal-template.md)
 - [Standards Lifecycle and Exceptions](../06-architecture-governance/standards-lifecycle-and-exceptions.md)
 - [Team Scorecard](../08-operating-rhythm-and-metrics/team-scorecard.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

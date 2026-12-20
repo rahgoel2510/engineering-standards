@@ -55,3 +55,7 @@ All standards in this section use `STD-AWS-NNN`. Ranges are reserved per page so
 - [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md) for multi-AZ and multi-Region design.
 - [Capacity Planning and Cost](../03-scaling-and-reliability/capacity-planning-and-cost.md) for sizing and unit economics.
 - [Standards Lifecycle and Exceptions](../06-architecture-governance/standards-lifecycle-and-exceptions.md) for how standards change.
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

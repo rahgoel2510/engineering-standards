@@ -169,3 +169,7 @@ Team Delta (TBD) wants a graph database for fraud-pattern analysis. It is not on
 - [AWS Service Selection Guide](../04-aws-cloud-enforcement/aws-service-selection-guide.md)
 - [Architecture Styles](../02-system-design/architecture-styles.md)
 - [Template: RFC](../09-templates/rfc-template.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

@@ -206,3 +206,7 @@ Migrating the order-history read API (Service Epsilon, TBD) from a legacy databa
 - [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md)
 - [Data Storage and Modeling](../02-system-design/data-storage-and-modeling.md)
 - [Template: Migration Proposal](../09-templates/migration-proposal-template.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

@@ -210,3 +210,7 @@ Order service, 1 200 write rps average, 3 600 rps peak, 5 KB per order, DynamoDB
 - [Performance and Load Testing](performance-and-load-testing.md)
 - [Data Storage and Modeling](../02-system-design/data-storage-and-modeling.md)
 - [Architecture Styles](../02-system-design/architecture-styles.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

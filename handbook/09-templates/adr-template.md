@@ -118,3 +118,7 @@ Revisit trigger: stream lag above 10 s for 3 days, or cost above TBD per month.
 - [Design Review Process](../06-architecture-governance/design-review-process.md)
 - [Template: Design Document (Narrative)](design-document-template.md)
 - [Templates](README.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

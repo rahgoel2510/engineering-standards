@@ -178,3 +178,7 @@ Product detail API: 20 000 rps peak, 40 ms database read, SLO p99 under 100 ms, 
 - [Consistency and Distributed Transactions](../02-system-design/consistency-and-transactions.md)
 - [Performance and Load Testing](performance-and-load-testing.md)
 - [Reference: URL Shortener](../05-reference-architectures/url-shortener.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

@@ -60,3 +60,7 @@ Standards in this section use the prefix `STD-GOV-NNN`. Ranges are reserved by p
 - Making a decision that is hard to undo: write an [ADR](../09-templates/adr-template.md).
 - Moving a system: start with the [Migration Playbook](migration-playbook.md).
 - Need to deviate from a standard: see [Standards Lifecycle and Exceptions](standards-lifecycle-and-exceptions.md).
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

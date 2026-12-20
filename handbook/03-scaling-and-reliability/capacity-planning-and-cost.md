@@ -146,3 +146,7 @@ Thumbnail service: 300 rps average, 1 200 rps peak, p99 target 200 ms. One c7g.l
 - [Requirements and Capacity Estimation](../02-system-design/requirements-and-estimation.md)
 - [Tagging and Cost Governance](../04-aws-cloud-enforcement/tagging-and-cost-governance.md)
 - [Weekly Business Review](../08-operating-rhythm-and-metrics/weekly-business-review.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

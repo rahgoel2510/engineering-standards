@@ -248,3 +248,7 @@ Reality is held by processors and banks; our ledger is our claim. Reconciliation
 - [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md)
 - [Resilience Patterns](../03-scaling-and-reliability/resilience-patterns.md)
 - [Security Engineering](../01-engineering-practices/security-engineering.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

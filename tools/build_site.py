@@ -14,6 +14,7 @@ Nothing is written to Confluence and no credentials are used. Open index.html in
 from __future__ import annotations
 
 import argparse
+import confluence_design as CD
 import html
 import json
 import math
@@ -35,7 +36,7 @@ except ImportError:  # pragma: no cover
 
 ROOT = P.ROOT
 REPO = ROOT.parent
-SPACE_NAME = "Engineering Playbook"          # change with --name; it is only the label of the space in this preview
+SPACE_NAME = CD.BRAND.get("title", "Engineering Playbook")          # change with --name; it is only the label of the space in this preview
 STD_RE = re.compile(r"\bSTD-[A-Z]+-\d+\b")
 STD_ROW_RE = re.compile(r"^\|\s*(STD-[A-Z]+-\d+)\s*\|(.*)\|\s*$")
 LEVELS = {"Must", "Should", "May"}
@@ -433,7 +434,8 @@ def page_shell(pg: Page, body: str, tree: str, review: bool, labels_footer: str 
     crumb_html = f'<div class="breadcrumbs">{crumbs}</div>' if crumbs else ""
     head = hero if hero != "" else (f'<h1 class="title">{_esc(pg.title)}</h1>' if pg.kind != "handbook" or pg.parent else "")
     review_chip = '<span class="review-chip">Reviewer build</span>' if review else ""
-    footer = (f'<section class="page-footer">{labels_footer}'
+    brand_line = " &middot; ".join(_esc(x) for x in (CD.BRAND.get("byline"), CD.BRAND.get("tagline"), CD.BRAND.get("disclaimer")) if x)
+    footer = (f'<section class="page-footer">{labels_footer}<p class="brandline">{brand_line}</p>'
               '<div class="reactions"><button type="button" class="like">Like</button><span>Be the first to like this</span></div>'
               '<div class="comment-box"><span class="avatar">&nbsp;</span><span>Write a comment&hellip;</span></div></section>')
     return f"""<!doctype html>

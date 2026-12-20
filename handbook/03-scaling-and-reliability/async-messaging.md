@@ -184,3 +184,7 @@ Order placed flow: 500 orders/s peak, each fans out to billing, shipping, search
 - [Scaling Patterns](scaling-patterns.md)
 - [Reference: Notification System](../05-reference-architectures/notification-system.md)
 - [Reference: File Upload and Processing Pipeline](../05-reference-architectures/file-upload-pipeline.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

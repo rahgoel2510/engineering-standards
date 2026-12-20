@@ -155,3 +155,7 @@ EXAMPLE: A team lead drafts the executive summary on Thursday from the detailed 
 - [Team Scorecard](team-scorecard.md)
 - [Metric Definitions](metric-definitions.md)
 - [Documentation Standards](../01-engineering-practices/documentation-standards.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

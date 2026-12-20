@@ -229,3 +229,7 @@ The team and its EM add a canary stage and a contract-test gate, and set a goal 
 - [ ] The status line is computed from the "performing well" rule, not typed by hand.
 - [ ] Metric Definitions and this page agree on lead time and pager load (open items closed).
 - [ ] Bands are replaced from baseline after the first quarter.
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

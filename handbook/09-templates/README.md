@@ -44,3 +44,7 @@ This section holds the fill-in-ready templates that the governance process relie
 - [Architecture Governance and Bar Raising](../06-architecture-governance/README.md)
 - [Bar Raising](../06-architecture-governance/bar-raising.md)
 - [Engineering Handbook](../README.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

@@ -33,3 +33,7 @@ New tool, new vendor, new pattern?             -> AI Pilots and Innovation Proce
 - [Architecture Committee](../08-operating-rhythm-and-metrics/architecture-committee.md) for the AI corner and the path from pilot to standard.
 - [Team Scorecard](../08-operating-rhythm-and-metrics/team-scorecard.md) for the AI adoption metrics.
 - [Template: AI Pilot Proposal](../09-templates/ai-pilot-template.md) for the pilot proposal format.
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

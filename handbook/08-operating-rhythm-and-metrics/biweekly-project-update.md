@@ -142,3 +142,7 @@ EXAMPLE: After the update above, the Director grants the freeze exception on 11-
 - [Design Review Process](../06-architecture-governance/design-review-process.md)
 - [Migration Playbook](../06-architecture-governance/migration-playbook.md)
 - [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

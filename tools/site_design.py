@@ -170,6 +170,7 @@ CSS = r"""
 body{margin:0;font:16px/1.7 "Amazon Ember","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 code{font:13.5px/1.5 "SFMono-Regular",Consolas,Menlo,monospace;background:var(--bg);border:1px solid var(--line);padding:1px 5px;border-radius:3px}
+.brandline{color:#6b778c;font-size:12px;margin:0 0 10px}
 .topnav{position:sticky;top:0;z-index:30;height:52px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:20px;padding:0 20px}
 .appname{font-weight:600;font-size:16px;color:#fff}
 .toplinks,.create,.iconbtn,.me,.spaceicon,.page-footer,.ovicon{display:none}

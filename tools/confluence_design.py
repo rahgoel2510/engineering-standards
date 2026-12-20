@@ -10,8 +10,15 @@ Pass design=False to publish.py (--plain) to get the plain rendering back.
 from __future__ import annotations
 
 import html
+import json
 import re
 import urllib.parse
+from pathlib import Path
+
+try:
+    BRAND = json.loads((Path(__file__).resolve().parent / "brand.json").read_text(encoding="utf-8"))
+except (OSError, ValueError):  # pragma: no cover
+    BRAND = {}
 
 NAVY = "#172B4D"
 INK = "#172B4D"
@@ -31,6 +38,7 @@ SECTIONS = {
     "07-ai-engineering": ("AI engineering", "#AE2A6A"),
     "08-operating-rhythm-and-metrics": ("Operating rhythm and metrics", "#42526E"),
     "09-templates": ("Templates", "#5E6C84"),
+    "10-azure-cloud-enforcement": ("Azure cloud enforcement", "#0078D4"),
     "root": ("Engineering standards", "#0747A6"),
 }
 
@@ -381,7 +389,8 @@ def cards(node, accent: str):
 
 def footer(node) -> str:
     return ('<p>' + muted("Source: handbook-as-code, pages/" + node.rel +
-                          ". Edit the source file; changes made here are overwritten on the next publish.") + "</p>")
+                          ". Edit the source file; changes made here are overwritten on the next publish.") + "</p>"
+            + muted(" \u00b7 ".join(x for x in (BRAND.get("byline"), BRAND.get("disclaimer")) if x)).join(("<p>", "</p>")))
 
 
 def assemble(node, rendered: str, banner: bool = True) -> str:

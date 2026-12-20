@@ -126,3 +126,7 @@ ARC decision, date, conditions, dissent. ADR link.
 - [Template: Design Document (Narrative)](design-document-template.md)
 - [Template: Operational Readiness Review](orr-template.md)
 - [Templates](README.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

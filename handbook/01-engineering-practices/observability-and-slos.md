@@ -158,3 +158,7 @@ A search API is set to 99.9 percent availability and 99 percent of requests unde
 - [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md)
 - [Team Scorecard](../08-operating-rhythm-and-metrics/team-scorecard.md)
 - [Metric Definitions](../08-operating-rhythm-and-metrics/metric-definitions.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

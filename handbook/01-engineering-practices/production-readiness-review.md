@@ -160,3 +160,7 @@ A team prepares to launch a document-processing API. Their ORR draft scores: Own
 - [Testing Strategy](testing-strategy.md)
 - [Bar Raising](../06-architecture-governance/bar-raising.md)
 - [Well-Architected Reviews](../04-aws-cloud-enforcement/well-architected-reviews.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

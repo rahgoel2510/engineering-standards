@@ -128,3 +128,7 @@ cost spreadsheet, glossary. Appendices are not required reading.
 - [Template: ADR](adr-template.md)
 - [Template: RFC](rfc-template.md)
 - [Templates](README.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

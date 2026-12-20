@@ -25,6 +25,7 @@
     "07-ai-engineering": {"icon": "🤖", "color": "#8270db", "roles": ["SDE", "PE", "EM"]},
     "08-operating-rhythm-and-metrics": {"icon": "📊", "color": "#cd519d", "roles": ["EM", "TPM"]},
     "09-templates": {"icon": "📋", "color": "#626f86", "roles": ["SDE", "SA", "TPM"]},
+    "10-azure-cloud-enforcement": {"icon": "☁", "color": "#0078d4", "roles": ["SA", "SRE", "PE"]},
     "root": {"icon": "📘", "color": "#0c66e4", "roles": ["SDE", "SA", "PE", "SRE", "EM", "TPM"]}
   },
   "stages": {

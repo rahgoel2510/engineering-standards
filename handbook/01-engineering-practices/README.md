@@ -76,3 +76,7 @@ Code quality and testing keep defects out of the artifact. CI/CD limits the blas
 - [AWS Cloud Enforcement](../04-aws-cloud-enforcement/README.md) for the guardrails that verify several standards here.
 - [Architecture Governance and Bar Raising](../06-architecture-governance/README.md) for how exceptions and reviews are run.
 - [Templates](../09-templates/README.md) for the COE and ORR templates referenced throughout.
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

@@ -134,3 +134,7 @@ An order service calls an inventory service. The inventory team renames a field 
 - [Performance and Load Testing](../03-scaling-and-reliability/performance-and-load-testing.md)
 - [Resilience Patterns](../03-scaling-and-reliability/resilience-patterns.md)
 - [API Design](../02-system-design/api-design.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

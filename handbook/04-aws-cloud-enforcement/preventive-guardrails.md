@@ -285,3 +285,7 @@ During an incident drill, a red team assumes an admin role in `payments-ledger-p
 - [Cloud Exceptions Process](exceptions-process.md)
 - [Security Engineering](../01-engineering-practices/security-engineering.md)
 - [Standards Lifecycle and Exceptions](../06-architecture-governance/standards-lifecycle-and-exceptions.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

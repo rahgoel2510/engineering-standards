@@ -152,3 +152,7 @@ Result goes into the ORR as evidence and into the capacity model as per-node cap
 - [Testing Strategy](../01-engineering-practices/testing-strategy.md)
 - [Production Readiness Review (ORR)](../01-engineering-practices/production-readiness-review.md)
 - [Observability and SLOs](../01-engineering-practices/observability-and-slos.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

@@ -151,3 +151,7 @@ Evidence retained: 14 PRs with reviewers, CI results, deployment records, the CO
 - [CI/CD and Deployment Safety](../01-engineering-practices/ci-cd-and-deployment-safety.md)
 - [Security Engineering](../01-engineering-practices/security-engineering.md)
 - [Team Scorecard](../08-operating-rhythm-and-metrics/team-scorecard.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

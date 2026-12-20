@@ -222,3 +222,7 @@ Payments status API: SLO 99.95 percent, Tier 1, RPO 1 minute, RTO 30 minutes.
 - [On-Call and Incident Response](../01-engineering-practices/on-call-and-incident-response.md)
 - [Account Strategy and Landing Zone](../04-aws-cloud-enforcement/account-strategy-and-landing-zone.md)
 - [Well-Architected Reviews](../04-aws-cloud-enforcement/well-architected-reviews.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

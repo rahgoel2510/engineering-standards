@@ -187,3 +187,7 @@ Checkout calls Inventory (p99.9 300 ms), Payment (p99.9 1.2 s), Recommendations 
 - [Observability and SLOs](../01-engineering-practices/observability-and-slos.md)
 - [On-Call and Incident Response](../01-engineering-practices/on-call-and-incident-response.md)
 - [Reference: Rate Limiter](../05-reference-architectures/rate-limiter.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

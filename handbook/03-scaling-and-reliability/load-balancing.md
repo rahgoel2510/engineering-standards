@@ -284,3 +284,7 @@ Service: checkout API, peak 4 000 rps, p50 40 ms, p99 250 ms, 3 AZs, instances h
 - [Observability and SLOs](../01-engineering-practices/observability-and-slos.md)
 - [Reference: Rate Limiter](../05-reference-architectures/rate-limiter.md)
 - [Security and Network Baselines](../04-aws-cloud-enforcement/security-and-network-baselines.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

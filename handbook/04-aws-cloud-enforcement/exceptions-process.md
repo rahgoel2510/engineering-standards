@@ -175,3 +175,7 @@ A product team needs to run a one-off ML training job on `p4d.24xlarge`, blocked
 - [Infrastructure as Code Standards](infrastructure-as-code.md)
 - [Well-Architected Reviews](well-architected-reviews.md)
 - [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

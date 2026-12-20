@@ -122,3 +122,7 @@ conditions / Not ready; conditions and verification dates; follow-up review date
 - [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md)
 - [Template: Correction of Errors (COE)](coe-template.md)
 - [Templates](README.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

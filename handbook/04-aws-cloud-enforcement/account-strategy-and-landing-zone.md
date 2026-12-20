@@ -227,3 +227,7 @@ A payments team (workload `payments-ledger`) needs three environments. They open
 - [Tagging and Cost Governance](tagging-and-cost-governance.md)
 - [Cloud Exceptions Process](exceptions-process.md)
 - [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

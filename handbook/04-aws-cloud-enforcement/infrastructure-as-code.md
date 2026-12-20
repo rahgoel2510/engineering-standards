@@ -213,3 +213,7 @@ A team adds a public ALB to expose an internal API. The Checkov check `CKV_AWS_2
 - [Tagging and Cost Governance](tagging-and-cost-governance.md)
 - [Cloud Exceptions Process](exceptions-process.md)
 - [Migration Playbook](../06-architecture-governance/migration-playbook.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

@@ -230,3 +230,7 @@ Notes: pass `now` from the caller or use `redis.call('TIME')`; clock skew betwee
 - [Caching](../03-scaling-and-reliability/caching.md)
 - [API Design](../02-system-design/api-design.md)
 - [Reference: URL Shortener](url-shortener.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

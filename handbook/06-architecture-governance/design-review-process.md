@@ -196,3 +196,7 @@ Team Beta (TBD) submits a design for a new tenant-isolation model on a Wednesday
 - [Architecture Committee (ARC)](../08-operating-rhythm-and-metrics/architecture-committee.md)
 - [Template: Design Document (Narrative)](../09-templates/design-document-template.md)
 - [Template: RFC](../09-templates/rfc-template.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

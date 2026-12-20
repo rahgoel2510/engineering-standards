@@ -199,3 +199,7 @@ EXAMPLE: A "dependency upgrade agent" opens PRs that bump library versions.
 - [Preventive Guardrails (SCPs and IAM)](../04-aws-cloud-enforcement/preventive-guardrails.md)
 - [On-Call and Incident Response](../01-engineering-practices/on-call-and-incident-response.md)
 - [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

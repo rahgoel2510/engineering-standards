@@ -107,3 +107,7 @@ updated standard or radar entry.
 - [Standards Lifecycle and Exceptions](../06-architecture-governance/standards-lifecycle-and-exceptions.md)
 - [Technology Radar](../06-architecture-governance/technology-radar.md)
 - [Templates](README.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

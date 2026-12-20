@@ -200,3 +200,7 @@ Check: no shared tables; each context has an owner (TBD for names); the only syn
 - [Consistency and Distributed Transactions](consistency-and-transactions.md)
 - [Event-Driven Architecture and CQRS](event-driven-and-cqrs.md)
 - [Migration Playbook](../06-architecture-governance/migration-playbook.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

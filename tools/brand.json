@@ -1,0 +1,12 @@
+{
+  "title": "Engineering Standards",
+  "author": "Rahul Goyal",
+  "byline": "Prepared by Rahul Goyal, Engineering Leadership",
+  "tagline": "Engineered and powered by Engineering Leadership",
+  "disclaimer": "Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.",
+  "accent": "#0747A6",
+  "logo_text": "ES",
+  "logo_path": "",
+  "website": "",
+  "_note": "Neutral branding on purpose while the repository is public. To apply company branding privately, set logo_path (a PNG or SVG under assets/), website, accent and disclaimer here, and only use official company assets you are authorised to use. See docs/branding.md."
+}

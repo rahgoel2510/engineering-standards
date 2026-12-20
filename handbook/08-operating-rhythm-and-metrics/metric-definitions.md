@@ -221,3 +221,7 @@ EXAMPLE: Computing lead time for the Orders team. The query joins `change_events
 - [Observability and SLOs](../01-engineering-practices/observability-and-slos.md)
 - [Tagging and Cost Governance](../04-aws-cloud-enforcement/tagging-and-cost-governance.md)
 - [Detective Guardrails and Findings SLAs](../04-aws-cloud-enforcement/detective-guardrails.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

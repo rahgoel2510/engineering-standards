@@ -146,3 +146,7 @@ Bottleneck:  first resource to saturate = Z
 - [Performance and Load Testing](../03-scaling-and-reliability/performance-and-load-testing.md)
 - [Design Document Template](../09-templates/design-document-template.md)
 - [Design Review Process](../06-architecture-governance/design-review-process.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

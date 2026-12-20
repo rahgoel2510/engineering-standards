@@ -55,3 +55,7 @@ The handbook is maintained as Markdown in a repository and published to Confluen
 - [Standards Lifecycle and Exceptions](06-architecture-governance/standards-lifecycle-and-exceptions.md)
 - [Design Review Process](06-architecture-governance/design-review-process.md)
 - [Engineering Tenets](engineering-tenets.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

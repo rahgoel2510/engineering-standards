@@ -144,3 +144,7 @@ At 02:14 UTC the fast-burn alarm for the checkout API pages the primary. She ack
 - [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md)
 - [Bar Raising](../06-architecture-governance/bar-raising.md)
 - [Team Health and Engagement](../08-operating-rhythm-and-metrics/team-health-and-engagement.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

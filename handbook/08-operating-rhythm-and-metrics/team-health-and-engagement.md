@@ -154,3 +154,7 @@ EXAMPLE: After the quarter above, the Orders team fixes the two noisy alerts (pa
 - [On-Call and Incident Response](../01-engineering-practices/on-call-and-incident-response.md)
 - [Technical Debt Management](../01-engineering-practices/technical-debt-management.md)
 - [Engineering Tenets](../engineering-tenets.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

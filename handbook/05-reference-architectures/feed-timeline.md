@@ -224,3 +224,7 @@ The feed is a cache of references, so deletes and edits are handled by hydration
 - [Asynchronous Messaging and Streaming](../03-scaling-and-reliability/async-messaging.md)
 - [Consistency and Distributed Transactions](../02-system-design/consistency-and-transactions.md)
 - [Data Storage and Modeling](../02-system-design/data-storage-and-modeling.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

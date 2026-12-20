@@ -190,3 +190,7 @@ Without staged rollout the same defect would have affected 100 percent of traffi
 - [Preventive Guardrails (SCPs and IAM)](../04-aws-cloud-enforcement/preventive-guardrails.md)
 - [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md)
 - [Migration Playbook](../06-architecture-governance/migration-playbook.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

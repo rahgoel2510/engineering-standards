@@ -241,3 +241,7 @@ A launch ORR for Service Gamma (TBD) is scheduled in two weeks.
 - [Architecture Committee (ARC)](../08-operating-rhythm-and-metrics/architecture-committee.md)
 - [Template: Operational Readiness Review](../09-templates/orr-template.md)
 - [Template: Correction of Errors (COE)](../09-templates/coe-template.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

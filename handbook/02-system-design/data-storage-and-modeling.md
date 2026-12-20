@@ -172,3 +172,7 @@ Order history service: 5 000 orders/s peak, query patterns: (1) get order by ID,
 - [Caching](../03-scaling-and-reliability/caching.md)
 - [AWS Service Selection Guide](../04-aws-cloud-enforcement/aws-service-selection-guide.md)
 - [Reference: Payments and Ledger](../05-reference-architectures/payments-ledger.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

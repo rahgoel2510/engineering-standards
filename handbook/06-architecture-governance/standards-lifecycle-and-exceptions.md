@@ -224,3 +224,7 @@ Team Zeta (TBD) cannot meet STD-ORR-005 (EXAMPLE), a requirement for a multi-AZ 
 - [Cloud Exceptions Process](../04-aws-cloud-enforcement/exceptions-process.md)
 - [Standards Adoption Tracking](../08-operating-rhythm-and-metrics/standards-adoption-tracking.md)
 - [How to Propose a Change](../how-to-propose-a-change.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

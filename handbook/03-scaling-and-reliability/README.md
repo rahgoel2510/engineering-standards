@@ -45,3 +45,7 @@ This section is how we make systems that stay up under load and under failure. I
 | Availability posture | Multi-AZ everywhere, three AZs when quorum is needed | [Availability and Disaster Recovery](availability-and-disaster-recovery.md) |
 | Autoscaling | Target tracking, scale out fast, scale in slowly | [Scaling Patterns](scaling-patterns.md) |
 | Peak headroom | Survive loss of one AZ at peak without scaling | [Capacity Planning and Cost](capacity-planning-and-cost.md) |
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

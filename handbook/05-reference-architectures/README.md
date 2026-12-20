@@ -50,3 +50,7 @@ This section holds seven worked designs for problems that come up again and agai
 
 - [Design Review Process](../06-architecture-governance/design-review-process.md)
 - [Bar Raising](../06-architecture-governance/bar-raising.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

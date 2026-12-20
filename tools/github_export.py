@@ -84,7 +84,9 @@ def convert(node: publish.Node) -> str:
     head = f"# {node.title}\n\n> **Status:** {node.status} · **Owner:** {node.owner or 'TBD'}"
     if labels:
         head += f" · **Labels:** {labels}"
-    return f"{GENERATED}{head}\n\n{body}"
+    brand = " · ".join(x for x in (design.BRAND.get("byline"), design.BRAND.get("disclaimer")) if x)
+    foot = f"\n\n---\n*{brand}*\n" if brand else ""
+    return f"{GENERATED}{head}\n\n{body}{foot}"
 
 
 def toc(root: publish.Node) -> str:

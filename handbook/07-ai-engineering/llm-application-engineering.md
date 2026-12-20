@@ -203,3 +203,7 @@ EXAMPLE: A support-assistant feature answers questions from internal runbooks.
 - [Caching](../03-scaling-and-reliability/caching.md)
 - [Resilience Patterns](../03-scaling-and-reliability/resilience-patterns.md)
 - [Capacity Planning and Cost](../03-scaling-and-reliability/capacity-planning-and-cost.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

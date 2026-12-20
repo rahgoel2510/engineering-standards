@@ -163,3 +163,7 @@ In the same review, the choice of serialization library for the consumer SDK is 
 - [Engineering Tenets](../engineering-tenets.md)
 - [Template: ADR](../09-templates/adr-template.md)
 - [Template: Design Document (Narrative)](../09-templates/design-document-template.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

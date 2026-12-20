@@ -225,3 +225,7 @@ A data team launches an EMR cluster. The SCP denies the create call for lack of 
 - [Infrastructure as Code Standards](infrastructure-as-code.md)
 - [AWS Service Selection Guide](aws-service-selection-guide.md)
 - [Well-Architected Reviews](well-architected-reviews.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

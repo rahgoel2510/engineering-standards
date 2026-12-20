@@ -232,3 +232,7 @@ Uploads are bursty and processing is slow, so processing is decoupled with a que
 - [Capacity Planning and Cost](../03-scaling-and-reliability/capacity-planning-and-cost.md)
 - [AWS Service Selection Guide](../04-aws-cloud-enforcement/aws-service-selection-guide.md)
 - [Reference: News Feed and Timeline](feed-timeline.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

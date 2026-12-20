@@ -229,3 +229,7 @@ An engineer opens an S3 bucket for a quick data share. Within minutes Config mar
 - [Infrastructure as Code Standards](infrastructure-as-code.md)
 - [On-Call and Incident Response](../01-engineering-practices/on-call-and-incident-response.md)
 - [Security Engineering](../01-engineering-practices/security-engineering.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

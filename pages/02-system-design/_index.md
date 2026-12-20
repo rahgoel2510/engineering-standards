@@ -16,6 +16,10 @@ This section is the design foundation for every service we build. It covers how 
 - Define the contracts with [API Design](api-design.md).
 - Choose and model your data with [Data Storage and Modeling](data-storage-and-modeling.md), then decide what guarantees you need with [Consistency and Distributed Transactions](consistency-and-transactions.md).
 - When services react to facts rather than calls, use [Event-Driven Architecture and CQRS](event-driven-and-cqrs.md).
+- Choose where code runs with [Compute Models, Containers and Serverless](compute-models-containers-and-serverless.md), and decide how customers share it with [Multi-Tenancy and Isolation](multi-tenancy-and-isolation.md).
+- Design the path to your system with [Networking and Edge Design](networking-and-edge-design.md) and protect it with [Security Architecture and Zero Trust](security-architecture-and-zero-trust.md).
+- Build analytics on [Data Platforms and Analytics Architecture](data-platforms-and-analytics-architecture.md) rather than on production databases.
+- Decide how much provider dependence to accept with [Multi-Cloud Portability and Vendor Risk](multi-cloud-portability-and-vendor-risk.md), and change live systems safely with [Migration and Modernization Patterns](migration-and-modernization-patterns.md).
 
 ## Pages in this section
 
@@ -28,6 +32,13 @@ This section is the design foundation for every service we build. It covers how 
 | [Data Storage and Modeling](data-storage-and-modeling.md) | Which store, which access patterns, which keys? | STD-DATA-001 to 008 |
 | [Consistency and Distributed Transactions](consistency-and-transactions.md) | What guarantees do we need, and how do we get them across services? | STD-DATA-020 to 024 |
 | [Event-Driven Architecture and CQRS](event-driven-and-cqrs.md) | When do events beat calls, and what does it cost? | STD-DES-030 to 034 |
+| [Compute Models, Containers and Serverless](compute-models-containers-and-serverless.md) | VMs, containers, Kubernetes or functions, and at what cost? | STD-DES-040 to 044 |
+| [Multi-Tenancy and Isolation](multi-tenancy-and-isolation.md) | How do many customers share a system safely and fairly? | STD-DES-050 to 055 |
+| [Networking and Edge Design](networking-and-edge-design.md) | How does a request travel, and what stays private? | STD-DES-060 to 064 |
+| [Security Architecture and Zero Trust](security-architecture-and-zero-trust.md) | How do identity, secrets and encryption shape the design? | STD-DES-070 to 076 |
+| [Data Platforms and Analytics Architecture](data-platforms-and-analytics-architecture.md) | How do we move data to analytics without hurting production? | STD-DES-080 to 085 |
+| [Multi-Cloud Portability and Vendor Risk](multi-cloud-portability-and-vendor-risk.md) | When is multi-cloud worth it, and how do we plan an exit? | STD-DES-090 to 094 |
+| [Migration and Modernization Patterns](migration-and-modernization-patterns.md) | How do we change a live system in small, reversible steps? | STD-DES-100 to 104 |
 
 ## Principles that run through every page
 

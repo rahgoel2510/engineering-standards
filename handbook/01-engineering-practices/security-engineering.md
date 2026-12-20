@@ -167,3 +167,7 @@ A team exposes a file-export endpoint. In threat modeling they find: (1) object-
 - [Detective Guardrails and Findings SLAs](../04-aws-cloud-enforcement/detective-guardrails.md)
 - [Security and Network Baselines](../04-aws-cloud-enforcement/security-and-network-baselines.md)
 - [Cloud Exceptions Process](../04-aws-cloud-enforcement/exceptions-process.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

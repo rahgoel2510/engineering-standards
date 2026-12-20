@@ -112,3 +112,7 @@ Follow-up review date to verify actions closed (30 and 90 days).
 - [Observability and SLOs](../01-engineering-practices/observability-and-slos.md)
 - [Template: Operational Readiness Review](orr-template.md)
 - [Templates](README.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

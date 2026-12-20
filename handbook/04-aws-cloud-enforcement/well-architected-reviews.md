@@ -143,3 +143,7 @@ A Tier-1 notification service is nine months old. Its first WAR flagged: no test
 - [Detective Guardrails and Findings SLAs](detective-guardrails.md)
 - [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md)
 - [Tagging and Cost Governance](tagging-and-cost-governance.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

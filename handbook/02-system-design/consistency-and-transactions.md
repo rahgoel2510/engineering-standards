@@ -186,3 +186,7 @@ Place order across Inventory, Payment, Order services, 99.9 percent success, p99
 - [Asynchronous Messaging and Streaming](../03-scaling-and-reliability/async-messaging.md)
 - [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md)
 - [Reference: Payments and Ledger](../05-reference-architectures/payments-ledger.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

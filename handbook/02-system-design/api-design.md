@@ -181,3 +181,7 @@ Design `POST /v1/refunds` for a payments platform.
 - [Security Engineering](../01-engineering-practices/security-engineering.md)
 - [Documentation Standards](../01-engineering-practices/documentation-standards.md)
 - [Reference: Rate Limiter](../05-reference-architectures/rate-limiter.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

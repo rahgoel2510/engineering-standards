@@ -252,3 +252,7 @@ See [Observability and SLOs](../01-engineering-practices/observability-and-slos.
 - [Data Storage and Modeling](../02-system-design/data-storage-and-modeling.md)
 - [Requirements and Capacity Estimation](../02-system-design/requirements-and-estimation.md)
 - [Design Review Process](../06-architecture-governance/design-review-process.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

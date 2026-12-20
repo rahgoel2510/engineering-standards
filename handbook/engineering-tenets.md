@@ -71,3 +71,7 @@ Manual, repetitive, interrupt-driven work is toil. We cap it, measure it, and au
 - [How to Propose a Change](how-to-propose-a-change.md)
 - [Design Review Process](06-architecture-governance/design-review-process.md)
 - [Architecture Committee (ARC)](08-operating-rhythm-and-metrics/architecture-committee.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

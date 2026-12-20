@@ -168,3 +168,7 @@ flowchart TB
 - [Scaling Patterns](../03-scaling-and-reliability/scaling-patterns.md)
 - [AWS Service Selection Guide](../04-aws-cloud-enforcement/aws-service-selection-guide.md)
 - [Migration Playbook](../06-architecture-governance/migration-playbook.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

@@ -255,3 +255,7 @@ Indexing pipeline: the change stream is the freshness path; every event is idemp
 - [Event-Driven Architecture and CQRS](../02-system-design/event-driven-and-cqrs.md)
 - [Design Review Process](../06-architecture-governance/design-review-process.md)
 - [Reference: Notification System](notification-system.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

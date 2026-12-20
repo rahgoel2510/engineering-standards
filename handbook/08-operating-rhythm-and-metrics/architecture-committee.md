@@ -147,3 +147,7 @@ EXAMPLE: A team proposes adopting a new vector database for a customer-facing se
 - [How to Propose a Change](../how-to-propose-a-change.md)
 - [AI Pilots and Innovation Process](../07-ai-engineering/ai-pilots-and-innovation.md)
 - [Standards Adoption Tracking](standards-adoption-tracking.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

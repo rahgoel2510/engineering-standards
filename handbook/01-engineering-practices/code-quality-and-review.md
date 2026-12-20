@@ -182,3 +182,7 @@ After 8 weeks: median PR size 210 lines, p90 520, median time to merge 1.4 days,
 - [Bar Raising](../06-architecture-governance/bar-raising.md)
 - [Design Review Process](../06-architecture-governance/design-review-process.md)
 - [Infrastructure as Code Standards](../04-aws-cloud-enforcement/infrastructure-as-code.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

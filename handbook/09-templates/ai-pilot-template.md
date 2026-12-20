@@ -116,3 +116,7 @@ conditions.
 - [Technology Radar](../06-architecture-governance/technology-radar.md)
 - [Template: RFC](rfc-template.md)
 - [Templates](README.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

@@ -165,3 +165,7 @@ The reviewer, following the checklist, sees an unrelated `infra/` change in a lo
 - [Testing Strategy](../01-engineering-practices/testing-strategy.md)
 - [Documentation Standards](../01-engineering-practices/documentation-standards.md)
 - [Standards Lifecycle and Exceptions](../06-architecture-governance/standards-lifecycle-and-exceptions.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*

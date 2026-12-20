@@ -185,3 +185,7 @@ Order read model for a customer-facing "My orders" page and a support search too
 - [Reference: Notification System](../05-reference-architectures/notification-system.md)
 - [Reference: News Feed and Timeline](../05-reference-architectures/feed-timeline.md)
 - [Observability and SLOs](../01-engineering-practices/observability-and-slos.md)
+
+
+---
+*Prepared by Rahul Goyal, Engineering Leadership · Unofficial draft prepared by an individual author. Not an official Cubic publication and not endorsed by Cubic.*
