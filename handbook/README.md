@@ -13,14 +13,16 @@ It is written to be used, not just read. Every standard states what we do, why, 
 
 | Section | What you will find | Start here if you are |
 |---|---|---|
+| [Delivery Workflow](00-delivery-workflow/README.md) | How work flows from quarterly PI planning to a safe launch: EWRs, EWPs, design and ROM estimates, capabilities and work items, validation | Planning, scoping or delivering any work |
 | [Engineering Practices](01-engineering-practices/README.md) | Code review, testing, CI/CD, security, observability and SLOs, on-call, documentation, readiness reviews, tech debt | Writing or shipping any service |
 | [System Design Fundamentals](02-system-design/README.md) | Requirements and estimation, architecture styles, compute models, multi-tenancy, networking and edge, zero trust, data platforms, multi-cloud, migration, service boundaries, APIs, data, consistency, events | Designing something new |
 | [Scaling and Reliability](03-scaling-and-reliability/README.md) | Load balancing, scaling, caching, messaging, resilience, availability and DR, capacity, load testing | Preparing a service for growth or failure |
 | [AWS Cloud Enforcement](04-aws-cloud-enforcement/README.md) | Accounts, guardrails, IaC, baselines, tagging, cost, Well-Architected reviews, exceptions | Building on AWS or owning an account |
-| [Azure Cloud Enforcement](10-azure-cloud-enforcement/README.md) | Subscriptions and landing zone, Azure Policy, Defender for Cloud, IaC, baselines, tagging, cost, service selection, Well-Architected reviews, exceptions | Building on Azure or owning a subscription |
+| [Azure to AWS Migration](11-azure-to-aws-migration/README.md) | Waves, service mapping, data and identity, cutover, decommission, cost, governance, the AWS learning path | Moving a workload from Azure to AWS, or learning AWS |
+| [Azure Cloud Enforcement (current state)](10-azure-cloud-enforcement/README.md) | Subscriptions and landing zone, Azure Policy, Defender for Cloud, IaC, baselines, tagging, cost, service selection, Well-Architected reviews, exceptions | Building on Azure or owning a subscription |
 | [Reference Architectures](05-reference-architectures/README.md) | Worked designs used as the quality benchmark for design reviews | Preparing a design review |
 | [Architecture Governance and Bar Raising](06-architecture-governance/README.md) | Door types, design review, Bar Raisers, ADRs, tech radar, migrations, exceptions | Making or reviewing a significant decision |
-| [AI Engineering](07-ai-engineering/README.md) | AI-SDLC, adoption policy, LLM application engineering, agent guardrails, pilots | Using or building with AI |
+| [AI Engineering](07-ai-engineering/README.md) | AI-SDLC, Kiro spec-driven development, steering and hooks, Kiro and Copilot together, adoption policy, agent guardrails, pilots | Using or building with AI |
 | [Operating Rhythm and Team Metrics](08-operating-rhythm-and-metrics/README.md) | Weekly and bi-weekly reporting, the architecture committee, team scorecard, metric definitions, DORA, SPACE, DevEx, GQM, metric anti-patterns | Leading a team |
 | [Templates](09-templates/README.md) | Design doc, ADR, RFC, COE, ORR, migration and AI pilot templates | Writing one of those documents |
 
@@ -28,6 +30,8 @@ Read [Engineering Tenets](engineering-tenets.md) first. It explains the thinking
 
 ## Reading paths
 
+- **Planning a quarter:** Delivery Workflow, then Quarterly Cadence and PI Planning, EWR Intake and Triage, EWP, Design Documents and ROM Estimates.
+- **Moving to AWS:** Azure to AWS Migration, then Landing Zone and Guardrails First, Service Mapping, the AWS Learning Path.
 - **New engineer, week one:** Engineering Tenets, then Code Quality and Review, CI/CD and Deployment Safety, Observability and SLOs, On-Call and Incident Response.
 - **Designing a new service:** Requirements and Capacity Estimation, Architecture Styles, Service Boundaries and Domain Design, then Design Review Process and the Design Document template.
 - **Preparing to launch:** Production Readiness Review, Resilience Patterns, Load Balancing, Performance and Load Testing, Well-Architected Reviews.
@@ -53,6 +57,17 @@ Handbook owner: TBD. Executive sponsor: TBD. This handbook is maintained as code
 
 ## Contents
 
+- [Delivery Workflow: From PI to Production](00-delivery-workflow/README.md) — This section explains how a piece of work travels from a request to a live release at...
+  - [Build and Quality Gates](00-delivery-workflow/build-and-quality-gates.md) — While a quarter's scope is being built, every change passes through gates.
+  - [Capabilities and Work Items](00-delivery-workflow/capabilities-and-work-items.md) — Once an EWP is approved, engineering work starts under a capability.
+  - [Design Documents and ROM Estimates](00-delivery-workflow/design-documents-and-rom-estimates.md) — Every EWP needs a design document and an estimate.
+  - [EWP: Engineering Work Plan](00-delivery-workflow/ewp-engineering-work-plan.md) — An EWP is an engineering work plan. Each accepted EWR is broken down into one.
+  - [EWR Intake and Triage](00-delivery-workflow/ewr-intake-and-triage.md) — An EWR is an engineering work item that comes from the Program team.
+  - [Quarterly Cadence and PI Planning](00-delivery-workflow/quarterly-cadence-and-pi-planning.md) — Cubic CTS plans and delivers work in quarters.
+  - [Roles and Responsibilities in the Delivery Workflow](00-delivery-workflow/roles-and-responsibilities.md) — A workflow only works when everyone knows their part.
+  - [Validation and Launch Readiness](00-delivery-workflow/validation-and-launch-readiness.md) — Work built in one quarter is proven in the next.
+  - [Delivery Workflow Glossary](00-delivery-workflow/workflow-glossary.md) — This glossary explains every term used in the delivery workflow in plain words.
+  - [Delivery Workflow Metrics](00-delivery-workflow/workflow-metrics.md) — Metrics show whether the delivery flow is working.
 - [Engineering Practices](01-engineering-practices/README.md) — This section holds the day-to-day practices that decide whether a team ships safely and...
   - [CI/CD and Deployment Safety](01-engineering-practices/ci-cd-and-deployment-safety.md) — Most production incidents are caused by a change.
   - [Code Quality and Review](01-engineering-practices/code-quality-and-review.md) — Code review is the cheapest place in the lifecycle to find a defect, a design mistake or...
@@ -116,8 +131,14 @@ Handbook owner: TBD. Executive sponsor: TBD. This handbook is maintained as code
 - [AI Engineering](07-ai-engineering/README.md) — AI changes how we build software and what we build.
   - [Agent and Tool Guardrails](07-ai-engineering/agent-and-tool-guardrails.md) — An agent is a model that decides which tools to call and in what order.
   - [AI Adoption Policy](07-ai-engineering/ai-adoption-policy.md) — This page sets the working agreements for using AI assistants and agents in day-to-day...
+  - [AI Code Security and Data Rules](07-ai-engineering/ai-code-security-and-data-rules.md) — AI tools read what we give them. They also write code we will run.
+  - [AI-First Across the Delivery Workflow](07-ai-engineering/ai-first-across-the-delivery-workflow.md) — Our work follows a clear path. PI planning sets the quarter.
+  - [AI-First Adoption Roadmap](07-ai-engineering/ai-first-adoption-roadmap.md) — Becoming AI-first with Kiro is a change in how teams plan, build and validate.
   - [AI Pilots and Innovation Process](07-ai-engineering/ai-pilots-and-innovation.md) — New AI tools and techniques appear weekly. Adopting each one on enthusiasm creates sprawl...
   - [AI-SDLC](07-ai-engineering/ai-sdlc.md) — The AI-SDLC describes how AI assistants and agents participate in each stage of the...
+  - [Kiro and Copilot Operating Model](07-ai-engineering/kiro-and-copilot-operating-model.md) — We use AWS Kiro and GitHub Copilot today. We want an AI-first way of working with Kiro as...
+  - [Kiro Spec-Driven Development](07-ai-engineering/kiro-spec-driven-development.md) — Kiro is an agentic IDE. It also has CLI, web and mobile surfaces.
+  - [Kiro Steering, Hooks and MCP](07-ai-engineering/kiro-steering-hooks-and-mcp.md) — Specs say what to build. Steering, hooks and MCP say how Kiro should behave while...
   - [LLM Application Engineering and Evals](07-ai-engineering/llm-application-engineering.md) — A feature that calls a large language model is a distributed system with a...
 - [Operating Rhythm and Team Metrics](08-operating-rhythm-and-metrics/README.md) — Standards only matter if we inspect them on a cadence.
   - [Architecture Committee (ARC)](08-operating-rhythm-and-metrics/architecture-committee.md) — The Architecture Committee (ARC) is the standing forum where engineering decides on...
@@ -142,7 +163,7 @@ Handbook owner: TBD. Executive sponsor: TBD. This handbook is maintained as code
   - [Template: Migration Proposal](09-templates/migration-proposal-template.md) — Use this template to propose moving a system, data set or consumer population from an old...
   - [Template: Operational Readiness Review](09-templates/orr-template.md) — An Operational Readiness Review (ORR) confirms that a system is ready to run in...
   - [Template: RFC](09-templates/rfc-template.md) — A Request for Comments (RFC) proposes a change that needs broad input before a decision:...
-- [Azure Cloud Enforcement](10-azure-cloud-enforcement/README.md) — Cubic's primary cloud is AWS, and the AWS Cloud Enforcement section remains the reference...
+- [Azure Cloud Enforcement](10-azure-cloud-enforcement/README.md) — Cubic is moving from Azure to AWS, and the AWS Cloud Enforcement section remains the...
   - [Azure Account and Subscription Strategy](10-azure-cloud-enforcement/account-and-subscription-strategy.md) — This page defines how Cubic organizes Azure: one Entra ID tenant, a management group...
   - [Azure Detective Guardrails](10-azure-cloud-enforcement/detective-guardrails.md) — Preventive controls cannot cover everything: some configurations are legitimate in one...
   - [Azure Exceptions Process](10-azure-cloud-enforcement/exceptions-process.md) — Every guardrail will sometimes be wrong for a legitimate case.
@@ -152,5 +173,16 @@ Handbook owner: TBD. Executive sponsor: TBD. This handbook is maintained as code
   - [Azure Service Selection Guide](10-azure-cloud-enforcement/service-selection-guide.md) — Choosing a service is the most expensive technical decision a team makes in its first...
   - [Azure Tagging and Cost Governance](10-azure-cloud-enforcement/tagging-and-cost-governance.md) — Cloud spend is an engineering output, and an owner must exist for every dollar.
   - [Azure Well-Architected Reviews](10-azure-cloud-enforcement/well-architected-reviews.md) — A Well-Architected Review is a structured conversation that finds the risks a team cannot...
+- [Azure to AWS Migration](11-azure-to-aws-migration/README.md) — Cubic CTS has decided to move its workloads from Azure to AWS.
+  - [Application Refactoring and CI/CD Port](11-azure-to-aws-migration/application-refactoring-and-cicd-port.md) — This page covers the code side of the move: how much to change an application, which...
+  - [AWS Learning Path](11-azure-to-aws-migration/aws-learning-path.md) — A move to AWS only works if people can build and run on AWS.
+  - [Azure to AWS Service Mapping](11-azure-to-aws-migration/azure-to-aws-service-mapping.md) — This page maps common Azure services to their usual AWS equivalents.
+  - [Cost and FinOps During Migration](11-azure-to-aws-migration/cost-and-finops-during-migration.md) — During the move, we pay for two clouds at once.
+  - [Cutover, Rollback and Decommission](11-azure-to-aws-migration/cutover-rollback-and-decommission.md) — Cutover is the moment traffic and data move to AWS.
+  - [Data and Database Migration](11-azure-to-aws-migration/data-and-database-migration.md) — Data is the heavy part of any cloud move. Code can be redeployed in minutes.
+  - [Identity and Network Migration](11-azure-to-aws-migration/identity-and-network-migration.md) — Identity answers "who is this?". Network answers "how do they reach it?".
+  - [Landing Zone and Guardrails First](11-azure-to-aws-migration/landing-zone-and-guardrails-first.md) — A landing zone is the prepared ground in AWS where workloads arrive: the account...
+  - [Migration Governance and Reporting](11-azure-to-aws-migration/migration-governance-and-reporting.md) — A programme this size needs a steady loop of review, decision and report.
+  - [Migration Strategy and Waves](11-azure-to-aws-migration/migration-strategy-and-waves.md) — This page says how we decide what moves, how it moves, and in what order.
 - [Engineering Tenets](engineering-tenets.md) — Tenets are the few principles we hold when everything else is in conflict.
 - [How to Propose a Change](how-to-propose-a-change.md) — Anyone can propose a change to a standard, a pattern, or the handbook itself.

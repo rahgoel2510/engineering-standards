@@ -5,7 +5,9 @@ status: draft
 owner: TBD
 ---
 
-Cubic's primary cloud is AWS, and the [AWS Cloud Enforcement](../04-aws-cloud-enforcement/_index.md) section remains the reference for how we enforce cloud usage. This section gives Azure the same depth. It applies whenever a team runs a workload in Azure: because a product requires a Microsoft-native service, because a customer mandates Azure, because an acquisition arrives on Azure, or because a platform decision, recorded as an ADR, selects it. It does not make Azure a default. It makes Azure safe to use when it is chosen.
+Cubic is moving from Azure to AWS, and the [AWS Cloud Enforcement](../04-aws-cloud-enforcement/_index.md) section remains the reference for how we enforce cloud usage. This section gives Azure the same depth. It applies whenever a team runs a workload in Azure: because a product requires a Microsoft-native service, because a customer mandates Azure, because an acquisition arrives on Azure, or because a platform decision, recorded as an ADR, selects it. It does not make Azure a default. It makes Azure safe to use when it is chosen.
+
+> **Direction:** Azure is the current state; AWS is the destination. Use this section to run Azure workloads safely while they exist and to see what must be matched on AWS. For the move itself, read [Azure to AWS Migration](../11-azure-to-aws-migration/_index.md).
 
 Every standard here names the mechanism that verifies it: an Azure Policy assignment, a Defender for Cloud recommendation, an Entra ID setting held in code, a pipeline check. A standard without a mechanism is a wish, and wishes do not scale past a handful of teams.
 

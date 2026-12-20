@@ -14,14 +14,16 @@ It is written to be used, not just read. Every standard states what we do, why, 
 
 | Section | What you will find | Start here if you are |
 |---|---|---|
+| [Delivery Workflow](00-delivery-workflow/_index.md) | How work flows from quarterly PI planning to a safe launch: EWRs, EWPs, design and ROM estimates, capabilities and work items, validation | Planning, scoping or delivering any work |
 | [Engineering Practices](01-engineering-practices/_index.md) | Code review, testing, CI/CD, security, observability and SLOs, on-call, documentation, readiness reviews, tech debt | Writing or shipping any service |
 | [System Design Fundamentals](02-system-design/_index.md) | Requirements and estimation, architecture styles, compute models, multi-tenancy, networking and edge, zero trust, data platforms, multi-cloud, migration, service boundaries, APIs, data, consistency, events | Designing something new |
 | [Scaling and Reliability](03-scaling-and-reliability/_index.md) | Load balancing, scaling, caching, messaging, resilience, availability and DR, capacity, load testing | Preparing a service for growth or failure |
 | [AWS Cloud Enforcement](04-aws-cloud-enforcement/_index.md) | Accounts, guardrails, IaC, baselines, tagging, cost, Well-Architected reviews, exceptions | Building on AWS or owning an account |
-| [Azure Cloud Enforcement](10-azure-cloud-enforcement/_index.md) | Subscriptions and landing zone, Azure Policy, Defender for Cloud, IaC, baselines, tagging, cost, service selection, Well-Architected reviews, exceptions | Building on Azure or owning a subscription |
+| [Azure to AWS Migration](11-azure-to-aws-migration/_index.md) | Waves, service mapping, data and identity, cutover, decommission, cost, governance, the AWS learning path | Moving a workload from Azure to AWS, or learning AWS |
+| [Azure Cloud Enforcement (current state)](10-azure-cloud-enforcement/_index.md) | Subscriptions and landing zone, Azure Policy, Defender for Cloud, IaC, baselines, tagging, cost, service selection, Well-Architected reviews, exceptions | Building on Azure or owning a subscription |
 | [Reference Architectures](05-reference-architectures/_index.md) | Worked designs used as the quality benchmark for design reviews | Preparing a design review |
 | [Architecture Governance and Bar Raising](06-architecture-governance/_index.md) | Door types, design review, Bar Raisers, ADRs, tech radar, migrations, exceptions | Making or reviewing a significant decision |
-| [AI Engineering](07-ai-engineering/_index.md) | AI-SDLC, adoption policy, LLM application engineering, agent guardrails, pilots | Using or building with AI |
+| [AI Engineering](07-ai-engineering/_index.md) | AI-SDLC, Kiro spec-driven development, steering and hooks, Kiro and Copilot together, adoption policy, agent guardrails, pilots | Using or building with AI |
 | [Operating Rhythm and Team Metrics](08-operating-rhythm-and-metrics/_index.md) | Weekly and bi-weekly reporting, the architecture committee, team scorecard, metric definitions, DORA, SPACE, DevEx, GQM, metric anti-patterns | Leading a team |
 | [Templates](09-templates/_index.md) | Design doc, ADR, RFC, COE, ORR, migration and AI pilot templates | Writing one of those documents |
 
@@ -29,6 +31,8 @@ Read [Engineering Tenets](engineering-tenets.md) first. It explains the thinking
 
 ## Reading paths
 
+- **Planning a quarter:** Delivery Workflow, then Quarterly Cadence and PI Planning, EWR Intake and Triage, EWP, Design Documents and ROM Estimates.
+- **Moving to AWS:** Azure to AWS Migration, then Landing Zone and Guardrails First, Service Mapping, the AWS Learning Path.
 - **New engineer, week one:** Engineering Tenets, then Code Quality and Review, CI/CD and Deployment Safety, Observability and SLOs, On-Call and Incident Response.
 - **Designing a new service:** Requirements and Capacity Estimation, Architecture Styles, Service Boundaries and Domain Design, then Design Review Process and the Design Document template.
 - **Preparing to launch:** Production Readiness Review, Resilience Patterns, Load Balancing, Performance and Load Testing, Well-Architected Reviews.

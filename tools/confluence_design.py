@@ -38,6 +38,8 @@ SECTIONS = {
     "07-ai-engineering": ("AI engineering", "#AE2A6A"),
     "08-operating-rhythm-and-metrics": ("Operating rhythm and metrics", "#42526E"),
     "09-templates": ("Templates", "#5E6C84"),
+    "00-delivery-workflow": ("Delivery workflow", "#0C66E4"),
+    "11-azure-to-aws-migration": ("Azure to AWS migration", "#B65C02"),
     "10-azure-cloud-enforcement": ("Azure cloud enforcement", "#0078D4"),
     "root": ("Engineering standards", "#0747A6"),
 }

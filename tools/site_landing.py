@@ -10,6 +10,7 @@ import math
 import re
 
 import site_design as D
+import site_journey as J
 
 esc = html.escape
 
@@ -54,6 +55,9 @@ ROLE_GAIN = {
 
 # section keys, title, hero-map label, why, what you will learn
 PILLARS = [
+    (["00-delivery-workflow"], "Delivery Workflow", "Workflow",
+     "One clear flow from quarterly planning to a safe launch, the same in every team.",
+     ["PI planning and EWRs", "EWP, design and ROM estimates", "Validation and safe launch"]),
     (["01-engineering-practices"], "Engineering Practices", "Practices",
      "A feature is not done until it can be operated.",
      ["Code review and testing", "CI/CD deployment safety", "SLOs and on-call"]),
@@ -63,25 +67,37 @@ PILLARS = [
     (["03-scaling-and-reliability"], "Scaling and Reliability", "Reliability",
      "Everything fails. We design so failure is contained, detected and recovered.",
      ["Load balancing and caching", "Resilience patterns", "Availability and disaster recovery"]),
-    (["04-aws-cloud-enforcement", "10-azure-cloud-enforcement"], "Cloud Enforcement", "Cloud",
+    (["04-aws-cloud-enforcement", "10-azure-cloud-enforcement"], "AWS Cloud Enforcement", "AWS",
      "Asking people to remember is not a control. A guardrail is.",
-     ["Accounts and subscriptions", "Preventive and detective guardrails", "Tagging and cost"]),
+     ["Accounts and landing zone", "Preventive and detective guardrails", "Tagging and cost"]),
+    (["11-azure-to-aws-migration"], "Azure to AWS", "Migration",
+     "Moving clouds is a one-way door. We move in waves, with proof at every step.",
+     ["Waves and service mapping", "Data, identity and cutover", "The AWS learning path"]),
     (["05-reference-architectures"], "Reference Architectures", "Examples",
      "A worked design teaches the bar faster than a rule does.",
      ["Payments ledger, feed and search", "Notifications and rate limiting", "The design review benchmark"]),
     (["06-architecture-governance"], "Architecture Governance", "Governance",
      "Decide reversible things fast and irreversible things carefully.",
      ["One-way and two-way doors", "Design review and Bar Raising", "ADRs, tech radar and migrations"]),
-    (["07-ai-engineering"], "AI Engineering", "AI",
+    (["07-ai-engineering"], "AI-First Engineering", "AI",
      "AI speeds delivery only when it runs inside the same guardrails as everything else.",
-     ["AI-SDLC and adoption policy", "LLM application engineering", "Agent guardrails and pilots"]),
+     ["AI-SDLC and Kiro specs", "Steering, hooks and Copilot", "Agent guardrails and pilots"]),
     (["08-operating-rhythm-and-metrics"], "Metrics and Rhythm", "Metrics",
      "We measure what we claim, so the numbers must mean the same thing everywhere.",
      ["Weekly and bi-weekly reporting", "DORA, SPACE, DevEx and GQM", "Scorecards and the ARC"]),
 ]
-MAP_PILLARS = (0, 1, 2, 3, 5, 6)
+MAP_PILLARS = (0, 4, 5, 7, 8, 1)
 
 QUIZ = [
+    ("Each quarter, engineering builds the next quarter's work. What else does it do?",
+     ["Nothing, it only builds", "Validates the previous quarter's work and gets it ready to launch", "Launches everything straight away"], 1,
+     "Build one quarter, validate the next, then launch. That is the safe agile flow."),
+    ("Who breaks an EWR down into an EWP and writes the design document?",
+     ["The Program team alone", "SAs and SEs", "Nobody, engineers just start coding"], 1,
+     "In the EWP, SAs and SEs decompose the requirement, write the design document and give ROM estimates."),
+    ("A Kiro spec produces three files before code. Which set is right?",
+     ["requirements.md, design.md, tasks.md", "plan.md, notes.md, done.md", "readme.md, setup.md, test.md"], 0,
+     "Requirements, design and tasks. People review each one before the next step."),
     ("A standard is labelled Must. What does that mean?",
      ["It is a recommended practice", "It is required, checked where possible, and deviations need a time-boxed exception",
       "Teams may skip it if they write an ADR"], 1,
@@ -174,21 +190,24 @@ def render_landing(home, pages, rows, rel_link, tenet_html: str, rest_html: str,
     # ---- hero
     mapcolors = [sec_color(PILLARS[i][0][0]) for i in MAP_PILLARS]
     o.append(f'''<section class="ln-hero"><div class="ln-blob b1"></div><div class="ln-blob b2"></div>
-<div class="ln-hero-in"><div class="ln-hero-l"><div class="ln-eyebrow">Engineering standards and governance</div>
-<h1>Build it right. <span>Run it well.</span> Learn it once.</h1>
-<p class="ln-sub">{esc(D.facts(home)["blurb"])}</p>
-<div class="ln-cta"><a class="ln-btn pri" href="#why">Take the 5-minute tour</a><a class="ln-btn" href="#audience">Find your path</a></div>
+<div class="ln-hero-in"><div class="ln-hero-l"><div class="ln-eyebrow">Enterprise engineering standards &middot; Governance &middot; AWS &middot; AI-first</div>
+<h1>Plan it. Build it. <span>Ship it safely.</span></h1>
+<p class="ln-sub">How engineering plans, builds, validates and launches software, with the move to AWS and an AI-first way of working built in.</p>
+<div class="ln-cta"><a class="ln-btn pri" href="#flow">See how work flows</a><a class="ln-btn" href="#audience">Find your path</a></div>
 <p class="ln-resume" id="ln-resume" hidden></p>
 <div class="ln-stats"><div><b data-count="{n_pages}">0</b><span>pages</span></div><div><b data-count="{n_rules}">0</b><span>standards</span></div>
 <div><b data-count="{n_must}">0</b><span>Must rules</span></div><div><b data-count="{len(sections)}">0</b><span>areas</span></div></div></div>
 <div class="ln-hero-r">{hero_map(mapcolors)}</div></div></section>''')
 
     # ---- sticky nav + strip
-    nav = [("why", "Why it matters"), ("audience", "Who it is for"), ("pillars", "Pillars"), ("anatomy", "A standard"),
-           ("how", "How it works"), ("quiz", "Quiz"), ("areas", "Browse")]
+    nav = [("vision", "Vision"), ("flow", "How work flows"), ("ai", "AI-first"), ("aws", "Azure to AWS"), ("why", "Why it matters"),
+           ("audience", "Who it is for"), ("pillars", "Pillars"), ("quiz", "Quiz"), ("areas", "Browse")]
     o.append('<nav class="ln-nav" aria-label="On this page">' + "".join(f'<a href="#{i}">{esc(t)}</a>' for i, t in nav) + "</nav>")
     o.append('<div class="ln-strip">' + "".join(f'<div class="rv" style="--d:{i * 90}ms"><b>{esc(t)}</b><span>{esc(d)}</span></div>'
                                                   for i, (t, d) in enumerate(STRIP)) + "</div>")
+
+    jr = J.render_journey(home, by_rel, sections, rel_link)
+    o.extend([jr["vision"], jr["flow"], jr["ai"], jr["aws"]])
 
     # ---- why
     cards = []
@@ -246,9 +265,9 @@ def render_landing(home, pages, rows, rel_link, tenet_html: str, rest_html: str,
     tlink = f'<a href="{rel_link(home, tenets.out)}">Engineering Tenets</a>' if tenets else "Engineering Tenets"
     tmpl = sections.get("09-templates")
     mlink = f'<a href="{rel_link(home, tmpl.out)}">Templates</a>' if tmpl else "Templates"
-    o.append('<section id="pillars" class="ln-sec"><div class="ln-h rv"><span>What it covers</span><h2>Eight pillars, one roof</h2>'
+    o.append(f'<section id="pillars" class="ln-sec"><div class="ln-h rv"><span>What it covers</span><h2>{len(cols)} pillars, one roof</h2>'
              '<p>Select a pillar to see why it exists, what you will learn, and one of its real rules.</p></div>'
-             f'<div class="ln-temple rv"><div class="roof">Engineering excellence</div><div class="ln-pillars">{"".join(cols)}</div>'
+             f'<div class="ln-temple rv"><div class="roof">Engineering excellence</div><div class="ln-pillars" style="--np:{len(cols)}">{"".join(cols)}</div>'
              f'<div class="base"><span>Foundation: {tlink}</span><span>Toolkit: {mlink}</span></div></div>'
              f'<div class="ln-dets rv">{"".join(dets)}</div></section>')
 
@@ -279,7 +298,7 @@ def render_landing(home, pages, rows, rel_link, tenet_html: str, rest_html: str,
         qs.append(f'<div class="ln-q" data-a="{ans}"{" hidden" if qi else ""}><small>Question {qi + 1} of {len(QUIZ)}</small><h3>{esc(q)}</h3>'
                   f'<div class="opts">{ob}</div><p class="fb" hidden>{esc(why)}</p><button type="button" class="ln-btn nx" hidden>'
                   f'{"Next question" if qi < len(QUIZ) - 1 else "See my score"}</button></div>')
-    o.append('<section id="quiz" class="ln-sec alt"><div class="ln-h rv"><span>Test yourself</span><h2>Six questions, two minutes</h2>'
+    o.append(f'<section id="quiz" class="ln-sec alt"><div class="ln-h rv"><span>Test yourself</span><h2>{len(QUIZ)} questions, a few minutes</h2>'
              '<p>Answers come straight from the handbook. Your score stays in your browser.</p></div>'
              f'<div class="ln-quiz rv">{"".join(qs)}<div class="ln-score" hidden><h3></h3><p></p><button type="button" class="ln-btn pri again">Try again</button></div></div></section>')
 
@@ -358,11 +377,11 @@ body.home main{padding:0}body.home .content{max-width:none;margin:0}body.home .b
 .steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--c);color:var(--c);font-weight:700;font-size:13px}
 .steps li.done::before{content:"\2713";background:var(--c);color:#fff}.steps li.done a{color:var(--mut)}
 .ln-temple{max-width:1080px;margin:0 auto}.roof{background:var(--navy);color:#fff;text-align:center;padding:16px;font-weight:700;letter-spacing:.08em;font-size:17px;clip-path:polygon(3% 0,97% 0,100% 100%,0 100%)}
-.ln-pillars{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;padding:0 12px;align-items:end;height:290px}
+.ln-pillars{display:grid;grid-template-columns:repeat(var(--np,8),1fr);gap:10px;padding:0 12px;align-items:end;height:290px}
 .ln-pillar{position:relative;border:0;background:none;padding:0;cursor:pointer;height:100%;display:flex;flex-direction:column;justify-content:flex-end;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d)}
 .ln-temple.in .ln-pillar{transform:scaleY(1)}.ln-pillar .cap{height:12px;background:var(--c);border-radius:4px 4px 0 0;margin:0 -5px}
 .ln-pillar .shaft{flex:1;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c) 50%,color-mix(in srgb,var(--c) 82%,#000));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:8px 2px;opacity:.5;transition:opacity .2s,filter .2s}
-.ln-pillar.on .shaft,.ln-pillar:hover .shaft{opacity:1}.ln-pillar b{font-size:24px}.ln-pillar em{font-style:normal;font-size:13px;font-weight:700;line-height:1.2;writing-mode:vertical-rl;transform:rotate(180deg);max-height:170px}
+.ln-pillar.on .shaft,.ln-pillar:hover .shaft{opacity:1}.ln-pillar b{font-size:24px}.ln-pillar em{font-style:normal;font-size:12.5px;font-weight:700;line-height:1.2;writing-mode:vertical-rl;transform:rotate(180deg);max-height:170px}
 .ln-pillar.on{filter:drop-shadow(0 8px 12px rgba(9,30,66,.32))}
 .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#dfe4ec;padding:14px 24px;font-weight:700;border-radius:0 0 10px 10px;font-size:14px}
 .ln-dets{max-width:1080px;margin:28px auto 0}.ln-det{display:none;grid-template-columns:1.25fr 1fr;gap:40px;background:#fff;border:1px solid var(--line);border-left:7px solid var(--c);border-radius:12px;padding:28px 32px;box-shadow:0 2px 8px rgba(9,30,66,.05)}

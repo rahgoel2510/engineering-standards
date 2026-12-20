@@ -16,6 +16,21 @@ AI changes how we build software and what we build. This section covers both: ho
 | [LLM Application Engineering and Evals](llm-application-engineering.md) | How do we build, test, ship and operate features that call an LLM? | You build a feature with a model in the request path |
 | [Agent and Tool Guardrails](agent-and-tool-guardrails.md) | How do we limit what an agent can do, and stop it? | You give a model tools, credentials or autonomy |
 | [AI Pilots and Innovation Process](ai-pilots-and-innovation.md) | How do we try something new safely and decide whether to adopt it? | You want to test a new AI tool or approach |
+| [AI-First Across the Delivery Workflow](ai-first-across-the-delivery-workflow.md) | Where does AI help from EWR intake to launch, and who decides? | You plan, design, build or validate EWP work |
+| [Kiro Spec-Driven Development](kiro-spec-driven-development.md) | How do specs link EWR criteria, design and work items? | You build a feature or fix a bug with Kiro |
+| [Kiro Steering, Hooks and MCP](kiro-steering-hooks-and-mcp.md) | How do we turn standards into files Kiro follows? | You set up a repo or review steering changes |
+| [Kiro and Copilot Operating Model](kiro-and-copilot-operating-model.md) | Which tool for which job, with one set of rules? | You choose tools or manage licences |
+| [AI-First Adoption Roadmap](ai-first-adoption-roadmap.md) | How do we roll out AI-first in phases and measure it? | You lead a team, a wave or the programme |
+| [AI Code Security and Data Rules](ai-code-security-and-data-rules.md) | What may go to AI tools, and how is generated code checked? | You use AI tools with company code or data |
+
+## Reading order for AI-first with Kiro
+
+1. [AI-First Across the Delivery Workflow](ai-first-across-the-delivery-workflow.md) for the big picture.
+2. [Kiro Spec-Driven Development](kiro-spec-driven-development.md) for the core habit.
+3. [Kiro Steering, Hooks and MCP](kiro-steering-hooks-and-mcp.md) for putting standards in the tool.
+4. [Kiro and Copilot Operating Model](kiro-and-copilot-operating-model.md) for tools and licences.
+5. [AI Code Security and Data Rules](ai-code-security-and-data-rules.md) for what is safe to share.
+6. [AI-First Adoption Roadmap](ai-first-adoption-roadmap.md) for rollout and measures.
 
 ## Decision map
 

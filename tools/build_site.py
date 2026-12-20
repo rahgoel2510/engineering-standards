@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import confluence_design as CD
 import site_landing as L
+import site_journey as JR
 import html
 import json
 import math
@@ -79,6 +80,15 @@ def _owner(file: Path) -> str:
     return meta.get("owner", "").strip()
 
 
+def _order(file: Path) -> int:
+    """Optional front matter 'order: N' puts a page in reading order inside its section."""
+    try:
+        meta = P.parse_front_matter(file.read_text(encoding="utf-8"), file.name)[0]
+        return int(meta.get("order", 999))
+    except Exception:
+        return 999
+
+
 def collect_handbook(pages: list) -> Page:
     tree = P.build_tree(ROOT / "pages")
 
@@ -88,12 +98,13 @@ def collect_handbook(pages: list) -> Page:
         pg = Page(id="h:" + node.rel, title=node.title, kind="handbook", out=out, src=node.file, md=node.body,
                   is_index=node.is_index, parent=parent,
                   meta={"labels": node.labels, "status": node.status, "toc": node.toc,
-                        "blueprint": node.blueprint, "owner": _owner(node.file)})
+                        "blueprint": node.blueprint, "owner": _owner(node.file), "order": _order(node.file)})
         if parent:
             parent.children.append(pg)
         pages.append(pg)
         for c in node.children:
             make(c, pg)
+        pg.children.sort(key=lambda c: c.meta.get("order", 999))      # stable: ties keep file-name order
         return pg
 
     return make(tree, None)
@@ -675,8 +686,8 @@ def build(out_dir: Path, review: bool = False) -> dict:
 
     assets = out_dir / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    (assets / "site.css").write_text(D.CSS + L.CSS + theme_css(THEME), encoding="utf-8")
-    (assets / "site.js").write_text(JS + D.JS + L.JS, encoding="utf-8")
+    (assets / "site.css").write_text(D.CSS + L.CSS + JR.CSS + theme_css(THEME), encoding="utf-8")
+    (assets / "site.js").write_text(JS + D.JS + L.JS + JR.JS, encoding="utf-8")
     (assets / "index.js").write_text("window.SITE=" + json.dumps({"nodes": nodes}, ensure_ascii=False) + ";\n"
                                      "window.INDEX=" + json.dumps(index, ensure_ascii=False) + ";\n", encoding="utf-8")
     lp = THEME.get("logo_path") if THEME else ""

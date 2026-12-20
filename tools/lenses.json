@@ -1,35 +1,246 @@
 {
   "_comment": "Metadata for the generated site only (roles, lifecycle stage, section look). Not published to Confluence. Page text is never written here.",
-  "stage_order": ["Govern", "Spec", "Plan", "Build", "Test", "Deploy", "Operate", "Evaluate"],
+  "stage_order": [
+    "Govern",
+    "Spec",
+    "Plan",
+    "Build",
+    "Test",
+    "Deploy",
+    "Operate",
+    "Evaluate"
+  ],
   "roles": {
-    "SDE": {"name": "Software Engineer", "color": "#0c66e4", "mission": "Ship changes that are safe to merge, deploy and run.",
-            "path": ["engineering-tenets.md", "01-engineering-practices/code-quality-and-review.md", "01-engineering-practices/testing-strategy.md", "01-engineering-practices/ci-cd-and-deployment-safety.md", "01-engineering-practices/security-engineering.md", "01-engineering-practices/observability-and-slos.md", "01-engineering-practices/on-call-and-incident-response.md", "07-ai-engineering/ai-sdlc.md"]},
-    "SA": {"name": "Solution Architect", "color": "#6554c0", "mission": "Design systems that survive growth, failure and audit.",
-           "path": ["02-system-design/requirements-and-estimation.md", "02-system-design/architecture-styles.md", "02-system-design/service-boundaries-and-domain-design.md", "02-system-design/api-design.md", "02-system-design/data-storage-and-modeling.md", "02-system-design/consistency-and-transactions.md", "04-aws-cloud-enforcement/well-architected-reviews.md", "09-templates/design-document-template.md"]},
-    "PE": {"name": "Principal Engineer", "color": "#c9372c", "mission": "Raise the bar on decisions that are hard to reverse.",
-           "path": ["engineering-tenets.md", "06-architecture-governance/one-way-and-two-way-doors.md", "06-architecture-governance/design-review-process.md", "06-architecture-governance/bar-raising.md", "06-architecture-governance/adr-log.md", "06-architecture-governance/technology-radar.md", "06-architecture-governance/standards-lifecycle-and-exceptions.md", "03-scaling-and-reliability/resilience-patterns.md"]},
-    "SRE": {"name": "Reliability and DevOps", "color": "#1f845a", "mission": "Keep it up, and know before customers do.",
-            "path": ["01-engineering-practices/observability-and-slos.md", "01-engineering-practices/on-call-and-incident-response.md", "01-engineering-practices/production-readiness-review.md", "03-scaling-and-reliability/resilience-patterns.md", "03-scaling-and-reliability/availability-and-disaster-recovery.md", "03-scaling-and-reliability/capacity-planning-and-cost.md", "03-scaling-and-reliability/performance-and-load-testing.md", "09-templates/coe-template.md"]},
-    "EM": {"name": "Engineering Manager", "color": "#b65c02", "mission": "Run the team on numbers and rhythm, not heroics.",
-           "path": ["08-operating-rhythm-and-metrics/team-scorecard.md", "08-operating-rhythm-and-metrics/metric-definitions.md", "08-operating-rhythm-and-metrics/weekly-business-review.md", "08-operating-rhythm-and-metrics/standards-adoption-tracking.md", "08-operating-rhythm-and-metrics/team-health-and-engagement.md", "01-engineering-practices/technical-debt-management.md", "01-engineering-practices/on-call-and-incident-response.md", "07-ai-engineering/ai-adoption-policy.md"]},
-    "TPM": {"name": "Program Manager", "color": "#0e7490", "mission": "Land programs on time, with risks visible early.",
-            "path": ["08-operating-rhythm-and-metrics/weekly-status-report.md", "08-operating-rhythm-and-metrics/biweekly-project-update.md", "08-operating-rhythm-and-metrics/architecture-committee.md", "06-architecture-governance/migration-playbook.md", "09-templates/migration-proposal-template.md", "01-engineering-practices/production-readiness-review.md", "08-operating-rhythm-and-metrics/standards-adoption-tracking.md", "07-ai-engineering/ai-pilots-and-innovation.md"]}
+    "SDE": {
+      "name": "Software Engineer",
+      "color": "#0c66e4",
+      "mission": "Ship changes that are safe to merge, deploy and run.",
+      "path": [
+        "engineering-tenets.md",
+        "01-engineering-practices/code-quality-and-review.md",
+        "01-engineering-practices/testing-strategy.md",
+        "01-engineering-practices/ci-cd-and-deployment-safety.md",
+        "01-engineering-practices/security-engineering.md",
+        "01-engineering-practices/observability-and-slos.md",
+        "01-engineering-practices/on-call-and-incident-response.md",
+        "07-ai-engineering/ai-sdlc.md",
+        "00-delivery-workflow/build-and-quality-gates.md",
+        "07-ai-engineering/kiro-spec-driven-development.md"
+      ]
+    },
+    "SA": {
+      "name": "Solution Architect",
+      "color": "#6554c0",
+      "mission": "Design systems that survive growth, failure and audit.",
+      "path": [
+        "02-system-design/requirements-and-estimation.md",
+        "02-system-design/architecture-styles.md",
+        "02-system-design/service-boundaries-and-domain-design.md",
+        "02-system-design/api-design.md",
+        "02-system-design/data-storage-and-modeling.md",
+        "02-system-design/consistency-and-transactions.md",
+        "04-aws-cloud-enforcement/well-architected-reviews.md",
+        "09-templates/design-document-template.md",
+        "00-delivery-workflow/ewp-engineering-work-plan.md",
+        "00-delivery-workflow/design-documents-and-rom-estimates.md",
+        "11-azure-to-aws-migration/azure-to-aws-service-mapping.md"
+      ]
+    },
+    "PE": {
+      "name": "Principal Engineer",
+      "color": "#c9372c",
+      "mission": "Raise the bar on decisions that are hard to reverse.",
+      "path": [
+        "engineering-tenets.md",
+        "06-architecture-governance/one-way-and-two-way-doors.md",
+        "06-architecture-governance/design-review-process.md",
+        "06-architecture-governance/bar-raising.md",
+        "06-architecture-governance/adr-log.md",
+        "06-architecture-governance/technology-radar.md",
+        "06-architecture-governance/standards-lifecycle-and-exceptions.md",
+        "03-scaling-and-reliability/resilience-patterns.md",
+        "11-azure-to-aws-migration/migration-strategy-and-waves.md"
+      ]
+    },
+    "SRE": {
+      "name": "Reliability and DevOps",
+      "color": "#1f845a",
+      "mission": "Keep it up, and know before customers do.",
+      "path": [
+        "01-engineering-practices/observability-and-slos.md",
+        "01-engineering-practices/on-call-and-incident-response.md",
+        "01-engineering-practices/production-readiness-review.md",
+        "03-scaling-and-reliability/resilience-patterns.md",
+        "03-scaling-and-reliability/availability-and-disaster-recovery.md",
+        "03-scaling-and-reliability/capacity-planning-and-cost.md",
+        "03-scaling-and-reliability/performance-and-load-testing.md",
+        "09-templates/coe-template.md",
+        "00-delivery-workflow/validation-and-launch-readiness.md",
+        "11-azure-to-aws-migration/cutover-rollback-and-decommission.md"
+      ]
+    },
+    "EM": {
+      "name": "Engineering Manager",
+      "color": "#b65c02",
+      "mission": "Run the team on numbers and rhythm, not heroics.",
+      "path": [
+        "08-operating-rhythm-and-metrics/team-scorecard.md",
+        "08-operating-rhythm-and-metrics/metric-definitions.md",
+        "08-operating-rhythm-and-metrics/weekly-business-review.md",
+        "08-operating-rhythm-and-metrics/standards-adoption-tracking.md",
+        "08-operating-rhythm-and-metrics/team-health-and-engagement.md",
+        "01-engineering-practices/technical-debt-management.md",
+        "01-engineering-practices/on-call-and-incident-response.md",
+        "07-ai-engineering/ai-adoption-policy.md",
+        "00-delivery-workflow/workflow-metrics.md",
+        "07-ai-engineering/ai-first-adoption-roadmap.md",
+        "11-azure-to-aws-migration/aws-learning-path.md"
+      ]
+    },
+    "TPM": {
+      "name": "Program Manager",
+      "color": "#0e7490",
+      "mission": "Land programs on time, with risks visible early.",
+      "path": [
+        "08-operating-rhythm-and-metrics/weekly-status-report.md",
+        "08-operating-rhythm-and-metrics/biweekly-project-update.md",
+        "08-operating-rhythm-and-metrics/architecture-committee.md",
+        "06-architecture-governance/migration-playbook.md",
+        "09-templates/migration-proposal-template.md",
+        "01-engineering-practices/production-readiness-review.md",
+        "08-operating-rhythm-and-metrics/standards-adoption-tracking.md",
+        "07-ai-engineering/ai-pilots-and-innovation.md",
+        "00-delivery-workflow/quarterly-cadence-and-pi-planning.md",
+        "00-delivery-workflow/ewr-intake-and-triage.md",
+        "11-azure-to-aws-migration/migration-governance-and-reporting.md"
+      ]
+    }
   },
   "sections": {
-    "01-engineering-practices": {"icon": "🛠", "color": "#0c66e4", "roles": ["SDE", "SRE"]},
-    "02-system-design": {"icon": "🧩", "color": "#6554c0", "roles": ["SA", "SDE", "PE"]},
-    "03-scaling-and-reliability": {"icon": "📈", "color": "#1f845a", "roles": ["SRE", "PE", "SA"]},
-    "04-aws-cloud-enforcement": {"icon": "☁", "color": "#b65c02", "roles": ["SA", "SRE", "PE"]},
-    "05-reference-architectures": {"icon": "🏗", "color": "#0e7490", "roles": ["SA", "PE", "SDE"]},
-    "06-architecture-governance": {"icon": "🧭", "color": "#c9372c", "roles": ["PE", "SA", "EM"]},
-    "07-ai-engineering": {"icon": "🤖", "color": "#8270db", "roles": ["SDE", "PE", "EM"]},
-    "08-operating-rhythm-and-metrics": {"icon": "📊", "color": "#cd519d", "roles": ["EM", "TPM"]},
-    "09-templates": {"icon": "📋", "color": "#626f86", "roles": ["SDE", "SA", "TPM"]},
-    "10-azure-cloud-enforcement": {"icon": "☁", "color": "#0078d4", "roles": ["SA", "SRE", "PE"]},
-    "root": {"icon": "📘", "color": "#0c66e4", "roles": ["SDE", "SA", "PE", "SRE", "EM", "TPM"]}
+    "01-engineering-practices": {
+      "icon": "🛠",
+      "color": "#0c66e4",
+      "roles": [
+        "SDE",
+        "SRE"
+      ]
+    },
+    "02-system-design": {
+      "icon": "🧩",
+      "color": "#6554c0",
+      "roles": [
+        "SA",
+        "SDE",
+        "PE"
+      ]
+    },
+    "03-scaling-and-reliability": {
+      "icon": "📈",
+      "color": "#1f845a",
+      "roles": [
+        "SRE",
+        "PE",
+        "SA"
+      ]
+    },
+    "04-aws-cloud-enforcement": {
+      "icon": "☁",
+      "color": "#b65c02",
+      "roles": [
+        "SA",
+        "SRE",
+        "PE"
+      ]
+    },
+    "05-reference-architectures": {
+      "icon": "🏗",
+      "color": "#0e7490",
+      "roles": [
+        "SA",
+        "PE",
+        "SDE"
+      ]
+    },
+    "06-architecture-governance": {
+      "icon": "🧭",
+      "color": "#c9372c",
+      "roles": [
+        "PE",
+        "SA",
+        "EM"
+      ]
+    },
+    "07-ai-engineering": {
+      "icon": "🤖",
+      "color": "#8270db",
+      "roles": [
+        "SDE",
+        "PE",
+        "EM"
+      ]
+    },
+    "08-operating-rhythm-and-metrics": {
+      "icon": "📊",
+      "color": "#cd519d",
+      "roles": [
+        "EM",
+        "TPM"
+      ]
+    },
+    "09-templates": {
+      "icon": "📋",
+      "color": "#626f86",
+      "roles": [
+        "SDE",
+        "SA",
+        "TPM"
+      ]
+    },
+    "00-delivery-workflow": {
+      "icon": "🧭",
+      "color": "#0c66e4",
+      "roles": [
+        "SDE",
+        "SA",
+        "EM",
+        "TPM"
+      ]
+    },
+    "11-azure-to-aws-migration": {
+      "icon": "☁",
+      "color": "#ff9900",
+      "roles": [
+        "SA",
+        "SRE",
+        "PE",
+        "EM"
+      ]
+    },
+    "10-azure-cloud-enforcement": {
+      "icon": "☁",
+      "color": "#0078d4",
+      "roles": [
+        "SA",
+        "SRE",
+        "PE"
+      ]
+    },
+    "root": {
+      "icon": "📘",
+      "color": "#0c66e4",
+      "roles": [
+        "SDE",
+        "SA",
+        "PE",
+        "SRE",
+        "EM",
+        "TPM"
+      ]
+    }
   },
   "stages": {
-    "engineering-tenets.md": "Govern", "how-to-propose-a-change.md": "Govern",
+    "engineering-tenets.md": "Govern",
+    "how-to-propose-a-change.md": "Govern",
     "01-engineering-practices/ci-cd-and-deployment-safety.md": "Deploy",
     "01-engineering-practices/code-quality-and-review.md": "Build",
     "01-engineering-practices/documentation-standards.md": "Spec",
@@ -99,18 +310,67 @@
     "09-templates/rfc-template.md": "Spec"
   },
   "page_roles": {
-    "09-templates/coe-template.md": ["SRE", "EM", "SDE"],
-    "09-templates/orr-template.md": ["SRE", "SDE", "TPM"],
-    "09-templates/design-document-template.md": ["SA", "SDE", "PE"],
-    "09-templates/adr-template.md": ["PE", "SA", "SDE"],
-    "01-engineering-practices/production-readiness-review.md": ["SRE", "SDE", "TPM"],
-    "01-engineering-practices/technical-debt-management.md": ["EM", "SDE", "PE"],
-    "01-engineering-practices/on-call-and-incident-response.md": ["SRE", "SDE", "EM"],
-    "01-engineering-practices/observability-and-slos.md": ["SRE", "SDE"],
-    "01-engineering-practices/ci-cd-and-deployment-safety.md": ["SDE", "SRE"],
-    "01-engineering-practices/code-quality-and-review.md": ["SDE", "PE"],
-    "01-engineering-practices/security-engineering.md": ["SDE", "SA", "SRE"],
-    "03-scaling-and-reliability/capacity-planning-and-cost.md": ["SRE", "EM", "SA"],
-    "04-aws-cloud-enforcement/tagging-and-cost-governance.md": ["SA", "EM", "SRE"]
+    "09-templates/coe-template.md": [
+      "SRE",
+      "EM",
+      "SDE"
+    ],
+    "09-templates/orr-template.md": [
+      "SRE",
+      "SDE",
+      "TPM"
+    ],
+    "09-templates/design-document-template.md": [
+      "SA",
+      "SDE",
+      "PE"
+    ],
+    "09-templates/adr-template.md": [
+      "PE",
+      "SA",
+      "SDE"
+    ],
+    "01-engineering-practices/production-readiness-review.md": [
+      "SRE",
+      "SDE",
+      "TPM"
+    ],
+    "01-engineering-practices/technical-debt-management.md": [
+      "EM",
+      "SDE",
+      "PE"
+    ],
+    "01-engineering-practices/on-call-and-incident-response.md": [
+      "SRE",
+      "SDE",
+      "EM"
+    ],
+    "01-engineering-practices/observability-and-slos.md": [
+      "SRE",
+      "SDE"
+    ],
+    "01-engineering-practices/ci-cd-and-deployment-safety.md": [
+      "SDE",
+      "SRE"
+    ],
+    "01-engineering-practices/code-quality-and-review.md": [
+      "SDE",
+      "PE"
+    ],
+    "01-engineering-practices/security-engineering.md": [
+      "SDE",
+      "SA",
+      "SRE"
+    ],
+    "03-scaling-and-reliability/capacity-planning-and-cost.md": [
+      "SRE",
+      "EM",
+      "SA"
+    ],
+    "04-aws-cloud-enforcement/tagging-and-cost-governance.md": [
+      "SA",
+      "EM",
+      "SRE"
+    ]
   }
 }
