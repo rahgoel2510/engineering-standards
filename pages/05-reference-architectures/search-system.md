@@ -9,6 +9,19 @@ A search system lets users find relevant documents from a large corpus by keywor
 
 > **Tenet:** The index is a disposable, rebuildable projection of the source of truth. Design the rebuild first, then the incremental path.
 
+## In 60 seconds
+
+- **Design question it answers:** How do we let users find things fast in a huge catalogue, while keeping results fresh and permission-safe?
+- **Why it matters:** A search index that cannot be rebuilt or kept in step with the source shows stale or deleted items. It can also leak content users should not see.
+- **What you do:**
+    1. Treat the index as a rebuildable copy; design the full rebuild first.
+    2. Feed the index from a change stream of the source, not from dual writes.
+    3. Size shards at 30 to 50 GB, and set mappings explicitly.
+    4. Filter every query by the caller's identity so people see only allowed items.
+    5. Measure relevance offline and online, and block releases that make it worse.
+- **Start with:** [Event-Driven Architecture and CQRS](../02-system-design/event-driven-and-cqrs.md), for how read copies are built from events and replayed.
+- **Where it fits:** Use it as a benchmark while writing the design document for an EWP, the plan that answers an EWR; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Problem and customer
 
 Press release: Today we launched Search. Type a few words and the best result is on the first screen in under 200 ms, spelling mistakes are forgiven, and filters narrow results instantly. When an item changes, search reflects the change within a minute, so customers never find stale or deleted content.
@@ -38,7 +51,7 @@ Non-functional:
 - Raw corpus: 500M x 2 KB = 1 TB of source text.
 - Index size: inverted index plus doc values plus stored fields is typically 1.0-1.5x source text; use 1.5 TB. With 1 replica = 3 TB; with 2 replicas for availability and read throughput = 4.5 TB.
 - Shard sizing: target 30-50 GB per shard for fast recovery and merges. 1.5 TB / 40 GB = about 38, round to 40 primary shards. Each shard has about 12.5M documents.
-- Query load: 10,000 queries/s peak. A well-tuned data node serves about 200-500 queries/s of mixed complexity per shard copy at p99 200 ms. Each query touches all 40 shards (scatter-gather), so work per query = 40 shard-searches; total shard-searches = 400,000/s peak. If one shard copy handles about 1,000 simple shard-searches/s, we need 400 shard-copies in service; with 40 shards that is 10 copies per shard (replicas). Thus read throughput, not storage, dictates replica count: plan 3 replicas initially and add via autoscaling; verify with load tests. Cache and routing reduce this (see deep dive 2).
+- Query load: 10,000 queries/s peak. Each query touches all 40 shards (scatter-gather), so work per query = 40 shard-searches; total = 10,000 x 40 = 400,000 shard-searches/s at peak. Assume one shard copy handles about 1,000 shard-searches/s at p99 200 ms (an assumption for simple filtered queries; verify with a load test, and expect 200 to 500 for complex queries). Then 400,000 / 1,000 = 400 shard copies in service, which is 400 / 40 = 10 copies per shard (1 primary + 9 replicas) = 10 x 1.5 TB = 15 TB. So read throughput, not storage or availability, dictates replica count. Plan: start with 1 primary + 2 replicas (3 copies per shard, one per AZ, 4.5 TB), which serves 3 x 40 = 120 shard-copies x 1,000 = 120,000 shard-searches/s = 3,000 queries/s; reach 10,000 queries/s by caching results (a result-cache hit ratio of about 70 percent leaves 3,000 queries/s for the cluster) and tenant routing (see deep dive 2), and add replicas by autoscaling if the load test says otherwise.
 - Indexing load: 500M docs with 5% daily change = 25M updates/day = 290/s average; bursts 20x (bulk imports) = 5,800/s. Bulk indexing at about 5-10K docs/s per node is available, so ingestion is not the bottleneck; refresh and merge cost is.
 - Full reindex: 500M docs at 50K docs/s aggregate cluster throughput = 10,000 s = 2.8 hours; allow a 12 hour budget with throttling.
 - Memory: keep hot index segments in OS page cache; rule of thumb is memory for about 50% of the hot index on data nodes plus 50% of RAM (max about 30 GB) for the JVM heap.
@@ -72,7 +85,7 @@ Pagination: use search-after cursors (sort values of the last hit) for deep pagi
 ```diagram
 title: Indexing path
 stages: Source of truth ~ DynamoDB / Aurora | Change stream ~ DynamoDB Streams / CDC via DMS or outbox | Kinesis / SQS doc-changes | Indexer workers ~ transform, enrich, denormalise, batch 500-1000 | OpenSearch bulk API ~ index alias: catalog
-cols: Failures go to DLQ + replay | Master nodes x3 (dedicated) | Data nodes: 40 primary shards x (1 + 3 replicas), across 3 AZ
+cols: Failures go to DLQ + replay | Master nodes x3 (dedicated) | Data nodes: 40 primary shards x (1 + 2 replicas), across 3 AZ
 title: Rebuild path
 stages: S3 snapshot export of source | Glue/Batch job | New index catalog-vN | Verify | Alias flip
 title: Query path

@@ -7,23 +7,34 @@ Documentation is how decisions, operations and knowledge outlive the people who 
 
 > **Tenet:** Writing is thinking. A decision that cannot be written down clearly is not yet a decision.
 
+## In 60 seconds
+
+- **Why it matters:** A stale runbook cost one team 90 minutes during an outage. It described a database that had already been migrated.
+- **What you do:**
+    1. Give each service repository a README with owner, build, deploy and dashboard links.
+    2. Write a narrative design doc before building any new service.
+    3. Record big decisions as short architecture decision records (ADRs).
+    4. Give every paging alarm a runbook, and have a non-author test it.
+    5. Name an owner for each doc, and review operational docs every 6 months.
+- **Start with:** [Template: Design Document (Narrative)](../09-templates/design-document-template.md), to draft your first narrative.
+
 ## Why this matters
 
 A key service is owned by two engineers. One leaves; the other is on leave when a cache stampede takes the service down. The runbook is a wiki page last edited 22 months ago and describes a database that was migrated. The on-call spends 90 minutes reconstructing how the system works. The documentation existed and was useless: nothing tied it to the code, nobody owned it, and no one noticed it had rotted.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|---|---|---|---|
-| STD-DOC-001 | Must | Each service repository has a README with purpose, owner, how to build and run, how to deploy, and links to dashboards, runbooks and design docs. | CI check for required README sections; repo template |
-| STD-DOC-002 | Must | Any new service, one-way-door change or cross-team API change has a narrative design document reviewed before build. | Design review gate; doc link in ticket |
-| STD-DOC-003 | Must | Significant architecture decisions are recorded as ADRs in the repo or the ADR log. | ADR directory lint; review sampling |
-| STD-DOC-004 | Must | Every alarm that pages has a runbook with symptoms, impact, diagnosis steps, mitigations and escalation. | Alarm-to-runbook link check in IaC |
-| STD-DOC-005 | Must | Public and internal APIs have a machine-readable specification (OpenAPI, AsyncAPI, protobuf or schema registry entry) that is the source of truth and tested against the implementation. | Contract tests in CI; spec lint |
-| STD-DOC-006 | Should | Docs live in version control alongside the code they describe (docs-as-code) and change in the same PR as the behavior they document. | PR template check; CODEOWNERS on docs paths |
-| STD-DOC-007 | Should | Every document has a named owner and a last-reviewed date; operational docs are reviewed at least every 6 months. | Doc freshness report; stale-doc bot |
-| STD-DOC-008 | Must | Documents contain no secrets, credentials or unmasked personal data. | Secret scan on docs repos |
-| STD-DOC-009 | Should | Decisions are written as narratives of up to 6 pages with a one-page summary, not as slide decks. | Design review intake |
+| Level | Statement | Verified by |
+|---|---|---|
+| Must | Each service repository has a README with purpose, owner, how to build and run, how to deploy, and links to dashboards, runbooks and design docs. | CI check for required README sections; repo template |
+| Must | Any new service, one-way-door change or cross-team API change has a narrative design document reviewed before build. | Design review gate; doc link in ticket |
+| Must | Significant architecture decisions are recorded as ADRs in the repo or the ADR log. | ADR directory lint; review sampling |
+| Must | Every alarm that pages has a runbook with symptoms, impact, diagnosis steps, mitigations and escalation. | Alarm-to-runbook link check in IaC |
+| Must | Public and internal APIs have a machine-readable specification (OpenAPI, AsyncAPI, protobuf or schema registry entry) that is the source of truth and tested against the implementation. | Contract tests in CI; spec lint |
+| Should | Docs live in version control alongside the code they describe (docs-as-code) and change in the same PR as the behavior they document. | PR template check; CODEOWNERS on docs paths |
+| Should | Every document has a named owner and a last-reviewed date; operational docs are reviewed at least every 6 months. | Doc freshness report; stale-doc bot |
+| Must | Documents contain no secrets, credentials or unmasked personal data. | Secret scan on docs repos |
+| Should | Decisions are written as narratives of up to 6 pages with a one-page summary, not as slide decks. | Design review intake |
 
 ## How it works
 
@@ -73,7 +84,7 @@ A narrative earns a Bar Raiser's trust when it contains: numbers (traffic, laten
 An ADR is short (one page): context, decision, status, consequences. Number them, never edit history, and supersede instead. Use the [Template: ADR](../09-templates/adr-template.md) and register decisions with cross-team impact in the [ADR Log](../06-architecture-governance/adr-log.md).
 
 ```markdown
-# ADR-0042: Use DynamoDB for session state
+# ADR-0131 (example number): Use DynamoDB for session state
 Status: Accepted (supersedes ADR-0017)
 Context: Session reads are 12k rps with 5 ms p99 target; relational store saturates at 3k rps.
 Decision: Store sessions in DynamoDB with TTL; on-demand capacity.

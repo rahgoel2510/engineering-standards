@@ -17,6 +17,8 @@ import argparse
 import confluence_design as CD
 import site_landing as L
 import site_journey as JR
+import site_nav as N
+import site_roadmap as RM
 import html
 import json
 import math
@@ -40,7 +42,7 @@ ROOT = P.ROOT
 REPO = ROOT.parent
 SPACE_NAME = CD.BRAND.get("title", "Engineering Playbook")          # change with --name; it is only the label of the space in this preview
 STD_RE = re.compile(r"\bSTD-[A-Z]+-\d+\b")
-STD_ROW_RE = re.compile(r"^\|\s*(STD-[A-Z]+-\d+)\s*\|(.*)\|\s*$")
+STD_ROW_RE = re.compile(r"^\|\s*(?:(STD-[A-Z]+-\d+)\s*\|\s*)?(Must|Should|May)\s*\|(.*)\|\s*$")
 LEVELS = {"Must", "Should", "May"}
 REVIEW_DIR = "_review"
 INFO_WORDS = P.INFO_WORDS
@@ -209,7 +211,29 @@ def diagram_html(spec: str) -> str:
     return "".join(out)
 
 
+_LIST_ITEM = re.compile(r"^(\s*)([-*+]|\d+[.)])\s+")
+
+
+def nest_lists(text: str) -> str:
+    """CommonMark nests a list under an item when it is indented by the item's content width (two or three spaces).
+    Python-Markdown wants four. Re-indent such nested items to four spaces so both readers agree. Fenced code is left alone."""
+    out, fence, in_list = [], False, False
+    for line in text.split("\n"):
+        if re.match(r"^\s*(```|~~~)", line):
+            fence = not fence
+        m = None if fence else _LIST_ITEM.match(line)
+        if m and in_list and len(m.group(1)) in (2, 3):
+            line = "    " + line[len(m.group(1)):]
+        if m:
+            in_list = True
+        elif line.strip() and not line.startswith((" ", "\t")):
+            in_list = False
+        out.append(line)
+    return "\n".join(out)
+
+
 def md_to_html(text: str):
+    text = nest_lists(text)
     md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc"],
                            extension_configs={"toc": {"toc_depth": "2-3"}})
     return md.convert(text), md.toc_tokens
@@ -308,14 +332,20 @@ def parse_register(pages: list):
     for pg in pages:
         if pg.kind != "handbook":
             continue
+        n = 0
+        folder = pg.id[2:].split("/")[0] if "/" in pg.id[2:] else "root"
         for line in pg.md.split("\n"):
             m = STD_ROW_RE.match(line)
             if not m:
                 continue
-            cells = [c.strip() for c in m.group(2).split("|")]
-            rows.append({"id": m.group(1), "level": cells[0] if cells and cells[0] in LEVELS else "",
-                         "statement": cells[1] if len(cells) > 1 else "",
-                         "verifier": cells[2] if len(cells) > 2 else "", "page": pg})
+            n += 1
+            cells = [c.strip() for c in m.group(3).split("|")]
+            # Rule codes are no longer written in pages. Rows get a hidden key from the page and position.
+            key = m.group(1) or f"{pg.id[2:-3]}#{n}"
+            rows.append({"id": key, "level": m.group(2),
+                         "statement": cells[0] if cells else "",
+                         "verifier": cells[1] if len(cells) > 1 else "", "page": pg, "n": n,
+                         "area": re.sub(r"^\d+-", "", folder)})
     counts = {}
     for r in rows:
         counts[r["id"]] = counts.get(r["id"], 0) + 1
@@ -324,7 +354,6 @@ def parse_register(pages: list):
         seen[r["id"]] = seen.get(r["id"], 0) + 1
         r["dup"] = counts[r["id"]] > 1
         r["anchor"] = r["id"] if seen[r["id"]] == 1 else f'{r["id"]}-{seen[r["id"]]}'
-        r["area"] = r["id"].split("-")[1]
     return rows
 
 
@@ -348,8 +377,8 @@ def render_register(rows, cur: Page) -> str:
     dups = sorted({r["id"] for r in rows if r["dup"]})
     areas = sorted({r["area"] for r in rows})
     o = ['<p>Reviewer view, generated from the standard tables in every handbook page.</p>',
-         f'<p><b>{len({r["id"] for r in rows})}</b> unique IDs, <b>{len(rows)}</b> rows, <b>{by_level.get("Must", 0)}</b> Must, '
-         f'<b>{by_level.get("Should", 0)}</b> Should, <b>{len(dups)}</b> IDs defined more than once.</p>']
+         f'<p><b>{len({r["id"] for r in rows})}</b> unique rules, <b>{len(rows)}</b> rows, <b>{by_level.get("Must", 0)}</b> Must, '
+         f'<b>{by_level.get("Should", 0)}</b> Should, <b>{len(dups)}</b> rules defined more than once.</p>']
     if dups:
         o.append('<div class="macro warning"><span class="micon">!</span><div class="mbody"><p><strong>Duplicate IDs:</strong> '
                  + ", ".join(f'<a href="#{d}">{d}</a>' for d in dups[:60]) + "</p></div></div>")
@@ -358,10 +387,10 @@ def render_register(rows, cur: Page) -> str:
              '<select id="ra"><option value="">All areas</option>' + "".join(f"<option>{a}</option>" for a in areas) +
              '</select><span id="rc"></span></div>')
     o.append('<div class="tw"><table class="confluenceTable filterable" data-filter="rf" data-level="rl" data-area="ra" data-count="rc">'
-             '<thead><tr><th>ID</th><th>Level</th><th>Statement</th><th>Verified or enforced by</th><th>Page</th></tr></thead><tbody>')
+             '<thead><tr><th>#</th><th>Level</th><th>Statement</th><th>Verified or enforced by</th><th>Page</th></tr></thead><tbody>')
     for r in rows:
         flag = " <em>(duplicate)</em>" if r["dup"] else ""
-        o.append(f'<tr data-level="{_esc(r["level"])}" data-area="{r["area"]}" id="{r["anchor"]}"><td><strong>{r["id"]}</strong>{flag}</td>'
+        o.append(f'<tr data-level="{_esc(r["level"])}" data-area="{r["area"]}" id="{r["anchor"]}"><td><strong>{r["n"]}</strong>{flag}</td>'
                  f'<td>{_esc(r["level"])}</td><td>{_inline_md(r["statement"])}</td><td>{_inline_md(r["verifier"])}</td>'
                  f'<td><a href="{rel_link(cur, r["page"].out)}">{_esc(r["page"].title)}</a></td></tr>')
     o.append("</tbody></table></div>")
@@ -468,10 +497,16 @@ def logo_html(root: str) -> str:
 
 
 def page_shell(pg: Page, body: str, tree: str, review: bool, labels_footer: str = "", hero: str = "",
-               rail: str = "", pager: str = "", wide: bool = False) -> str:
+               rail: str = "", pager: str = "", wide: bool = False, stop: int = 0, topbar: str = "") -> str:
     root = pg.root_prefix()
+    stop_html = ""
+    if 0 < stop <= len(RM.STOPS):
+        st = RM.STOPS[stop - 1]
+        stop_html = (f'<a class="stopchip" style="--c:{st[5]}" href="{root}index.html#roadmap" title="Back to the roadmap">'
+                     f'<i>{st[0]}</i>Roadmap stop {st[0]}: {_esc(st[1])}</a>')
+    body_cls = "home learn" if pg.kind == "learn" else ("home" if pg.parent is None and pg.kind == "handbook" else "")
     crumbs = breadcrumbs(pg)
-    crumb_html = f'<div class="breadcrumbs">{crumbs}</div>' if crumbs else ""
+    crumb_html = stop_html + (f'<div class="breadcrumbs">{crumbs}</div>' if crumbs else "")
     head = hero if hero != "" else (f'<h1 class="title">{_esc(pg.title)}</h1>' if pg.kind != "handbook" or pg.parent else "")
     review_chip = '<span class="review-chip">Reviewer build</span>' if review else ""
     brand_line = " &middot; ".join(_esc(x) for x in (CD.BRAND.get("byline"), CD.BRAND.get("tagline"), CD.BRAND.get("disclaimer")) if x)
@@ -480,13 +515,13 @@ def page_shell(pg: Page, body: str, tree: str, review: bool, labels_footer: str 
               '<div class="comment-box"><span class="avatar">&nbsp;</span><span>Write a comment&hellip;</span></div></section>')
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{_esc(SPACE_NAME if pg.parent is None and pg.kind == 'handbook' else pg.title)} - {_esc(SPACE_NAME)}</title>
+<title>{_esc(SPACE_NAME) if pg.parent is None and pg.kind == 'handbook' else _esc(pg.title) + ' - ' + _esc(SPACE_NAME)}</title>
 {font_link()}<link rel="stylesheet" href="{root}assets/site.css"></head>
-<body data-root="{root}"{' class="home"' if pg.parent is None and pg.kind == 'handbook' else ''}>
+<body data-root="{root}"{f' data-stop="{stop}"' if stop else ''}{f' class="{body_cls}"' if body_cls else ''}>
 <header class="topnav"><button id="navtoggle" aria-label="Toggle sidebar">&#9776;</button>
 <a class="appname" href="{root}index.html">{logo_html(root)}{_esc(SPACE_NAME)}</a>
-<nav class="toplinks"><span>Recent</span><span>Spaces</span></nav><span class="create">Create</span>
-<div class="searchbox"><input id="q" type="search" placeholder="Search" autocomplete="off"><div id="results"></div></div>
+{topbar or '<nav class="toplinks"><span>Recent</span><span>Spaces</span></nav><span class="create">Create</span>'}
+<div class="searchbox"><input id="q" type="search" placeholder="Search" autocomplete="off"><span class="kh">Ctrl K</span><div id="results"></div></div>
 {review_chip}<span class="iconbtn" title="Help">?</span><span class="me">&nbsp;</span></header>
 <div class="shell"><nav id="tree" aria-label="Space navigation">
 <div class="spacehead"><span class="spaceicon">{_esc(SPACE_NAME[:1])}</span><div><b>{_esc(SPACE_NAME)}</b></div></div>{tree}</nav>
@@ -632,6 +667,11 @@ def build(out_dir: Path, review: bool = False) -> dict:
     broken: list = []
 
     D.compute_facts(pages, rows, ROOT / "pages")
+    nav = N.Nav(pages, home, rel_link, Page)
+    by_rel_all = {p.id[2:]: p for p in pages if p.kind == "handbook"}
+    n_content = sum(1 for p in pages if p.kind == "handbook" and not p.is_index)
+    n_rules = len({r["id"] for r in rows})
+    learn_rest = ("", "")
     index, nodes = [], []
     for p in pages:
         toc_tokens = []
@@ -658,7 +698,8 @@ def build(out_dir: Path, review: bool = False) -> dict:
             sec_title = (p.parent.title if p.parent and p.parent.parent else
                          (p.title if p.parent else SPACE_NAME))
             if p.parent is None:
-                body = L.render_landing(p, pages, rows, rel_link, tenet_html, body, SPACE_NAME)
+                learn_rest = (tenet_html, body)
+                body = RM.render_home(p, home, by_rel_all, rel_link, {"pages": n_content, "rules": n_rules}, nav.fit(p) + nav.picker(p))
                 wide = True
             elif p.is_index:
                 body = D.render_section(p, rel_link, body)
@@ -676,20 +717,35 @@ def build(out_dir: Path, review: bool = False) -> dict:
                              + "".join(f'<span class="label">{_esc(l)}</span>' for l in labels) + "</div>")
         elif p.kind == "group" and p.children:
             body += children_macro(p)
-        tree = tree_html(p, home) + (review_tree(p, extras) if review else "")
+        if p.kind == "generated" and p.meta.get("wide"):
+            wide = True
+        if p.kind == "handbook" and p.parent is not None:
+            body = nav.ribbon(p) + nav.prepare_body(p, body) + nav.whatnext(p)
+        tree = nav.menu(p) + (review_tree(p, extras) if review else "")
         out_file = out_dir / p.out
         out_file.parent.mkdir(parents=True, exist_ok=True)
-        out_file.write_text(page_shell(p, body, tree, review, labels_footer, hero, rail, pager, wide), encoding="utf-8")
+        stop = RM.stop_of(D.facts(p)["section"]) if p.kind == "handbook" and p.parent is not None else 0
+        out_file.write_text(page_shell(p, body, tree, review, labels_footer, hero, rail, pager, wide, stop, nav.topbar(p, p.root_prefix())), encoding="utf-8")
         text = plain_text(p.md) if p.md else plain_text(re.sub(r"<[^>]+>", " ", p.html_body))
         index.append({"id": p.id, "title": p.title, "text": text[:8000]})
         nodes.append({"id": p.id, "title": p.title, "path": p.out})
 
+    # Learning hub: the explainers, role paths, pillars and quiz, kept off the light home page
+    learn = Page(id="g:learn", title="Learning hub", kind="learn", out="learn/index.html")
+    lbody = L.render_landing(home, pages, rows, lambda _frm, to: rel_link(learn, to), learn_rest[0], learn_rest[1], SPACE_NAME, learn=True)
+    lfile = out_dir / learn.out
+    lfile.parent.mkdir(parents=True, exist_ok=True)
+    lfile.write_text(page_shell(learn, lbody, nav.menu(learn), review, "", " ", "", "", True, 0, nav.topbar(learn, learn.root_prefix())), encoding="utf-8")
+    index.append({"id": learn.id, "title": learn.title, "text": "learning hub role paths how work flows pillars quiz anatomy of a standard"})
+    nodes.append({"id": learn.id, "title": learn.title, "path": learn.out})
+
     assets = out_dir / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    (assets / "site.css").write_text(D.CSS + L.CSS + JR.CSS + theme_css(THEME), encoding="utf-8")
-    (assets / "site.js").write_text(JS + D.JS + L.JS + JR.JS, encoding="utf-8")
+    (assets / "site.css").write_text(D.CSS + L.CSS + JR.CSS + RM.CSS + N.CSS + theme_css(THEME), encoding="utf-8")
+    (assets / "site.js").write_text(JS + D.JS + L.JS + JR.JS + RM.JS + N.JS, encoding="utf-8")
     (assets / "index.js").write_text("window.SITE=" + json.dumps({"nodes": nodes}, ensure_ascii=False) + ";\n"
-                                     "window.INDEX=" + json.dumps(index, ensure_ascii=False) + ";\n", encoding="utf-8")
+                                     "window.INDEX=" + json.dumps(index, ensure_ascii=False) + ";\n"
+                                     + RM.roadmap_json({r: pg.out for r, pg in by_rel_all.items()}), encoding="utf-8")
     lp = THEME.get("logo_path") if THEME else ""
     if lp and (ROOT / lp).exists():
         import shutil

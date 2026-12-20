@@ -7,38 +7,50 @@ A baseline is the configuration every account and VPC starts with and cannot dro
 
 > **Tenet:** Secure by default means the secure path is the easiest path. If a team must do extra work to be safe, a fraction of teams will not.
 
+## In 60 seconds
+
+- **Why it matters:** A database in a public subnet or an open security group is a five-minute mistake that ends in a breach notice. Baselines remove that choice.
+- **What you do:**
+    1. Build virtual private clouds (VPCs) from the shared module; keep databases off the internet.
+    2. Put public apps behind CloudFront or a load balancer with a web application firewall.
+    3. Encrypt data at rest; keep secrets in Secrets Manager with 30-day rotation.
+    4. Back up critical data to another account and test restores each quarter.
+    5. Send private subnet internet traffic through a central, allow-listed path.
+- **Where it fits:** The shared modules deliver this at build; it applies now to new AWS work, and migrated workloads follow the same network and encryption baseline (see [Azure to AWS Migration](../11-azure-to-aws-migration/README.md)).
+- **Start with:** [Infrastructure as Code Standards](infrastructure-as-code.md): shared modules deliver these baselines for you.
+
 ## Why this matters
 
 A public subnet with a database, a security group open to the internet, an unencrypted snapshot shared across accounts: each is a five-minute mistake that ends in a breach notification. Teams under delivery pressure take shortcuts when the secure design requires a ticket and a week. Baselines remove the choice: the shared VPC module has no route from the data tier to an internet gateway, the KMS key policy template already separates administrators from users, and every database is created inside an AWS Backup plan through tags.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AWS-056 | Must | VPCs use the three-tier subnet layout (public, private-app, private-data) across at least 2 AZs (3 for Prod), created from the shared VPC module. | Checkov and OPA policy on VPC resources; Config rule `vpc-default-security-group-closed` |
-| STD-AWS-057 | Must | Data-tier resources (databases, caches, search) have no route to an internet gateway and no public IP. | Config `rds-instance-public-access-check`, `ec2-instance-no-public-ip`, `opensearch-in-vpc-only`; Security Hub RDS.2 |
-| STD-AWS-058 | Must | VPC Flow Logs are enabled on every VPC to the Log Archive account; Route 53 Resolver query logging is enabled. | Config `vpc-flow-logs-enabled`; Security Hub EC2.6 |
-| STD-AWS-059 | Must | Gateway endpoints for S3 and DynamoDB, and interface endpoints for high-volume services (ECR, Secrets Manager, STS, CloudWatch Logs, KMS, SSM), exist in every VPC with endpoint policies. | Baseline module test; Config custom rule listing required endpoints |
-| STD-AWS-060 | Must | Internet egress from private subnets flows through a centrally managed path (NAT with firewall or proxy) with domain allow-listing for Prod. | Route table check in OPA; AWS Network Firewall rule group in Git |
-| STD-AWS-061 | Must | No security group allows 0.0.0.0/0 or ::/0 ingress on any port except 80 and 443 on internet-facing load balancers. Admin access uses SSM Session Manager, not SSH or RDP. | Config `restricted-ssh`, `restricted-common-ports`; Security Hub EC2.18, EC2.19 |
-| STD-AWS-062 | Must | Internet-facing HTTP endpoints are behind CloudFront or ALB with AWS WAF (managed rule groups) attached; Shield Standard everywhere, Shield Advanced for TBD tier-0 services. | Config `wafv2-web-acl-not-empty`-style check plus custom rule `alb-waf-enabled`; Security Hub ELB.x |
-| STD-AWS-063 | Must | TLS 1.2 minimum, TLS 1.3 preferred; ALB, CloudFront and API Gateway use current AWS security policies; certificates come from ACM with auto-renewal. | Config `alb-http-to-https-redirection-check`, `elbv2-acm-certificate-required`; Security Hub ELB.17 and CloudFront.x |
-| STD-AWS-064 | Must | All data at rest is encrypted. Confidential and Restricted data uses customer managed KMS keys (CMKs), with automatic rotation enabled. | Config `encrypted-volumes`, `rds-storage-encrypted`, `s3-default-encryption-kms`, `cmk-backing-key-rotation-enabled` |
-| STD-AWS-065 | Must | KMS key policies separate key administrators from key users, never grant `kms:*` to `*`, and restrict cross-account use to named principals or `aws:PrincipalOrgID`. | Access Analyzer external-access findings; IAM policy validation in CI |
-| STD-AWS-066 | Must | Secrets live in AWS Secrets Manager (or SSM Parameter Store SecureString for non-rotating config); database credentials rotate automatically at 30 days or less. | Config `secretsmanager-rotation-enabled-check`, `secretsmanager-scheduled-rotation-success-check`; Security Hub SecretsManager.1, .4 |
-| STD-AWS-067 | Must | Workloads fetch secrets at runtime via role; no secrets in environment-baked images, source, IaC state or CI variables beyond bootstrap tokens. | Gitleaks in CI; ECS/Lambda task-definition scan for plaintext secret environment variables |
-| STD-AWS-068 | Must | Every stateful resource of classification Confidential or above is covered by an AWS Backup plan with cross-account copy to a backup account; vault lock in compliance mode for Restricted. | Config `rds-in-backup-plan`, `ebs-in-backup-plan`, `dynamodb-in-backup-plan`, `efs-in-backup-plan`; restore test report |
-| STD-AWS-069 | Must | Restores are tested at least quarterly for Tier-1 data stores; results recorded. | Backup Audit Manager framework report; ORR checklist |
-| STD-AWS-070 | Should | Inter-service traffic inside a VPC is encrypted in transit (TLS or mesh mTLS) for Confidential and above. | Architecture review; Security Hub controls for in-transit encryption per service |
-| STD-AWS-071 | Must | Default VPCs are deleted in every Region of every account; no default security group rules. | Config `vpc-default-security-group-closed`; vending pipeline step |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | VPCs use the three-tier subnet layout (public, private-app, private-data) across at least 2 AZs (3 for Prod), created from the shared VPC module. | Checkov and OPA policy on VPC resources; Config rule `vpc-default-security-group-closed` |
+| Must | Data-tier resources (databases, caches, search) have no route to an internet gateway and no public IP. | Config `rds-instance-public-access-check`, `ec2-instance-no-public-ip`, `opensearch-in-vpc-only`; Security Hub RDS.2 |
+| Must | VPC Flow Logs are enabled on every VPC to the Log Archive account; Route 53 Resolver query logging is enabled. | Config `vpc-flow-logs-enabled`; Security Hub EC2.6 |
+| Must | Gateway endpoints for S3 and DynamoDB, and interface endpoints for high-volume services (ECR, Secrets Manager, STS, CloudWatch Logs, KMS, SSM), exist in every VPC with endpoint policies. | Baseline module test; Config custom rule listing required endpoints |
+| Must | Internet egress from private subnets flows through a centrally managed path (NAT with firewall or proxy) with domain allow-listing for Prod. | Route table check in OPA; AWS Network Firewall rule group in Git |
+| Must | No security group allows 0.0.0.0/0 or ::/0 ingress on any port except 80 and 443 on internet-facing load balancers. Admin access uses SSM Session Manager, not SSH or RDP. | Config `restricted-ssh`, `restricted-common-ports`; Security Hub EC2.18, EC2.19 |
+| Must | Internet-facing HTTP endpoints are behind CloudFront or ALB with AWS WAF (managed rule groups) attached; Shield Standard everywhere, Shield Advanced for TBD tier-0 services. | Config `wafv2-web-acl-not-empty`-style check plus custom rule `alb-waf-enabled`; Security Hub ELB.x |
+| Must | TLS 1.2 minimum, TLS 1.3 preferred; ALB, CloudFront and API Gateway use current AWS security policies; certificates come from ACM with auto-renewal. | Config `alb-http-to-https-redirection-check`, `elbv2-acm-certificate-required`; Security Hub ELB.17 and CloudFront.x |
+| Must | All data at rest is encrypted. Confidential and Restricted data uses customer managed KMS keys (CMKs), with automatic rotation enabled. | Config `encrypted-volumes`, `rds-storage-encrypted`, `s3-default-encryption-kms`, `cmk-backing-key-rotation-enabled` |
+| Must | KMS key policies separate key administrators from key users, never grant `kms:*` to `*`, and restrict cross-account use to named principals or `aws:PrincipalOrgID`. | Access Analyzer external-access findings; IAM policy validation in CI |
+| Must | Secrets live in AWS Secrets Manager (or SSM Parameter Store SecureString for non-rotating config); database credentials rotate automatically at 30 days or less. | Config `secretsmanager-rotation-enabled-check`, `secretsmanager-scheduled-rotation-success-check`; Security Hub SecretsManager.1, .4 |
+| Must | Workloads fetch secrets at runtime via role; no secrets in environment-baked images, source, IaC state or CI variables beyond bootstrap tokens. | Gitleaks in CI; ECS/Lambda task-definition scan for plaintext secret environment variables |
+| Must | Every stateful resource of classification Confidential or above is covered by an AWS Backup plan with cross-account copy to a backup account; vault lock in compliance mode for Restricted. | Config `rds-in-backup-plan`, `ebs-in-backup-plan`, `dynamodb-in-backup-plan`, `efs-in-backup-plan`; restore test report |
+| Must | Restores are tested at least quarterly for Tier 0 and 1 data stores; results recorded. | Backup Audit Manager framework report; ORR checklist |
+| Should | Inter-service traffic inside a VPC is encrypted in transit (TLS or mesh mTLS) for Confidential and above. | Architecture review; Security Hub controls for in-transit encryption per service |
+| Must | Default VPCs are deleted in every Region of every account; no default security group rules. | Config `vpc-default-security-group-closed`; vending pipeline step |
 
 ## How it works
 
 ### VPC design
 
-Default IPv4 plan: Cubic assigns CIDRs from an organization-wide IPAM pool (AWS VPC IPAM in the Network account) so ranges never overlap. A typical workload VPC is a /20 (4,096 addresses): TBD supernet allocation owned by the Network team.
+Default IPv4 plan: Cubic assigns CIDRs from an organization-wide IPAM pool (AWS VPC IPAM in the Network account) so ranges never overlap. A typical workload VPC is a /19 (8,192 addresses): TBD supernet allocation owned by the Network team. The layout below uses 3 AZs x (/24 + /22 + /24) = 3 x 1,536 = 4,608 addresses, so a /20 (4,096) would not fit; the /19 leaves about 3,500 spare for growth.
 
-**VPC 10.TBD.0.0/20 (3 AZs, Prod)**
+**VPC 10.TBD.0.0/19 (3 AZs, Prod)**
 
 ```mermaid
 flowchart TB
@@ -151,20 +163,22 @@ Note that granting the account root principal in the key policy enables IAM poli
 
 ### Backup baseline (AWS Backup)
 
-| Tier | Plan | Frequency | Retention | Copy |
-|------|------|-----------|-----------|------|
-| Tier 1 (critical data) | `tier1-continuous` | Continuous (PITR where supported) plus daily | 35 days PITR, daily 90 days, monthly 1 year (TBD per policy) | Cross-account vault and cross-Region |
-| Tier 2 | `tier2-daily` | Daily | 35 days | Cross-account |
-| Tier 3 (rebuildable) | `tier3-weekly` | Weekly | 4 weeks | None |
+Tiers are the service tiers (0 to 3) defined in [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md#service-tiers-default-targets); each backup frequency must be at least as frequent as that tier's RPO.
 
-Selection is by tag: resources tagged `backup=tier1` are picked up automatically by the plan, so backup coverage is a tagging decision. Vaults use KMS CMKs; a Restricted vault uses Vault Lock in compliance mode after a 3-day cooling-off. A backup that has never been restored is a hypothesis; see STD-AWS-069. RPO and RTO targets come from the service's tier in [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md).
+| Service tier | Plan | Frequency | Retention | Copy |
+|--------------|------|-----------|-----------|------|
+| Tier 0 and 1 (critical data) | `tier01-continuous` | Continuous (PITR where supported) plus daily | 35 days PITR, daily 90 days, monthly 1 year (TBD per policy) | Cross-account vault and cross-Region |
+| Tier 2 | `tier2-pitr-daily` | PITR where supported (for the RPO under 1 hour), plus daily | 35 days | Cross-account |
+| Tier 3 (RPO under 24 hours) | `tier3-daily` | Daily | 14 days (TBD per policy) | Cross-account |
+
+Selection is by tag: resources tagged `backup=tier01` are picked up automatically by the plan, so backup coverage is a tagging decision. Vaults use KMS CMKs; a Restricted vault uses Vault Lock in compliance mode after a 3-day cooling-off. A backup that has never been restored is a hypothesis. RPO and RTO targets come from the service's tier in [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md).
 
 ```yaml
 BackupPlan:
   Type: AWS::Backup::BackupPlan
   Properties:
     BackupPlan:
-      BackupPlanName: tier1-continuous
+      BackupPlanName: tier01-continuous
       BackupPlanRule:
         - RuleName: daily-with-pitr
           TargetBackupVault: !Ref TierOneVault
@@ -172,16 +186,16 @@ BackupPlan:
           EnableContinuousBackup: true
           Lifecycle: { DeleteAfterDays: 35 }
           CopyActions:
-            - DestinationBackupVaultArn: arn:aws:backup:us-east-1:TBD-BACKUP-ACCOUNT:backup-vault:tier1-copy
+            - DestinationBackupVaultArn: arn:aws:backup:us-east-1:TBD-BACKUP-ACCOUNT:backup-vault:tier01-copy
               Lifecycle: { DeleteAfterDays: 90 }
 BackupSelection:
   Type: AWS::Backup::BackupSelection
   Properties:
     BackupPlanId: !Ref BackupPlan
     BackupSelection:
-      SelectionName: tag-tier1
+      SelectionName: tag-tier01
       IamRoleArn: !GetAtt BackupRole.Arn
-      ListOfTags: [{ ConditionType: STRINGEQUALS, ConditionKey: backup, ConditionValue: tier1 }]
+      ListOfTags: [{ ConditionType: STRINGEQUALS, ConditionKey: backup, ConditionValue: tier01 }]
 ```
 
 ## Trade-offs and decisions
@@ -208,7 +222,7 @@ BackupSelection:
 
 ## Worked example
 
-A new Tier-1 service needs a PostgreSQL database and a public API. The team uses the shared VPC module (3 AZs, data tier with no IGW route), instantiates the Aurora module (encrypted with a CMK from the key module, IAM auth enabled, deletion protection on, tag `backup=tier1`), and fronts the API with CloudFront plus an ALB with the baseline web ACL. The pipeline runs Checkov and OPA; the Aurora module already passes. Day one: Config shows `rds-in-backup-plan` compliant because of the tag, Security Hub shows zero new Highs, and the team's first restore test is scheduled in the ORR checklist. Had the team tried a public subnet for Aurora, the OPA rule would have failed the PR; had they bypassed IaC, `rds-instance-public-access-check` would have produced a High within minutes.
+A new Tier 1 service needs a PostgreSQL database and a public API. The team uses the shared VPC module (3 AZs, data tier with no IGW route), instantiates the Aurora module (encrypted with a CMK from the key module, IAM auth enabled, deletion protection on, tag `backup=tier01`), and fronts the API with CloudFront plus an ALB with the baseline web ACL. The pipeline runs Checkov and OPA; the Aurora module already passes. Day one: Config shows `rds-in-backup-plan` compliant because of the tag, Security Hub shows zero new Highs, and the team's first restore test is scheduled in the ORR checklist. Had the team tried a public subnet for Aurora, the OPA rule would have failed the PR; had they bypassed IaC, `rds-instance-public-access-check` would have produced a High within minutes.
 
 ## Review questions a Bar Raiser will ask
 

@@ -7,24 +7,36 @@ A feature that calls a large language model is a distributed system with a non-d
 
 > **Tenet:** If you cannot measure whether a prompt or model change made the feature better, you cannot ship the change. Evals are tests, and they gate the pipeline.
 
+## In 60 seconds
+
+- **Why it matters:** A prompt tuned by eye on five examples shipped, and summaries began to invent action items. Nobody could say what had changed.
+- **What you do:**
+    1. Store prompts and model settings in source control, with versions.
+    2. Pin the model version; never use a floating alias.
+    3. Build a golden test set and run evals in continuous integration (CI).
+    4. Block merge when a tracked metric drops beyond its tolerance.
+    5. Set latency, cost and token budgets, and define a fallback.
+- **Try it:** Write ten golden-set cases for one feature: easy, hard, adversarial and out-of-scope. Ask Kiro for a first draft, then fix them by hand.
+- **Start with:** [Agent and Tool Guardrails](agent-and-tool-guardrails.md), if your model can call tools or write data.
+
 ## Why this matters
 
 A team improves a summarization prompt by hand, eyeballs five examples, and ships. Two weeks later support reports that summaries invent action items. Nobody can say which change caused it, what quality was before, or whether the model provider silently updated the model behind an alias. There is no golden set, no version in the logs, and no rollback target. The remedy is not more care; it is mechanism: versioned prompts, pinned models, a regression suite, and telemetry that carries the version on every call.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AI-020 | Must | Prompts, system messages, tool schemas and retrieval configs are stored in source control, versioned, and referenced by version in every request log | Repo layout; log schema check |
-| STD-AI-021 | Must | Production uses a pinned model version, never a floating alias | IaC and config lint; review gate |
-| STD-AI-022 | Must | Every LLM feature has an eval suite with a golden set and a pass threshold, run in CI on every change to prompt, model, retrieval or code | CI job; required status check |
-| STD-AI-023 | Must | A regression gate blocks merge if any tracked metric drops beyond its tolerance versus the baseline | CI gate configuration |
-| STD-AI-024 | Must | Each feature defines latency, cost per request and token budgets, with alarms | CloudWatch alarms; ORR checklist |
-| STD-AI-025 | Must | PII is minimized, masked before the model where possible, and never logged raw; retention is defined | Data flow review; log sampling audit |
-| STD-AI-026 | Must | Model failure has a defined fallback (cached answer, smaller model, non-AI path, or clear error) | Failure-injection test; ORR |
-| STD-AI-027 | Should | Online quality is sampled and scored continuously, with user feedback captured | Dashboard; weekly review |
-| STD-AI-028 | Must | Model or prompt migrations follow a staged rollout with shadow or canary comparison | Release plan; deployment record |
-| STD-AI-029 | Must | User-controlled text and retrieved content are treated as untrusted input to the model | Threat model; red-team tests in eval suite |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Prompts, system messages, tool schemas and retrieval configs are stored in source control, versioned, and referenced by version in every request log | Repo layout; log schema check |
+| Must | Production uses a pinned model version, never a floating alias | IaC and config lint; review gate |
+| Must | Every LLM feature has an eval suite with a golden set and a pass threshold, run in CI on every change to prompt, model, retrieval or code | CI job; required status check |
+| Must | A regression gate blocks merge if any tracked metric drops beyond its tolerance versus the baseline | CI gate configuration |
+| Must | Each feature defines latency, cost per request and token budgets, with alarms | CloudWatch alarms; ORR checklist |
+| Must | PII is minimized, masked before the model where possible, and never logged raw; retention is defined | Data flow review; log sampling audit |
+| Must | Model failure has a defined fallback (cached answer, smaller model, non-AI path, or clear error) | Failure-injection test; ORR |
+| Should | Online quality is sampled and scored continuously, with user feedback captured | Dashboard; weekly review |
+| Must | Model or prompt migrations follow a staged rollout with shadow or canary comparison | Release plan; deployment record |
+| Must | User-controlled text and retrieved content are treated as untrusted input to the model | Threat model; red-team tests in eval suite |
 
 ## How it works
 

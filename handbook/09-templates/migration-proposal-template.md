@@ -3,7 +3,18 @@
 
 > **Status:** draft · **Owner:** TBD · **Labels:** template, migration, cutover
 
-Use this template to propose moving a system, data set or consumer population from an old implementation to a new one. It operationalizes the [Migration Playbook](../06-architecture-governance/migration-playbook.md) and is reviewed as Tier 1 or Tier 2 by the Architecture Committee. Copy the block below. The reviewer expects numbers for rollback, data verification and decommission, not intentions.
+Use this template to propose moving a system, data set or consumer population from an old implementation to a new one. It operationalizes the [Migration Playbook](../06-architecture-governance/migration-playbook.md) and is reviewed as R1 or R2 by the Architecture Committee. Copy the block below. The reviewer expects numbers for rollback, data verification and decommission, not intentions.
+
+## In 60 seconds
+
+- **Why it matters:** A migration without a rollback and a shutdown date drags on. You end up running two systems, paying twice, with data that no longer matches.
+- **What you do:**
+    1. Complete the Assess section first, including who calls your system.
+    2. Pick an incremental pattern; justify any big-bang move in writing.
+    3. Set rollback triggers with numbers, and rehearse the rollback.
+    4. Plan data checks and a dual-run period.
+    5. Set the decommission date now.
+- **Start with:** [Migration Playbook](../06-architecture-governance/migration-playbook.md) for the steps this proposal puts into practice.
 
 ## How to use this template
 
@@ -12,6 +23,19 @@ Use this template to propose moving a system, data set or consumer population fr
 - Set the decommission date now. A migration without one is not approved.
 - Door classification and reversal cost follow [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md).
 
+## Azure to AWS moves
+
+For a move of Azure workloads to AWS, also fill in the table below and follow [Azure to AWS Migration](../11-azure-to-aws-migration/README.md), which owns the waves, landing zone and dispositions. This template covers one proposal; the section owns the program.
+
+| Field | What to write |
+|-------|---------------|
+| Workloads | Each Azure workload in this proposal |
+| Disposition | Keep, move as is, change on the way, or retire (use the section's words) |
+| Wave | Which migration wave (TBD where the waves are not set) |
+| Landing-zone readiness | Whether the target AWS accounts and guardrails are ready |
+| Cutover and rollback | Link the Cutover plan and Rollback sections below |
+| Owner | TBD |
+
 ## Template
 
 ```markdown
@@ -19,7 +43,7 @@ Use this template to propose moving a system, data set or consumer population fr
 
 Header
 - Owner: TBD     Sponsor: TBD     Bar Raiser: TBD     Date: YYYY-MM-DD
-- Tier: 1 / 2     Door: one-way / two-way with one-way component
+- Review level: R1 / R2     Door: one-way / two-way with one-way component
 - Reversal cost (migration and target): TBD engineer-weeks, TBD calendar time
 - Hard deadline and its source (end of support, contract, regulation): TBD
 
@@ -124,7 +148,7 @@ ARC decision, date, conditions, dissent. ADR link.
 - [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md)
 - [Design Review Process](../06-architecture-governance/design-review-process.md)
 - [Template: Design Document (Narrative)](design-document-template.md)
-- [Template: Operational Readiness Review](orr-template.md)
+- [Template: Production Readiness Review (ORR)](orr-template.md)
 - [Templates](README.md)
 
 

@@ -7,6 +7,16 @@ An Architecture Decision Record (ADR) is a short, immutable note capturing one d
 
 > **Tenet:** If a decision is not written down, it will be made again, usually differently, by someone who does not know why the first one was made.
 
+## In 60 seconds
+
+- **Why it matters:** Chat threads expire, and so do the reasons behind a choice. Months later a new engineer reopens the debate and burns weeks.
+- **What you do:**
+    1. File an Architecture Decision Record (ADR) within 5 business days of an R1, R2 or one-way decision.
+    2. Copy the ADR template and take the next four-digit number.
+    3. List real alternatives, any dissent and a revisit trigger.
+    4. Never edit an accepted ADR; write a new one that supersedes it.
+- **Start with:** [Template: ADR](../09-templates/adr-template.md), to write your record in minutes.
+
 ## Why this matters
 
 Eighteen months after a team chose an eventually consistent store, a new engineer proposes a migration to a strongly consistent one, spending three weeks on a design. The original reason (a measured write rate that the strongly consistent option could not sustain at acceptable cost) was only in a chat thread that has since expired. A two-page ADR would have ended the debate in ten minutes, or shown precisely which assumption had changed.
@@ -15,16 +25,16 @@ ADRs also give the ARC an audit trail. When a standard is questioned, or an inci
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-GOV-030 | Must | Every Tier 1 and Tier 2 decision, and every one-way door, has an ADR filed within 5 business days of the decision. | Review register cross-check; monthly ADR completeness report |
-| STD-GOV-031 | Must | ADRs use the [ADR template](../09-templates/adr-template.md) and a sequential identifier of the form `ADR-NNNN` (four digits, never reused). | Repository naming check; template field validation |
-| STD-GOV-032 | Must | ADRs are stored as Markdown in the TBD repository under `adr/`, one file per ADR, and are indexed in this log. | Repository structure CI check |
-| STD-GOV-033 | Must | An accepted ADR is never edited except for status, links and typo fixes; changes of direction are made by a new ADR that supersedes the old one. | Repository history review; protected-path rule |
-| STD-GOV-034 | Should | Each ADR names the door classification, deciders, dissent and a revisit trigger. | Template required fields |
-| STD-GOV-035 | Should | The index in this log is regenerated from ADR front matter at least weekly. | Automation job status (TBD) |
-| STD-GOV-036 | Should | Proposed ADRs not decided within 30 days are closed or escalated by the owner. | Stale-ADR report |
-| STD-GOV-037 | Must | Every Deprecated or Superseded ADR links to its replacement or states why none exists. | Index lint |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every R1 and R2 decision, and every one-way door, has an ADR filed within 5 business days of the decision. | Review register cross-check; monthly ADR completeness report |
+| Must | ADRs use the [ADR template](../09-templates/adr-template.md) and a sequential identifier of the form `ADR-NNNN` (four digits, never reused). | Repository naming check; template field validation |
+| Must | ADRs are stored as Markdown in the TBD repository under `adr/`, one file per ADR, and are indexed in this log. | Repository structure CI check |
+| Must | An accepted ADR is never edited except for status, links and typo fixes; changes of direction are made by a new ADR that supersedes the old one. | Repository history review; protected-path rule |
+| Should | Each ADR names the door classification, deciders, dissent and a revisit trigger. | Template required fields |
+| Should | The index in this log is regenerated from ADR front matter at least weekly. | Automation job status (TBD) |
+| Should | Proposed ADRs not decided within 30 days are closed or escalated by the owner. | Stale-ADR report |
+| Must | Every Deprecated or Superseded ADR links to its replacement or states why none exists. | Index lint |
 
 ## How it works
 
@@ -32,7 +42,7 @@ ADRs also give the ARC an audit trail. When a standard is questioned, or an inci
 
 - Identifier: `ADR-0001`, `ADR-0002`, ... assigned sequentially by the log maintainer (ARC secretary, TBD) at the moment the ADR is opened as Proposed. Numbers are never reused, even for withdrawn ADRs.
 - File name: `adr/ADR-0042-use-event-stream-for-order-history.md`. The slug is lowercase, hyphenated, imperative.
-- Location: a single repository (TBD) so that history, review and search are uniform. Team-local ADRs are allowed in team repositories only for Tier 3 decisions, and must be mirrored into the index.
+- Location: a single repository (TBD) so that history, review and search are uniform. Team-local ADRs are allowed in team repositories only for R3 decisions, and must be mirrored into the index.
 - Front matter on every ADR:
 
 ```text
@@ -88,7 +98,7 @@ flowchart TB
 | Status | Meaning | Who sets it | Notes |
 |--------|---------|-------------|-------|
 | Proposed | Drafted, under review | Author | Open for comment; target decision within 30 days |
-| Accepted | Decision made and in effect | Decider named in the ADR; ARC for Tier 1 | Immutable body |
+| Accepted | Decision made and in effect | Decider named in the ADR; ARC for R1 | Immutable body |
 | Rejected | Considered and declined | Decider | Kept: prevents re-litigating |
 | Withdrawn | Author pulled it | Author | Reason recorded |
 | Deprecated | No longer recommended, nothing replaces it | Decider or ARC | Existing uses tolerated per migration plan |
@@ -111,7 +121,7 @@ The index below is regenerated from front matter. The rows are examples that dem
 
 | ID | Title | Status | Door | Date | Owner | Supersedes | Link |
 |----|-------|--------|------|------|-------|------------|------|
-| ADR-0001 (EXAMPLE) | Adopt narrative design documents for Tier 1 and Tier 2 changes | Accepted | Two-way | EXAMPLE 2026-01-15 | TBD | None | TBD |
+| ADR-0001 (EXAMPLE) | Adopt narrative design documents for R1 and R2 changes | Accepted | Two-way | EXAMPLE 2026-01-15 | TBD | None | TBD |
 | ADR-0002 (EXAMPLE) | Use a managed relational database for order data | Accepted | One-way | EXAMPLE 2026-02-03 | TBD | None | TBD |
 | ADR-0003 (EXAMPLE) | Publish domain events to a schema-registered stream | Accepted | One-way | EXAMPLE 2026-02-20 | TBD | None | TBD |
 | ADR-0004 (EXAMPLE) | Standardize on structured JSON logging | Accepted | Two-way | EXAMPLE 2026-03-04 | TBD | None | TBD |
@@ -134,8 +144,8 @@ All rows above are EXAMPLE entries. Replace them with real ADRs and delete this 
 |--------|----------|------------|------|
 | Central repository for all ADRs | Searchability and governance matter | Teams will not contribute across repositories | One more repo to maintain |
 | ADRs next to the code | Narrow, code-specific decisions | Decisions span multiple repositories | Fragmented discovery |
-| Lightweight (half page) | Tier 3, two-way decisions | One-way decisions | Missing context later |
-| Full ADR with alternatives and consequences | One-way and Tier 1 | Trivial choices | 1 to 2 hours of writing |
+| Lightweight (half page) | R3, two-way decisions | One-way decisions | Missing context later |
+| Full ADR with alternatives and consequences | One-way and R1 | Trivial choices | 1 to 2 hours of writing |
 | Wiki page rather than Markdown file | Heavy collaboration and comments | Need immutability and review history | Edit history is weaker |
 
 ## Anti-patterns

@@ -7,6 +7,17 @@ Cubic runs on AWS. This section defines how AWS usage is enforced: which account
 
 > **Tenet:** Good intentions do not scale; mechanisms do. If a rule matters, a machine must enforce it before the change lands or detect it within hours after.
 
+## In 60 seconds
+
+- **Why it matters:** Rules no machine enforces do not hold past a handful of teams. Without them, one public bucket or one console edit in production goes unseen.
+- **What you do:**
+    1. Read Account Strategy and Landing Zone first, to learn how accounts are laid out.
+    2. Read Preventive Guardrails next, then Detective Guardrails, to see block versus detect.
+    3. Add Infrastructure as Code and Security and Network Baselines to ship changes safely.
+    4. Open Tagging, Well-Architected Reviews and Exceptions when you need them.
+- **Where it fits:** This section is for anyone building or reviewing AWS workloads; it applies now to new AWS work, and a migrated workload must meet it before cutover (see [Azure to AWS Migration](../11-azure-to-aws-migration/README.md)).
+- **Start with:** [Account Strategy and Landing Zone](account-strategy-and-landing-zone.md): every other rule assumes this account layout.
+
 ## How enforcement is layered
 
 ```text
@@ -32,21 +43,21 @@ Prefer a higher layer when the cost of a false positive is acceptable. Prevent w
 | [Cloud Exceptions Process](exceptions-process.md) | Time-boxed exceptions, compensating controls, registry |
 | [AWS Service Selection Guide](aws-service-selection-guide.md) | Default and alternative services by workload category |
 
-## Standard ID map
+## Rules by page
 
-All standards in this section use `STD-AWS-NNN`. Ranges are reserved per page so IDs stay stable.
+Each page lists its own rules.
 
-| Range | Page |
-|-------|------|
-| 001-010 | Account Strategy and Landing Zone |
-| 011-025 | Preventive Guardrails |
-| 026-040 | Detective Guardrails |
-| 041-055 | Infrastructure as Code |
-| 056-075 | Security and Network Baselines |
-| 076-090 | Tagging and Cost Governance |
-| 091-100 | Well-Architected Reviews |
-| 101-110 | Exceptions Process |
-| 111-120 | Service Selection |
+| Page | Must | Should | May |
+|------|------|--------|-----|
+| Account Strategy and Landing Zone | 9 | 1 | 0 |
+| Preventive Guardrails | 12 | 1 | 0 |
+| Detective Guardrails | 10 | 2 | 0 |
+| Infrastructure as Code | 9 | 2 | 0 |
+| Security and Network Baselines | 15 | 1 | 0 |
+| Tagging and Cost Governance | 10 | 2 | 0 |
+| Well-Architected Reviews | 7 | 3 | 0 |
+| Exceptions Process | 9 | 1 | 0 |
+| Service Selection | 7 | 3 | 0 |
 
 ## Related sections
 

@@ -7,6 +7,17 @@ Developer productivity cannot be captured by one number. The SPACE framework, pu
 
 > **Tenet:** Productivity is a multi-dimensional property of a team and its system. Pick measures from at least three dimensions, include one perceptual measure, and never use any of them to rank an individual.
 
+## In 60 seconds
+
+- **Why it matters:** Counting pull requests said an AI tool worked. Review queues doubled and engineers felt on a treadmill.
+- **What you do:**
+    1. Cite measures from at least three of the five SPACE dimensions.
+    2. Include one perceptual measure, such as a survey item.
+    3. Never use activity counts alone, and never per person.
+    4. Measure at team or system level.
+    5. Read the measures together as a set.
+- **Start with:** [Goal-Question-Metric](goal-question-metric.md), to choose the question before the measures.
+
 ## Why this matters
 
 A director wants to know whether the new AI coding assistant is working. The easy answer is a count: pull requests merged per engineer is up 20 percent. But review queues have doubled, the defect escape rate has crept up, and two engineers say in a survey that they feel they are on a treadmill. Activity went up. Performance, satisfaction and flow went down. Looking at activity alone, the rollout looked like a clear win.
@@ -15,10 +26,10 @@ SPACE exists to stop that mistake. It says: a claim about productivity needs evi
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MET-074 | Must | Any claim about team productivity or about the effect of a tool or process change cites measures from at least three SPACE dimensions, including one perceptual measure | Proposal and WBR review; Bar Raiser check |
-| STD-MET-075 | Must | Activity measures (counts of commits, PRs, tickets, messages) are never used alone and never at individual level | Scorecard template; data access policy (STD-MET-031) |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Any claim about team productivity or about the effect of a tool or process change cites measures from at least three SPACE dimensions, including one perceptual measure | Proposal and WBR review; Bar Raiser check |
+| Must | Activity measures (counts of commits, PRs, tickets, messages) are never used alone and never at individual level | Scorecard template; data access policy |
 
 ## How it works
 
@@ -83,7 +94,7 @@ SPACE reminds us to say at what level a measure applies:
 | Team or group | A team, or a group of people working together | The main unit for our scorecard |
 | System | The pipeline, platform or process the people work in | The right place to look when a measure is bad. Fix the system before blaming people |
 
-The framework itself warns that individual-level productivity measures are easily gamed and demoralising, and that people work in teams, so measure at the team and system levels. Our STD-MET-031 makes that a rule.
+The framework itself warns that individual-level productivity measures are easily gamed and demoralising, and that people work in teams, so measure at the team and system levels. Our team scorecard standard makes that a rule.
 
 ### Why you must never use one dimension alone
 
@@ -97,7 +108,7 @@ Every dimension has a failure mode when it stands alone:
 | Communication | Lots of meetings and messages look like collaboration | A team in constant sync that cannot finish anything |
 | Efficiency | Speed with no check on direction or quality | Fast flow to the wrong features, or to broken ones |
 
-Pairs catch the lie in each. A rise in activity with a fall in satisfaction is a warning. A rise in speed with a rise in failures is a warning. The scorecard's "pair" column applies the same idea (STD-MET-032).
+Pairs catch the lie in each. A rise in activity with a fall in satisfaction is a warning. A rise in speed with a rise in failures is a warning. The scorecard's "pair" column applies the same idea.
 
 ### How to pick a balanced set
 
@@ -129,7 +140,7 @@ If PRs merge faster and escaping defects rise, review got shallower, not better.
 | Communication | Review events: requested, first review, approvals | Review and comment timestamps | Comment and blocker links | Handover notes | Collaboration items |
 | Efficiency and flow | PR cycle timestamps | Pipeline durations, work item state changes | Status transition history | Time to acknowledge and restore | Focus-time and interruption items |
 
-Collect system data automatically and aggregate to the team. Collect survey data with the anonymity rules in [Team Health and Engagement](team-health-and-engagement.md): no group below 5 respondents, and no use in individual evaluation (STD-MET-065).
+Collect system data automatically and aggregate to the team. Collect survey data with the anonymity rules in [Team Health and Engagement](team-health-and-engagement.md): no group below 5 respondents, and no use in individual evaluation.
 
 ### Perceptual measures are data
 

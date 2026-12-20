@@ -7,22 +7,33 @@ Code review is the cheapest place in the lifecycle to find a defect, a design mi
 
 > **Tenet:** The author owns the quality of the change; the reviewer owns the quality of the codebase. Both are accountable, and neither is a substitute for automation.
 
+## In 60 seconds
+
+- **Why it matters:** A 2,400-line pull request gets approved in 20 minutes. A hidden rounding change then under-bills customers for six weeks.
+- **What you do:**
+    1. Keep each pull request to 400 changed lines or fewer.
+    2. Get a first review within 1 business day.
+    3. Let automated checks run format, lint, type and secret scans before asking a human.
+    4. Describe what changed, why, how you tested it and how to roll back.
+    5. Get a second, domain-qualified reviewer for API, schema, IAM or infrastructure changes.
+- **Start with:** [Testing Strategy](testing-strategy.md), the next step: proving your change works.
+
 ## Why this matters
 
-A team merges a 2,400-line PR titled "Refactor billing and add proration". Two reviewers approve in 20 minutes because nobody can hold that much context. A rounding change hidden in the refactor under-bills 3 percent of annual plans for six weeks before finance notices. Nothing was malicious; the process made the defect invisible. Studies of review effectiveness consistently show defect detection falling sharply above roughly 400 changed lines. Our limits exist because of that curve, not because of preference.
+A team merges a 2,400-line PR titled "Refactor billing and add proration". Two reviewers approve in 20 minutes because nobody can hold that much context. A rounding change hidden in the refactor under-bills 3 percent of annual plans for six weeks before finance notices. Nothing was malicious; the process made the defect invisible. Reviewers find fewer defects as a change grows, so we cap size. The 400-line figure is a starting default, not a measured law; tune it with your own data (median PR size and defects found per review).
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|---|---|---|---|
-| STD-CODE-001 | Must | Every change to a production code path merges through a pull request with at least one approval from a code owner who is not the author. | Branch protection rule (required reviews, CODEOWNERS enforced); repo settings audit |
-| STD-CODE-002 | Must | Direct pushes to the default branch are disabled for everyone, including admins. | Branch protection config checked by scheduled repo-compliance job |
-| STD-CODE-003 | Should | PRs are 400 changed lines or fewer (excluding generated code, lockfiles and snapshots). PRs over 800 lines require a written justification in the description. | PR size check in CI posts a status; dashboard of median and p90 PR size |
-| STD-CODE-004 | Should | First review response within 1 business day; PRs are merged or closed within 3 business days of being opened. | Review-latency dashboard (time to first review, time to merge) reviewed in team WBR |
-| STD-CODE-005 | Must | Formatting, linting, type checking, and secret scanning pass in CI before human review is requested. | Required status checks on branch protection |
-| STD-CODE-006 | Must | Changes that alter a public API, a data schema, IAM policy or infrastructure require review from a second, domain-qualified reviewer. | CODEOWNERS entries for those paths; review gate |
-| STD-CODE-007 | Should | Reviews that approve with unresolved design questions record the decision in the PR or an ADR. | Spot audit by Bar Raiser during quarterly review sampling |
-| STD-CODE-008 | May | Teams may use pair or mob programming as a substitute for asynchronous review when the second person is a code owner and is recorded as co-author. | Co-authored-by trailer present on merge commit |
+| Level | Statement | Verified by |
+|---|---|---|
+| Must | Every change to a production code path merges through a pull request with at least one approval from a code owner who is not the author. | Branch protection rule (required reviews, CODEOWNERS enforced); repo settings audit |
+| Must | Direct pushes to the default branch are disabled for everyone, including admins. | Branch protection config checked by scheduled repo-compliance job |
+| Should | PRs are 400 changed lines or fewer (excluding generated code, lockfiles and snapshots). PRs over 800 lines require a written justification in the description. | PR size check in CI posts a status; dashboard of median and p90 PR size |
+| Should | First review response within 1 business day; PRs are merged or closed within 3 business days of being opened. | Review-latency dashboard (time to first review, time to merge) reviewed in team WBR |
+| Must | Formatting, linting, type checking, and secret scanning pass in CI before human review is requested. | Required status checks on branch protection |
+| Must | Changes that alter a public API, a data schema, IAM policy or infrastructure require review from a second, domain-qualified reviewer. | CODEOWNERS entries for those paths; review gate |
+| Should | Reviews that approve with unresolved design questions record the decision in the PR or an ADR. | Spot audit by Bar Raiser during quarterly review sampling |
+| May | Teams may use pair or mob programming as a substitute for asynchronous review when the second person is a code owner and is recorded as co-author. | Co-authored-by trailer present on merge commit |
 
 ## How it works
 
@@ -44,7 +55,7 @@ One paragraph. Link the ticket and, if relevant, the design doc or ADR.
 - Rollback: disable flag; no schema change
 ```
 
-Authors self-review the diff before requesting review. Roughly one comment in three on an untested first pass is something the author would have caught by reading their own diff.
+Authors self-review the diff before requesting review. In our experience a share of review comments on a first pass are things the author would have caught by reading their own diff (we have no measured figure; track it on your own team).
 
 ### Reviewer responsibilities
 
@@ -145,7 +156,7 @@ Emergency changes during a Sev1 may merge with one approval from the incident co
 
 ## Anti-patterns
 
-> **Anti-pattern:** The rubber-stamp review. Approvals within minutes on large PRs, "LGTM" with no comments, and reviewers who never request changes. Track the ratio of PRs with at least one substantive comment; if it falls below about 30 percent the process is theater.
+> **Anti-pattern:** The rubber-stamp review. Approvals within minutes on large PRs, "LGTM" with no comments, and reviewers who never request changes. Track the ratio of PRs with at least one substantive comment; if it falls low (30 percent is a starting default, tune it with your own data) the process is theater.
 
 - **The mega-PR.** Mixing refactor, feature and dependency bump. Split it.
 - **Style wars in review.** Humans arguing about brace placement. Encode it in a formatter and move on.

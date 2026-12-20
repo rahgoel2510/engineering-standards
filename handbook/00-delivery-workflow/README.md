@@ -7,11 +7,15 @@ This section explains how a piece of work travels from a request to a live relea
 
 > **Tenet:** Build in one quarter, prove it in the next, then launch. Nothing goes live on hope.
 
-## In one minute
+## In 60 seconds
 
-- Work comes in as an EWR, gets planned as an EWP, and is built as work items under a capability.
-- Every quarter does three jobs at once: validate last quarter's build, build next quarter's scope, and hold PI planning.
-- Each stage has a short list of standards, and each standard names the check that proves it.
+- **Why it matters:** Without one shared flow, each person guesses what "ready" means. Launch day arrives and nobody can say what was proven.
+- **What you do:**
+    1. Learn the flow: EWR, EWP, capability, work items, validate, launch.
+    2. Read the glossary first; it takes five minutes.
+    3. Remember each quarter runs three streams: validate, build, plan.
+    4. Keep an exit check and its evidence for every stage.
+- **Start with:** [Workflow Glossary](workflow-glossary.md) to learn the words before the steps.
 
 ## Why this matters
 
@@ -23,13 +27,13 @@ This section is a draft. Details marked TBD are not yet confirmed. See the [work
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-WF-001 | Must | Every unit of engineering work is traceable from its EWR to its EWP, its capability, its work items, its pull requests and its release. | Traceability check in the launch checklist; sampled each quarter |
-| STD-WF-002 | Must | Every quarter plan names three streams: validation of last quarter's build, build of next quarter's scope, and the PI planning for the quarter. | PI planning output template has all three sections |
-| STD-WF-003 | Must | Each stage in this section has an entry check and an exit check, and work does not move on until the exit check is recorded. | Stage checklist fields in the work tracker (tool TBD) |
-| STD-WF-004 | Should | Each stage has a named role who owns its exit check. | Roles table in [Roles and Responsibilities](roles-and-responsibilities.md); reviewed at PI planning |
-| STD-WF-005 | Should | Teams review the workflow metrics in [Workflow Metrics](workflow-metrics.md) at least once per quarter. | Metrics slide in the PI planning pack |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every unit of engineering work is traceable from its EWR to its EWP, its capability, its work items, its pull requests and its release. | Traceability check in the launch checklist; sampled each quarter |
+| Must | Every quarter plan names three streams: validation of last quarter's build, build of next quarter's scope, and the PI planning for the quarter. | PI planning output template has all three sections |
+| Must | Each stage in this section has an entry check and an exit check, and work does not move on until the exit check is recorded. | Stage checklist fields in the work tracker (tool TBD) |
+| Should | Each stage has a named role who owns its exit check. | Roles table in [Roles and Responsibilities](roles-and-responsibilities.md); reviewed at PI planning |
+| Should | Teams review the workflow metrics in [Workflow Metrics](workflow-metrics.md) at least once per quarter. | Metrics slide in the PI planning pack |
 
 ## The flow end to end
 
@@ -144,6 +148,8 @@ The long expansions of SA, SE, EWR and TPM are TBD in some cases. See the [gloss
 8. [Roles and Responsibilities](roles-and-responsibilities.md)
 9. [Workflow Metrics](workflow-metrics.md)
 10. [Workflow Glossary](workflow-glossary.md)
+11. [One EWR, Start to Finish](one-ewr-start-to-finish.md): a worked story of one made-up request
+12. [Fast Lane for Hotfixes and Small Changes](fast-lane-hotfix-and-small-changes.md): when the full flow is too heavy
 
 New to the handbook? Read the glossary first. It takes five minutes.
 

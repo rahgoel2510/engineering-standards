@@ -7,20 +7,32 @@ A cache trades freshness and complexity for latency and load reduction. Used wel
 
 > **Tenet:** A cache is an optimization, never a source of truth, and the system must survive its loss. If you cannot say what happens when the cache is empty, you have a dependency, not a cache.
 
+## In 60 seconds
+
+- **Why it matters:** A cache hides how much load the database really takes. When it restarts cold, a database sized for 900 requests per second can suddenly face 90,000.
+- **What you do:**
+    1. Give every entry a time to live (TTL), plus at least 10 percent jitter.
+    2. Test that you still meet your service level objective (SLO) with the cache empty.
+    3. Protect hot keys from stampedes with request coalescing, early refresh or locking.
+    4. Put the tenant ID in cache keys and encrypt sensitive data.
+    5. Write down how stale each dataset may be and how it is invalidated.
+- **Where it fits:** Choose layers and TTLs at EWP design, then prove the cold-cache case with a load test at validate.
+- **Start with:** [Performance and Load Testing](performance-and-load-testing.md): shows how to test the cache-flush case.
+
 ## Why this matters
 
 Scenario: a product catalog behind Redis serves 90 000 rps with a 99 percent hit rate, so the database sees 900 rps. A cache node fails over and the cache restarts cold. Hit rate falls to 0 percent, the database sees 90 000 rps, which is 100x its capacity, and it falls over. The cache hid the real capacity requirement. Standards below force the cold-cache case to be sized, tested or protected with request coalescing and load shedding.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-SCALE-020 | Must | Every cache entry has a TTL; no unbounded caches; TTLs carry random jitter of at least 10 percent | Code review, integration test |
-| STD-SCALE-021 | Must | The system must meet its SLO, possibly degraded, with the cache cold or unavailable; this is tested | Game day, load test with cache flush |
-| STD-SCALE-022 | Must | Hot keys with expensive recompute use stampede protection (request coalescing, probabilistic early refresh or locking) | Design review, load test |
-| STD-SCALE-023 | Should | Hit ratio, eviction rate, latency and memory are dashboarded and alarmed per cache | Dashboard, alarm in IaC |
-| STD-SCALE-024 | Must | Cached data classified as sensitive is encrypted in transit and at rest, and keys include tenant ID so tenants cannot read each other | Security review, tests |
-| STD-SCALE-025 | Should | Each cached dataset documents its staleness tolerance and invalidation mechanism | Design document section |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every cache entry has a TTL; no unbounded caches; TTLs carry random jitter of at least 10 percent | Code review, integration test |
+| Must | The system must meet its SLO, possibly degraded, with the cache cold or unavailable; this is tested | Game day, load test with cache flush |
+| Must | Hot keys with expensive recompute use stampede protection (request coalescing, probabilistic early refresh or locking) | Design review, load test |
+| Should | Hit ratio, eviction rate, latency and memory are dashboarded and alarmed per cache | Dashboard, alarm in IaC |
+| Must | Cached data classified as sensitive is encrypted in transit and at rest, and keys include tenant ID so tenants cannot read each other | Security review, tests |
+| Should | Each cached dataset documents its staleness tolerance and invalidation mechanism | Design document section |
 
 ## Core concepts
 

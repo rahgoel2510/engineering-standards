@@ -112,14 +112,14 @@ QUIZ = [
      "One-way doors get written narratives and senior review. Two-way doors are made fast."),
     ("A change is classed two-way, but reversing it would take more than 8 engineer-weeks. What now?",
      ["Nothing, the class stands", "It is reclassified as one-way", "It is cancelled"], 1,
-     "STD-GOV-005 says to reclassify as one-way above 8 engineer-weeks or coordinated change in more than two other teams."),
+     "The governance standard on doors says to reclassify as one-way above 8 engineer-weeks or coordinated change in more than two other teams. That figure is a proposal until Cubic approves it."),
     ("What decides when to slow feature work for reliability?",
      ["The most senior opinion in the room", "The error budget", "The release calendar"], 1,
      "The observability tenet: let the error budget, not opinion, decide."),
     ("What makes a Bar Raiser effective?",
      ["Being the manager of the team under review", "Being an independent, trained reviewer applying the same bar to everyone",
       "Blocking launches that are late"], 1,
-     "Independence from the team's reporting line and project is a Must (STD-GOV-023)."),
+     "Independence from the team's reporting line and project is a Must in the governance standards."),
 ]
 
 LOOP = [
@@ -131,7 +131,7 @@ LOOP = [
 ]
 
 ANATOMY = [
-    ("ID", "A stable reference you can cite in reviews, exceptions and dashboards."),
+    ("Page", "The page the rule lives on, so you can read the reasoning behind it."),
     ("Level", "Must, Should or May: how strict the rule is."),
     ("Statement", "What we do, in one testable sentence."),
     ("Verified by", "How it is checked: a mechanism, not a reminder."),
@@ -174,7 +174,7 @@ def hero_map(colors: list) -> str:
     return "".join(parts)
 
 
-def render_landing(home, pages, rows, rel_link, tenet_html: str, rest_html: str, space_name: str = "") -> str:
+def render_landing(home, pages, rows, rel_link, tenet_html: str, rest_html: str, space_name: str = "", learn: bool = False) -> str:
     content = [p for p in pages if p.kind == "handbook" and not p.is_index]
     by_rel = {D.facts(p)["rel"]: p for p in content}
     sections = {D.facts(s)["section"]: s for s in home.children if s.is_index}
@@ -189,7 +189,7 @@ def render_landing(home, pages, rows, rel_link, tenet_html: str, rest_html: str,
 
     # ---- hero
     mapcolors = [sec_color(PILLARS[i][0][0]) for i in MAP_PILLARS]
-    o.append(f'''<section class="ln-hero"><div class="ln-blob b1"></div><div class="ln-blob b2"></div>
+    hero_html = (f'''<section class="ln-hero"><div class="ln-blob b1"></div><div class="ln-blob b2"></div>
 <div class="ln-hero-in"><div class="ln-hero-l"><div class="ln-eyebrow">Enterprise engineering standards &middot; Governance &middot; AWS &middot; AI-first</div>
 <h1>Plan it. Build it. <span>Ship it safely.</span></h1>
 <p class="ln-sub">How engineering plans, builds, validates and launches software, with the move to AWS and an AI-first way of working built in.</p>
@@ -198,16 +198,23 @@ def render_landing(home, pages, rows, rel_link, tenet_html: str, rest_html: str,
 <div class="ln-stats"><div><b data-count="{n_pages}">0</b><span>pages</span></div><div><b data-count="{n_rules}">0</b><span>standards</span></div>
 <div><b data-count="{n_must}">0</b><span>Must rules</span></div><div><b data-count="{len(sections)}">0</b><span>areas</span></div></div></div>
 <div class="ln-hero-r">{hero_map(mapcolors)}</div></div></section>''')
+    learn_head = ('<section class="ln-hero lh"><div class="ln-hero-in"><div class="ln-hero-l"><div class="ln-eyebrow">Learning hub</div>'
+                  '<h1>Learn it in ten minutes</h1><p class="ln-sub">See how work flows, how AI fits in, pick your role path, and test what you learned.</p></div></div></section>')
+    o.append(learn_head if learn else hero_html)
 
     # ---- sticky nav + strip
-    nav = [("vision", "Vision"), ("flow", "How work flows"), ("ai", "AI-first"), ("aws", "Azure to AWS"), ("why", "Why it matters"),
+    nav = [("vision", "Vision")] * (not learn) + [("flow", "How work flows"), ("ai", "AI-first"), ("aws", "Azure to AWS"), ("why", "Why it matters"),
            ("audience", "Who it is for"), ("pillars", "Pillars"), ("quiz", "Quiz"), ("areas", "Browse")]
     o.append('<nav class="ln-nav" aria-label="On this page">' + "".join(f'<a href="#{i}">{esc(t)}</a>' for i, t in nav) + "</nav>")
-    o.append('<div class="ln-strip">' + "".join(f'<div class="rv" style="--d:{i * 90}ms"><b>{esc(t)}</b><span>{esc(d)}</span></div>'
+    if not learn:
+      o.append('<div class="ln-strip">' + "".join(f'<div class="rv" style="--d:{i * 90}ms"><b>{esc(t)}</b><span>{esc(d)}</span></div>'
                                                   for i, (t, d) in enumerate(STRIP)) + "</div>")
 
     jr = J.render_journey(home, by_rel, sections, rel_link)
-    o.extend([jr["vision"], jr["flow"], jr["ai"], jr["aws"]])
+    flow_ptr = ('<section id="flow" class="ln-sec"><div class="ln-h rv"><span>How work flows</span><h2>One journey, ten steps</h2>'
+                '<p>Work moves from the quarterly plan to learning from what happened. The journey pages show each step, who does it, and how AI could take part.</p>'
+                f'<p><a class="ln-btn pri" href="{rel_link(home, "journey/index.html")}">Open the journey</a></p></div></section>')
+    o.extend([flow_ptr, jr["ai"], jr["aws"]] if learn else [jr["vision"], jr["flow"], jr["ai"], jr["aws"]])
 
     # ---- why
     cards = []
@@ -254,7 +261,7 @@ def render_landing(home, pages, rows, rel_link, tenet_html: str, rest_html: str,
         rl = sum(_section_stats(s)[1] for s in secs)
         links = " ".join(f'<a class="ln-go" href="{rel_link(home, s.out)}">Open {esc(s.title)} &rarr;</a>' for s in secs)
         ex = next((first_must[k] for k in keys if k in first_must), None)
-        exhtml = (f'<div class="ex"><i>A rule from this pillar</i><code>{esc(ex["id"])}</code> {esc(_clip(ex["statement"]))}</div>' if ex else "")
+        exhtml = (f'<div class="ex"><i>A rule from this pillar</i><code>{esc(ex["page"].title)}</code> {esc(_clip(ex["statement"]))}</div>' if ex else "")
         on = " on" if i == 0 else ""
         cols.append(f'<button type="button" class="ln-pillar{on}" data-i="{i}" style="--c:{color};--d:{i * 90}ms" aria-label="{esc(title)}">'
                     f'<span class="cap"></span><span class="shaft"><b>{i + 1}</b><em>{esc(title)}</em></span></button>')
@@ -272,13 +279,13 @@ def render_landing(home, pages, rows, rel_link, tenet_html: str, rest_html: str,
              f'<div class="ln-dets rv">{"".join(dets)}</div></section>')
 
     # ---- anatomy of a standard (a real row)
-    sample = next((r for r in rows if r["id"] == "STD-GOV-001"), next((r for r in rows if r["level"] == "Must"), None))
+    sample = next((r for r in rows if r["level"] == "Must" and r["area"] == "architecture-governance"), next((r for r in rows if r["level"] == "Must"), None))
     if sample:
         legend = "".join(f'<li class="lg" style="--i:{i}"><span>{i + 1}</span><div><b>{esc(t)}</b>{esc(d)}</div></li>'
                          for i, (t, d) in enumerate(ANATOMY))
-        o.append(f'''<section id="anatomy" class="ln-sec alt"><div class="ln-h rv"><span>Inside a standard</span><h2>Every rule has the same four parts</h2>
+        o.append(f'''<section id="anatomy" class="ln-sec alt"><div class="ln-h rv"><span>Inside a standard</span><h2>Every rule has the same parts</h2>
 <p>This is a real rule from the handbook. Watch each part light up.</p></div>
-<div class="ln-anat rv"><div class="row"><span class="part" style="--i:0"><em>1</em><code>{esc(sample["id"])}</code></span>
+<div class="ln-anat rv"><div class="row"><span class="part" style="--i:0"><em>1</em><code>{esc(sample["page"].title)}</code></span>
 <span class="part" style="--i:1"><em>2</em><b class="lv {esc(sample["level"].lower())}">{esc(sample["level"])}</b></span>
 <span class="part wide" style="--i:2"><em>3</em>{esc(_clip(sample["statement"], 260))}</span>
 <span class="part wide" style="--i:3"><em>4</em><small>Verified by</small>{esc(_clip(sample["verifier"], 200))}</span></div>

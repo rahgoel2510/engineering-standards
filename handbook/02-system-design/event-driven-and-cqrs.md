@@ -7,19 +7,31 @@ Event-driven architecture (EDA) structures services around facts that happened (
 
 > **Tenet:** Events are public facts with long lives. Name them in the past tense, version them like APIs, and never use them to hide a synchronous dependency you cannot afford to be wrong about.
 
+## In 60 seconds
+
+- **Why it matters:** A team published a whole internal table row as an event. A column rename then broke six consuming teams, and nobody knew which fields were stable.
+- **What you do:**
+    1. Name events in the past tense and register them in a catalog.
+    2. Publish events in the same step as the state change, using an outbox.
+    3. Make every consumer safe against duplicate and out-of-order events.
+    4. Change schemas by adding only; dual-publish a new version for 3 months.
+    5. Add consumer lag alarms, dead-letter queue alarms and a written replay procedure.
+- **Start with:** [Reference: Notification System](../05-reference-architectures/notification-system.md), a worked example of events in practice.
+- **Where it fits:** Use it when you write the design document for an EWP, the plan that answers an EWR, and say "publish an event"; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Why this matters
 
 Scenario: an order service calls billing, shipping, search, analytics and email synchronously. Each new consumer adds latency and a failure mode; a slow analytics call stalls checkout. Moving to events fixes the coupling, but the team then publishes `OrderUpdated` with the whole internal row. Consumers couple to the internal schema, a column rename breaks six teams, and nobody can tell which fields are stable. Events solve temporal coupling only if the event is a designed contract.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-DES-030 | Must | Events are named in the past tense for domain facts (`OrderPlaced`), carry `eventId`, `eventType`, `occurredAt`, `version`, `correlationId` and the aggregate ID, and are registered in a catalog | Schema registry, CI contract check |
-| STD-DES-031 | Must | Event schemas evolve additively; breaking changes publish a new event version with a documented dual-publish period of at least 3 months | CI schema compatibility check |
-| STD-DES-032 | Must | Events are published atomically with the state change (transactional outbox or CDC); consumers are idempotent and tolerate duplicate and out-of-order delivery | Design review, test with duplicate injection |
-| STD-DES-033 | Should | CQRS and event sourcing are adopted only with a written justification of the read/write divergence or audit need, and a rebuild procedure for read models | Architecture review, ADR |
-| STD-DES-034 | Must | Every event flow has end-to-end observability: correlation ID in logs and traces, consumer lag and DLQ alarms, and a documented replay procedure | Dashboard, ORR |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Events are named in the past tense for domain facts (`OrderPlaced`), carry `eventId`, `eventType`, `occurredAt`, `version`, `correlationId` and the aggregate ID, and are registered in a catalog | Schema registry, CI contract check |
+| Must | Event schemas evolve additively; breaking changes publish a new event version with a documented dual-publish period of at least 3 months | CI schema compatibility check |
+| Must | Events are published atomically with the state change (transactional outbox or CDC); consumers are idempotent and tolerate duplicate and out-of-order delivery | Design review, test with duplicate injection |
+| Should | CQRS and event sourcing are adopted only with a written justification of the read/write divergence or audit need, and a rebuild procedure for read models | Architecture review, ADR |
+| Must | Every event flow has end-to-end observability: correlation ID in logs and traces, consumer lag and DLQ alarms, and a documented replay procedure | Dashboard, ORR |
 
 ## Core concepts
 

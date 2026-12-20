@@ -5,6 +5,17 @@
 
 A Correction of Errors (COE) is a blameless written analysis of an incident or near miss. Its purpose is to find the mechanisms that allowed the failure, fix them, and share the learning so the whole organization improves. It is not a punishment tool and does not name individuals as causes. Use it for every Severity 1 incident and for lower-severity events that reveal a significant systemic risk. Incident response itself is covered in [On-Call and Incident Response](../01-engineering-practices/on-call-and-incident-response.md); the review bar is in [Bar Raising](../06-architecture-governance/bar-raising.md).
 
+## In 60 seconds
+
+- **Why it matters:** An incident with no written analysis repeats. Blaming a person hides the weak system that let the error cause harm.
+- **What you do:**
+    1. Start the draft within 2 business days of mitigation.
+    2. Write the timeline in UTC, facts first.
+    3. Ask "why" until you reach something the organization can change.
+    4. Give every action an owner, a date, a priority and a success measure.
+    5. Get a Bar Raiser review, then publish within 10 business days.
+- **Start with:** [On-Call and Incident Response](../01-engineering-practices/on-call-and-incident-response.md) to see what happens before the COE (correction of errors) begins.
+
 ## How to use this template
 
 - Start the draft within 2 business days of mitigation; publish within 10 business days.
@@ -110,7 +121,7 @@ Follow-up review date to verify actions closed (30 and 90 days).
 - [On-Call and Incident Response](../01-engineering-practices/on-call-and-incident-response.md)
 - [Bar Raising](../06-architecture-governance/bar-raising.md)
 - [Observability and SLOs](../01-engineering-practices/observability-and-slos.md)
-- [Template: Operational Readiness Review](orr-template.md)
+- [Template: Production Readiness Review (ORR)](orr-template.md)
 - [Templates](README.md)
 
 

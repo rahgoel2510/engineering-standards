@@ -5,6 +5,17 @@
 
 Use this template to propose a time-boxed pilot of an AI capability, such as an LLM-assisted workflow, an agent or an AI developer tool. A pilot exists to answer a specific question with evidence, with bounded risk and cost, and ends with a decision to scale, change or stop. The governing policies are in [AI Adoption Policy](../07-ai-engineering/ai-adoption-policy.md) and [AI Pilots and Innovation Process](../07-ai-engineering/ai-pilots-and-innovation.md). Copy the block below.
 
+## In 60 seconds
+
+- **Why it matters:** A pilot with no end date turns into a permanent shadow system. It can also leak sensitive data before anyone has checked it.
+- **What you do:**
+    1. Write a falsifiable hypothesis and stop criteria before choosing a tool.
+    2. Cap users, data, time and cost; 4 to 8 weeks is typical.
+    3. Classify the data; get security review first if it is restricted.
+    4. Name an owner, a sponsor and a decision date.
+    5. Plan the evaluation, and share negative results too.
+- **Start with:** [AI Pilots and Innovation Process](../07-ai-engineering/ai-pilots-and-innovation.md) to learn the rules your pilot follows.
+
 ## How to use this template
 
 - Write the hypothesis and the stop criteria before choosing a tool.
@@ -12,6 +23,12 @@ Use this template to propose a time-boxed pilot of an AI capability, such as an 
 - Classify the data involved. A pilot that touches restricted data or customer data needs security review before it starts.
 - Name an owner, a sponsor and a decision date. Pilots without a decision date become permanent shadow systems.
 - If the pilot may become a production dependency, treat it as a potential one-way door and note it per [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md).
+
+## Pilots with Kiro or GitHub Copilot, and a lighter path
+
+Kiro and GitHub Copilot are the tools in use today. A pilot of a new way of working with either one differs from a pilot of a new tool: the tool and its licence already exist, so the questions are about the practice (specs, steering files, hooks, review habits). Skip the vendor and licence sections, keep the hypothesis, data and stop criteria, and link [Kiro and Copilot Operating Model](../07-ai-engineering/kiro-and-copilot-operating-model.md) for the shared rules.
+
+A lighter path keeps the pilot gate from slowing the AI-first goal. A pilot that uses an approved tool, no restricted or customer data, one team, no production access and no new spend can use a half-page version: hypothesis, owner, window, stop criteria and the data statement, sent to the AI corner for information instead of a gate. The limits for "no new spend" and "one team" are TBD. Anything outside those limits uses the full template.
 
 ## Template
 

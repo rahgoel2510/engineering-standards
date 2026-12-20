@@ -9,20 +9,31 @@ The Architecture Committee (ARC) is the standing forum where engineering decides
 
 > **Tenet:** The ARC raises the bar and shortens the path. A team should leave an ARC review with a better design and a decision, not with a longer queue.
 
+## In 60 seconds
+
+- **Why it matters:** Without a forum, the loudest voice decides. Teams end up with three queues, four auth libraries and five ways to deploy.
+- **What you do:**
+    1. Bring one-way door and cross-team architecture decisions to the committee before you commit.
+    2. Submit a design document or request for comments (RFC) through the intake process.
+    3. Write a narrative, not slides, and send it 5 business days ahead.
+    4. Expect an initial reply in 3 business days and a decision or date in 10.
+    5. Find the recorded decision as an architecture decision record (ADR) in the log.
+- **Start with:** [How to Propose a Change](../how-to-propose-a-change.md), the first step to get on the agenda.
+
 ## Why this matters
 
 Without a forum, architecture decisions are made by whoever is loudest or fastest, and the organization accumulates incompatible patterns: three queues, four auth libraries, five ways to deploy. With a heavy committee the opposite happens: every decision waits weeks and teams route around it. The ARC charter below tries to hit the middle: narrow scope (decisions that are hard to reverse or span teams), fixed cadence, short turnaround, and recorded rationale that others can reuse.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-GOV-070 | Must | One-way door decisions and cross-team architecture changes go to the ARC before commitment | Design review gate; ADR log |
-| STD-GOV-071 | Must | The ARC meets on a fixed cadence with a published agenda at least 2 business days ahead | Calendar; agenda archive |
-| STD-GOV-072 | Must | Every decision is recorded as an ADR with options, rationale, dissent and follow-ups within 3 business days | [ADR Log](../06-architecture-governance/adr-log.md) |
-| STD-GOV-073 | Must | Quorum is met before a decision is made; otherwise the item is deferred or decided asynchronously under the stated rule | Meeting notes |
-| STD-GOV-074 | Should | Intake requests receive an initial response within 3 business days and a decision or schedule within 10 | Intake tracker |
-| STD-GOV-075 | Should | Each meeting includes an idea showcase slot and an AI corner | Agenda |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | One-way door decisions and cross-team architecture changes go to the ARC before commitment | Design review gate; ADR log |
+| Must | The ARC meets on a fixed cadence with a published agenda at least 2 business days ahead | Calendar; agenda archive |
+| Must | Every decision is recorded as an ADR with options, rationale, dissent and follow-ups within 5 business days | [ADR Log](../06-architecture-governance/adr-log.md) |
+| Must | Quorum is met before a decision is made; otherwise the item is deferred or decided asynchronously under the stated rule | Meeting notes |
+| Should | Intake requests receive an initial response within 3 business days and a decision or schedule within 10 | Intake tracker |
+| Should | Each meeting includes an idea showcase slot and an AI corner | Agenda |
 
 ## How it works
 
@@ -88,7 +99,7 @@ Each decision is an ADR in the [ADR Log](../06-architecture-governance/adr-log.m
 EXAMPLE decision record summary:
 
 ```text
-ADR-0042: Adopt Amazon SQS plus EventBridge for cross-service domain events
+ADR-0132 (example number): Adopt Amazon SQS plus EventBridge for cross-service domain events
 Date: 2026-10-14   Status: Accepted   Owner: TBD
 Options: self-managed Kafka; MSK; SQS+EventBridge
 Decision: SQS+EventBridge for volumes under 5k events/s per domain; MSK by exception

@@ -1,6 +1,7 @@
 ---
 title: Application Refactoring and CI/CD Port
 labels: migration, refactoring, cicd, iac, testing
+order: 7
 status: draft
 owner: TBD
 ---
@@ -11,11 +12,16 @@ Verify product names and features against current documentation.
 
 > **Tenet:** Move first, improve later. A migration that also redesigns the system fails twice: once on the date and once on quality.
 
-## In one minute
+## In 60 seconds
 
-- Pick the lightest pattern that works: lift and shift, replatform, strangler, or an event bridge between clouds.
-- Rewrite pipelines and IaC for AWS, test them, and run them from the same controls as other AWS work.
-- Prove behaviour is the same with tests before you shift traffic. Change only what you must.
+- **Why it matters:** If you rewrite and migrate together, a bug could be the code, the database or the cloud. Rollback becomes impossible.
+- **What you do:**
+    1. Label each change "required by the move" or "improvement".
+    2. Ship improvements separately, never in the cutover release.
+    3. Rewrite IaC for AWS; never deploy Bicep or ARM templates to AWS.
+    4. Authenticate pipelines to AWS with short-lived roles, never stored keys.
+    5. Test against the Azure baseline, including a rollback test.
+- **Start with:** [Cutover, Rollback and Decommission](cutover-rollback-and-decommission.md) - what happens once the code is ready.
 
 ## Why this matters
 
@@ -25,16 +31,16 @@ If they had moved the service as it was, they would have a baseline. They could 
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MIG-051 | Must | Each application change in a migration is classified as "required by the move" or "improvement". Improvements are tracked as separate work items and not shipped in the same release as the cutover. | Work item labels; release notes review |
-| STD-MIG-052 | Must | Infrastructure code is rewritten for AWS in an approved IaC tool per [Infrastructure as Code](../04-aws-cloud-enforcement/infrastructure-as-code.md). Bicep and ARM templates are not deployed to AWS targets, and automatic conversions are reviewed line by line. | Repository check; pipeline policy gate |
-| STD-MIG-053 | Must | Pipelines that deploy to AWS meet the safety rules in [CI/CD and Deployment Safety](../01-engineering-practices/ci-cd-and-deployment-safety.md) before the first production deploy, including rollback and alarms. | Pipeline definition review; ORR gate |
-| STD-MIG-054 | Must | Pipelines authenticate to AWS with short-lived roles, never stored keys. | Credential report; pipeline config scan |
-| STD-MIG-055 | Must | A test plan covers functional behaviour, integration with dependencies, performance against the current Azure baseline, and failure modes. Results are attached to the cutover record. | Test report; ORR checklist |
-| STD-MIG-056 | Should | Applications are configured through environment settings and secrets, not hard-coded Azure endpoints, so that the same build can target either cloud during coexistence. | Config scan for Azure hostnames; code review |
-| STD-MIG-057 | Should | Cross-cloud calls during coexistence use timeouts, retries with backoff and circuit breakers per [Resilience Patterns](../03-scaling-and-reliability/resilience-patterns.md). | Resilience test; code review |
-| STD-MIG-058 | May | A team may adopt a managed AWS service that removes operating work, if it is written as a replatform in the inventory and passes review. | Inventory entry; design review |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Each application change in a migration is classified as "required by the move" or "improvement". Improvements are tracked as separate work items and not shipped in the same release as the cutover. | Work item labels; release notes review |
+| Must | Infrastructure code is rewritten for AWS in an approved IaC tool per [Infrastructure as Code](../04-aws-cloud-enforcement/infrastructure-as-code.md). Bicep and ARM templates are not deployed to AWS targets, and automatic conversions are reviewed line by line. | Repository check; pipeline policy gate |
+| Must | Pipelines that deploy to AWS meet the safety rules in [CI/CD and Deployment Safety](../01-engineering-practices/ci-cd-and-deployment-safety.md) before the first production deploy, including rollback and alarms. | Pipeline definition review; ORR gate |
+| Must | Pipelines authenticate to AWS with short-lived roles, never stored keys. | Credential report; pipeline config scan |
+| Must | A test plan covers functional behaviour, integration with dependencies, performance against the current Azure baseline, and failure modes. Results are attached to the cutover record. | Test report; ORR checklist |
+| Should | Applications are configured through environment settings and secrets, not hard-coded Azure endpoints, so that the same build can target either cloud during coexistence. | Config scan for Azure hostnames; code review |
+| Should | Cross-cloud calls during coexistence use timeouts, retries with backoff and circuit breakers per [Resilience Patterns](../03-scaling-and-reliability/resilience-patterns.md). | Resilience test; code review |
+| May | A team may adopt a managed AWS service that removes operating work, if it is written as a replatform in the inventory and passes review. | Inventory entry; design review |
 
 ## How it works
 

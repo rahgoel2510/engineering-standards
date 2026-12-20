@@ -9,6 +9,18 @@ The AI-SDLC describes how AI assistants and agents participate in each stage of 
 
 > **Tenet:** AI may draft; a named human decides. Every stage has a gate a person owns and evidence a reviewer can inspect later.
 
+## In 60 seconds
+
+- **Why it matters:** More AI code means more review load. Without gates, a generated bug and a matching generated test ship together.
+- **What you do:**
+    1. Name one human author of record for every AI-assisted change.
+    2. Keep humans on the design, merge, release and risk-acceptance gates.
+    3. Add at least one human-checked test per requirement.
+    4. Disclose AI use in designs, and verify every claim and number.
+    5. Record your team's maturity stage, M1 to M3, each quarter.
+- **Try it:** Take one recent AI-written change. Ask Kiro what happens when each dependency is slow, then add one human-written test.
+- **Start with:** [AI Adoption Policy](ai-adoption-policy.md), for the working agreements that apply these gates.
+
 ## Why this matters
 
 A team adopts an assistant and pull request volume doubles in a month. Reviewers, already at capacity, start approving larger diffs faster. A generated retry loop with no backoff and no jitter ships, passes unit tests (which the same assistant wrote to match the code), and amplifies a downstream brownout into a four-hour outage. Nothing was wrong with the assistant in isolation. The system lacked a gate where a human asked "what happens when the dependency is slow?" and lacked evidence the test was independent of the code.
@@ -17,14 +29,14 @@ Throughput without gates moves the bottleneck to review and operations, and move
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AI-001 | Must | Every AI-assisted change has a named human author of record who is accountable for its behavior in production | Pull request template field; review gate |
-| STD-AI-002 | Must | Humans own the gates for design approval, merge approval, production release and risk acceptance; AI never self-approves | Branch protection requires a human reviewer; deployment approvals audited |
-| STD-AI-003 | Must | AI-generated tests do not count as the only evidence for AI-generated code; at least one test or check is human-reviewed against the requirement | Review checklist; coverage plus mutation report on changed code |
-| STD-AI-004 | Should | Teams record their maturity level (L1 to L3) and revisit it each quarter | Team Scorecard AI adoption section |
-| STD-AI-005 | Should | AI use in design and planning is disclosed in the document and the author verifies every factual claim and number | Design review checklist |
-| STD-AI-006 | Must | Learnings from AI-related defects and incidents feed the COE and this standard | COE template field; quarterly review |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every AI-assisted change has a named human author of record who is accountable for its behavior in production | Pull request template field; review gate |
+| Must | Humans own the gates for design approval, merge approval, production release and risk acceptance; AI never self-approves | Branch protection requires a human reviewer; deployment approvals audited |
+| Must | AI-generated tests do not count as the only evidence for AI-generated code; at least one test or check is human-reviewed against the requirement | Review checklist; coverage plus mutation report on changed code |
+| Should | Teams record their maturity stage (M1 to M3) and revisit it each quarter | Team Scorecard AI adoption section |
+| Should | AI use in design and planning is disclosed in the document and the author verifies every factual claim and number | Design review checklist |
+| Must | Learnings from AI-related defects and incidents feed the COE and this standard | COE template field; quarterly review |
 
 ## How it works
 
@@ -42,17 +54,19 @@ Throughput without gates moves the bottleneck to review and operations, and move
 | Operate | Summarize alarms, correlate logs, propose mitigations | On-call decides and executes; destructive actions need human approval | Incident timeline noting which suggestions were used |
 | Learn | Draft COE timeline, cluster incidents, suggest action items | COE owner verifies facts and signs off on root cause | COE with a human-verified timeline |
 
-### Maturity levels
+### Maturity stages
 
-Maturity is per team, per workflow, not per person. A team can be L3 in test generation and L1 in design.
+This page owns the maturity scale, M1 to M3 (how far a team has adopted AI). It is separate from autonomy levels A1 to A3 (what an agent may do alone; see [AI Agent Operating Model](ai-agent-operating-model.md)) and approval paths P0 to P3 (what a tool call needs; see [Agent and Tool Guardrails](agent-and-tool-guardrails.md)). For example, M3 (agentic) teams still run each agent at an A1 to A3 level and each tool at a P0 to P3 path.
+
+Maturity is per team, per workflow, not per person. A team can be M3 in test generation and M1 in design.
 
 | Level | Name | Description | Typical controls | Move up when |
 |-------|------|-------------|------------------|--------------|
-| L1 | Assisted | Individuals use approved assistants for autocomplete, chat and drafting; no shared practices | Policy awareness, approved tool list, PR attribution | Usage is consistent and the team shares prompts and pitfalls |
-| L2 | Integrated | AI is part of the team workflow: shared repo instruction files, AI pre-review in CI, generated tests reviewed against requirements | Repo instruction file, AI review bot, test and mutation gates, metrics on the Team Scorecard | Defect escape and review load are stable or improving for two quarters |
-| L3 | Agentic | Scoped agents execute multi-step tasks (upgrade a dependency, fix a flaky test) in sandboxes and open PRs for human merge | Agent guardrails, least privilege, audit logs, kill switch, blast-radius limits | Do not move up without a security review and an Architecture Committee decision |
+| M1 | Assisted | Individuals use approved assistants for autocomplete, chat and drafting; no shared practices | Policy awareness, approved tool list, PR attribution | Usage is consistent and the team shares prompts and pitfalls |
+| M2 | Integrated | AI is part of the team workflow: shared repo instruction files, AI pre-review in CI, generated tests reviewed against requirements | Repo instruction file, AI review bot, test and mutation gates, metrics on the Team Scorecard | Defect escape and review load are stable or improving for two quarters |
+| M3 | Agentic | Scoped agents execute multi-step tasks (upgrade a dependency, fix a flaky test) in sandboxes and open PRs for human merge | Agent guardrails, least privilege, audit logs, kill switch, blast-radius limits | Do not move up without a security review and an Architecture Committee decision |
 
-Moving to L3 for any workflow is a one-way door in practice, because teams reorganize around it. See [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md) and [Agent and Tool Guardrails](agent-and-tool-guardrails.md).
+Moving to M3 for any workflow is a one-way door in practice, because teams reorganize around it. See [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md) and [Agent and Tool Guardrails](agent-and-tool-guardrails.md).
 
 ### Flow with gates
 
@@ -72,8 +86,8 @@ Evidence must be cheap to produce and easy to inspect. Prefer artifacts the pipe
 
 | Option | Use when | Avoid when | Cost |
 |--------|----------|------------|------|
-| Allow AI everywhere at L1 | Early adoption, low-risk repos | Regulated or safety-relevant code paths | Cheap to start; inconsistent quality; hidden risk |
-| Mandate L2 controls for all repos | Shared services, customer-facing systems | Prototypes and spikes | Setup effort per repo; review tooling cost |
+| Allow AI everywhere at M1 | Early adoption, low-risk repos | Regulated or safety-relevant code paths | Cheap to start; inconsistent quality; hidden risk |
+| Mandate M2 controls for all repos | Shared services, customer-facing systems | Prototypes and spikes | Setup effort per repo; review tooling cost |
 | Restrict AI by data classification | Code or data with contractual limits | Open-source-safe work | Friction; shadow usage risk if too strict |
 | AI pre-review only, no AI approval | Always | Never relax this | Humans still review; AI review adds minutes of latency |
 
@@ -109,7 +123,7 @@ Evidence retained: 14 PRs with reviewers, CI results, deployment records, the CO
 - Which tests exist because of a requirement, as opposed to because the code exists?
 - What is the blast radius if the AI-suggested approach is subtly wrong?
 - What evidence would let someone audit this decision in six months?
-- At what maturity level is this team in this workflow, and what control would you add before moving up?
+- At what maturity stage is this team in this workflow, and what control would you add before moving up?
 
 ## Related pages
 

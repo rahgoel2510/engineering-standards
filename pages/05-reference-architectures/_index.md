@@ -9,6 +9,17 @@ This section holds seven worked designs for problems that come up again and agai
 
 > **Tenet:** A reference architecture is a starting position with its reasoning exposed, not a template to copy. Deviate when your numbers differ, and write down why.
 
+## In 60 seconds
+
+- **Why it matters:** The hardest sub-problem in each design is usually the part teams get wrong, such as fan-out, idempotency or shared counters. A blank page makes that more likely.
+- **What you do:**
+    1. Find the page closest to your problem; read its Requirements and Capacity first.
+    2. Compare its numbers with yours; within about 3x, the design likely transfers.
+    3. Reuse the page structure in your own design document, even if you change the design.
+    4. Lift the deep dives, then answer the Bar Raiser questions before your review does.
+- **Start with:** [Reference: URL Shortener](url-shortener.md), the simplest case: a small write path and a huge read path.
+- **Where it fits:** Use these examples while writing the design document for an EWP, the plan that answers an EWR, and as a benchmark for ROM estimates; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## How to use these pages
 
 1. Find the page closest to your problem and read the Requirements and Capacity sections first. If your numbers are within about 3x of the stated ones, the design likely transfers. If they are 10x apart, expect the Scaling section to describe your starting point, not your future.

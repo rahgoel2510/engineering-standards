@@ -3,9 +3,20 @@
 
 > **Status:** draft · **Owner:** TBD · **Labels:** governance, bar-raiser, quality
 
-Bar raising is the mechanism that keeps engineering quality from drifting downward as the organization grows. A Bar Raiser is a trained, independent reviewer who applies the same standard to every high-impact design, readiness review and incident review, regardless of whose team it comes from or how much schedule pressure exists. This page defines the program: the role, selection, independence, authority and limits, rotation, training, the design-review rubric, the ORR and COE bar, quarterly bar-health review, and an optional hiring-loop section.
+Bar raising is the mechanism that keeps engineering quality from drifting downward as the organization grows. A Bar Raiser is a trained, independent reviewer who applies the same standard to every high-impact design, readiness review and incident review, regardless of whose team it comes from or how much schedule pressure exists. This page defines the program: the role, selection, independence, authority and limits, rotation, training, the design-review rubric, the ORR and COE bar, quarterly bar-health review, and the Bar Raiser's hiring-loop duty (final interview round), which is defined in the program charter.
 
 > **Tenet:** The bar only goes up. Every decision we accept should make the next decision of its kind easier to judge, never harder.
+
+## In 60 seconds
+
+- **Why it matters:** Under deadline, a reviewer from the same team waives a missing rollback plan "just this once". The next team cites the precedent, and the standard erodes.
+- **What you do:**
+    1. Add an independent Bar Raiser to every R1 (review level 1, see [Design Review Process](design-review-process.md)) design review, launch Production Readiness Review (ORR) and Severity 1 Correction of Errors (COE) review.
+    2. Score the eight rubric dimensions from 1 to 5 and record why.
+    3. When you block, name the dimension and the evidence that would lift it.
+    4. Keep load within caps: no more than 3 full reviews a month.
+    5. Check bar health every quarter.
+- **Start with:** [Design Review Process](design-review-process.md), to see where the Bar Raiser fits in the flow.
 
 ## Why this matters
 
@@ -15,17 +26,17 @@ Bar raising is also easy to do badly: it becomes gatekeeping, a veto-wielding cl
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-GOV-020 | Must | Every Tier 1 design review, every launch ORR for a customer-facing system and every Severity 1 COE review includes a Bar Raiser who is independent of the owning team. | Review register "Bar Raiser" field; monthly audit |
-| STD-GOV-021 | Must | A Bar Raiser completes training and shadows at least two reviews before leading one. | Training record held by the program owner (TBD) |
-| STD-GOV-022 | Must | A Bar Raiser scores each review against the rubric in this page and records the scores and rationale in the decision note. | Decision-note template fields |
-| STD-GOV-023 | Must | A Bar Raiser has no reporting-line, project or promotion-case relationship with the owner of the design under review. | Conflict check at assignment; secretary attestation |
-| STD-GOV-024 | Should | A Bar Raiser serves a rotation of no more than 4 consecutive quarters and spends no more than 15 percent of working time on bar raising. | Load dashboard; program owner quarterly review |
-| STD-GOV-025 | Should | A Bar Raiser performs no more than 3 full reviews per month; additional reviews require a second assigned Bar Raiser. | Review register load report |
-| STD-GOV-026 | Must | A Bar Raiser block is recorded with the specific rubric dimension and evidence required to lift it; blocks are time-bound and visible to the ARC chair. | Decision-note "Bar Raiser block" section |
-| STD-GOV-027 | Should | The bar-health review runs quarterly and publishes the signals listed in this page to engineering leadership (TBD). | Quarterly report in ARC minutes |
-| STD-GOV-028 | May | Bar Raisers participate in engineering hiring loops for senior roles using the guidance in the optional hiring-loop section. | Hiring system records |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every R1 design review, every launch ORR for a customer-facing system and every Severity 1 COE review includes a Bar Raiser who is independent of the owning team. | Review register "Bar Raiser" field; monthly audit |
+| Must | A Bar Raiser completes training and shadows at least two reviews before leading one. | Training record held by the program owner (TBD) |
+| Must | A Bar Raiser scores each review against the rubric in this page and records the scores and rationale in the decision note. | Decision-note template fields |
+| Must | A Bar Raiser has no reporting-line, project or promotion-case relationship with the owner of the design under review. | Conflict check at assignment; secretary attestation |
+| Should | A Bar Raiser serves a rotation of no more than 4 consecutive quarters and spends no more than 15 percent of working time on bar raising (starting values; the charter lists term and time budget as TBD). | Load dashboard; program owner quarterly review |
+| Should | A Bar Raiser performs no more than 3 full reviews per month; additional reviews require a second assigned Bar Raiser. | Review register load report |
+| Must | A Bar Raiser block is recorded with the specific rubric dimension and evidence required to lift it; blocks are time-bound and visible to the ARC chair. | Decision-note "Bar Raiser block" section |
+| Should | The bar-health review runs quarterly and publishes the signals listed in this page to engineering leadership (TBD). | Quarterly report in ARC minutes |
+| Must | A Bar Raiser takes the final interview round for engineering hires and records a written vote, as set out in the [Bar Raiser Program Charter](bar-raiser-program-charter.md) and the [Bar Raiser Interview Loop](bar-raiser-interview-loop.md). | Hiring system records |
 
 ## How it works
 
@@ -66,10 +77,10 @@ Selection is by the program owner and the ARC chair. The roster is published and
 
 ### Independence rules
 
-1. **Not on the team.** The Bar Raiser comes from a different team and, for Tier 1, preferably a different organization.
+1. **Not on the team.** The Bar Raiser comes from a different team and, for R1, preferably a different organization.
 2. **No dependency in either direction.** No reporting line, joint project, shared promotion case or reviewer-of-record role in the previous 6 months.
 3. **No self-review.** A Bar Raiser cannot review a design they authored or co-authored.
-4. **Rotation of pairings.** The same Bar Raiser does not review the same team's Tier 1 designs more than twice in a row.
+4. **Rotation of pairings.** The same Bar Raiser does not review the same team's R1 designs more than twice in a row.
 5. **No schedule ownership.** A Bar Raiser is not the delivery manager, and does not weigh the schedule in the rubric score.
 6. **Disclosure.** Any relationship that could look like a conflict is disclosed at assignment; the secretary reassigns if in doubt.
 
@@ -78,7 +89,7 @@ Selection is by the program owner and the ARC chair. The roster is published and
 | Authority | Limit |
 |-----------|-------|
 | May declare a review "not ready" and request specific evidence | Must name the rubric dimension and the evidence that would satisfy it |
-| May block approval of a Tier 1 design | The block is visible to the ARC chair, time-bound (default 10 business days) and can be appealed to the chair |
+| May block approval of an R1 design | The block is visible to the ARC chair, time-bound (default 10 business days) and can be appealed to the chair |
 | May require conditions before launch | Conditions must be verifiable and owned; no open-ended conditions |
 | May escalate to engineering leadership | Only after the author and chair have discussed; escalation is documented |
 | May not decide the architecture | The author owns the design; the Bar Raiser owns the bar |
@@ -112,7 +123,7 @@ Over-loaded Bar Raisers rush reviews. When the load report shows two consecutive
 
 ### Design-review rubric
 
-Score each dimension from 1 to 5. A Tier 1 design needs an average of at least 3.5 and no dimension below 3 to be approved without conditions; any dimension at 2 or below requires a documented plan before approval.
+Score each dimension from 1 to 5. An R1 design needs an average of at least 3.5 and no dimension below 3 to be approved without conditions; any dimension at 2 or below requires a documented plan before approval.
 
 | Dimension | 1 (does not meet) | 3 (meets the bar) | 5 (raises the bar) |
 |-----------|-------------------|-------------------|--------------------|
@@ -128,7 +139,7 @@ Score each dimension from 1 to 5. A Tier 1 design needs an average of at least 3
 Rubric scoring record:
 
 ```text
-Design: <title>           Tier: 1        Bar Raiser: <name>
+Design: <title>           Review level: R1   Bar Raiser: <name>
 Customer focus  _/5   Simplicity   _/5   Scalability _/5   Security  _/5
 Operability     _/5   Cost         _/5   Failure     _/5   Evolve    _/5
 Average: _.__   Lowest: <dimension> _/5
@@ -136,7 +147,7 @@ Evidence requested: ...
 Block: yes/no (dimension, evidence, date)
 ```
 
-### Operational Readiness Review and Correction of Errors bar
+### Production Readiness Review (ORR) and Correction of Errors bar
 
 For an ORR (see [Production Readiness Review (ORR)](../01-engineering-practices/production-readiness-review.md) and the [ORR template](../09-templates/orr-template.md)), the Bar Raiser checks that:
 
@@ -172,16 +183,16 @@ Once a quarter the program owner (TBD) with the ARC chair reviews whether the ba
 | Bar Raiser load | Within caps | Caps exceeded, same reviewers every time |
 | Author sentiment | Surveyed; majority say review improved the design | Authors describe review as theater or obstruction |
 | Standards drift | Standards revised on evidence | Informal "we never do that" practices contradict written standards |
-| Unreviewed Tier 1 | Zero | Tier 1 work discovered after the fact |
+| Unreviewed R1 | Zero | R1 work discovered after the fact |
 
 Output: a one-page narrative with the three most important signals, actions and owners, published to engineering leadership (TBD). A "slipping" verdict triggers a recalibration session within 30 days.
 
-### Optional: engineering hiring loop
+### Engineering hiring loop (final round)
 
-Where the organization chooses to use Bar Raisers in hiring, the same independence principle applies.
+Taking the final interview round is a core duty of the Bar Raiser program, owned by the [Bar Raiser Program Charter](bar-raiser-program-charter.md). The same independence principle applies. HR and Legal details (decision rule, AI-tool rules) are still TBD.
 
 - A Bar Raiser from outside the hiring team joins loops for senior and staff-level engineers.
-- They hold a scored, written view against a rubric (technical depth, design judgment, ownership, operational mindset, collaboration, learning), independent of the hiring manager.
+- They hold a scored, written view against a rubric (the six competencies owned by the [Bar Raiser Interview Loop](bar-raiser-interview-loop.md): technical depth, design, ownership, learning, AI-fluency, collaboration), independent of the hiring manager.
 - They debrief last, to avoid anchoring, and may hold a "no hire" until the concern is addressed with evidence.
 - Interviewers are trained and calibrated; loop feedback is written before the debrief.
 - The bar is measured: new-hire performance at 6 and 12 months versus loop scores, reviewed annually.
@@ -194,7 +205,7 @@ Hiring-loop details (levels, question banks, legal review) are owned by the hiri
 |--------|----------|------------|------|
 | Central Bar Raiser pool | Organization has under 200 engineers or few senior people | Many domains requiring specialist judgment | Bottleneck risk; consistent bar |
 | Embedded Bar Raisers per organization | Large organization with domain depth | Independence is weak (shared management chain) | Local bar drift; mitigate with cross-org rotation |
-| Panel of two for Tier 1 | High-risk one-way decisions | Routine Tier 2 | More time per review |
+| Panel of two for R1 | High-risk one-way decisions | Routine R2 | More time per review |
 | Rubric scoring | Need consistency across reviewers | Reviewers treat scoring as the review | Gaming; calibrate monthly |
 | Binding block authority | Safety and security matter | Culture does not support appeals | Perceived gatekeeping; needs chair appeal |
 
@@ -239,7 +250,7 @@ A launch ORR for Service Gamma (TBD) is scheduled in two weeks.
 - [Production Readiness Review (ORR)](../01-engineering-practices/production-readiness-review.md)
 - [On-Call and Incident Response](../01-engineering-practices/on-call-and-incident-response.md)
 - [Architecture Committee (ARC)](../08-operating-rhythm-and-metrics/architecture-committee.md)
-- [Template: Operational Readiness Review](../09-templates/orr-template.md)
+- [Template: Production Readiness Review (ORR)](../09-templates/orr-template.md)
 - [Template: Correction of Errors (COE)](../09-templates/coe-template.md)
 
 

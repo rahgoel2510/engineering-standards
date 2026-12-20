@@ -1,6 +1,7 @@
 ---
 title: Testing Strategy
 labels: testing, quality, engineering-practices
+order: 2
 status: draft
 owner: TBD
 ---
@@ -9,22 +10,33 @@ Tests exist to let you change the system with confidence, not to produce a cover
 
 > **Tenet:** A test that cannot fail for a real reason, or fails for a fake one, is worse than no test; it teaches the team to ignore red.
 
+## In 60 seconds
+
+- **Why it matters:** A slow, flaky suite teaches people to rerun red builds. Then a real bug goes green by luck and ships.
+- **What you do:**
+    1. Run unit, integration and contract tests on every pull request, as a merge gate.
+    2. Keep the gating suite at 10 minutes or less at p90.
+    3. Quarantine a flaky test within 2 business days; fix or delete it within 10.
+    4. Protect every cross-service API with a consumer-driven contract test.
+    5. Use synthetic or masked data, never production personal data.
+- **Start with:** [CI/CD and Deployment Safety](ci-cd-and-deployment-safety.md), where passing tests meet a safe rollout.
+
 ## Why this matters
 
 A team has 92 percent line coverage and a 45-minute suite with 3 percent flaky failures. Engineers rerun red builds until they go green. One day a real regression in the retry logic shows red; it is rerun twice, goes green by luck, and ships. The coverage number was high and the suite was useless as a safety net. The standard below optimizes for signal quality: fast, deterministic tests concentrated where defects are costly.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|---|---|---|---|
-| STD-TEST-001 | Must | Every service has automated unit, integration and contract tests that run on every PR and gate merge. | Required CI status checks; pipeline definition review |
-| STD-TEST-002 | Should | Unit-test line coverage on changed code is at least 80 percent; branch coverage on business-critical modules (money, auth, data deletion) is at least 90 percent. Whole-repo coverage is tracked but not a gate. | Coverage tool diff-coverage check in CI |
-| STD-TEST-003 | Must | PR-gating test suite completes in 10 minutes or less at p90. Slower suites are split, parallelized or moved to post-merge stages. | CI duration dashboard; alarm on p90 over 10 minutes |
-| STD-TEST-004 | Must | A test that fails intermittently is quarantined within 2 business days and fixed or deleted within 10. Flake rate of the gating suite stays under 1 percent of runs. | Flaky-test tracker with age report; weekly team review |
-| STD-TEST-005 | Must | Consumer-driven contract tests protect every cross-service API and event schema. | Contract broker verification in the provider pipeline |
-| STD-TEST-006 | Should | Each service has a load test run against a production-like stack before launch and after any change that alters capacity assumptions. | ORR checklist item; load test report linked in design doc |
-| STD-TEST-007 | Must | Tests never use production data containing personal or regulated information; test data is synthetic or masked. | Data classification review; DLP scan of test fixtures |
-| STD-TEST-008 | Should | Every production defect that reaches Sev2 or above produces a regression test before the COE is closed. | COE action item closure check |
+| Level | Statement | Verified by |
+|---|---|---|
+| Must | Every service has automated unit, integration and contract tests that run on every PR and gate merge. | Required CI status checks; pipeline definition review |
+| Should | Unit-test line coverage on changed code is at least 80 percent; branch coverage on business-critical modules (money, auth, data deletion) is at least 90 percent. Whole-repo coverage is tracked but not a gate. | Coverage tool diff-coverage check in CI |
+| Must | PR-gating test suite completes in 10 minutes or less at p90. Slower suites are split, parallelized or moved to post-merge stages. | CI duration dashboard; alarm on p90 over 10 minutes |
+| Must | A test that fails intermittently is quarantined within 2 business days and fixed or deleted within 10. Flake rate of the gating suite stays under 1 percent of runs. | Flaky-test tracker with age report; weekly team review |
+| Must | Consumer-driven contract tests protect every cross-service API and event schema. | Contract broker verification in the provider pipeline |
+| Should | Each service has a load test run against a production-like stack before launch and after any change that alters capacity assumptions. | ORR checklist item; load test report linked in design doc |
+| Must | Tests never use production data containing personal or regulated information; test data is synthetic or masked. | Data classification review; DLP scan of test fixtures |
+| Should | Every production defect that reaches Sev2 or above produces a regression test before the COE is closed. | COE action item closure check |
 
 ## How it works
 

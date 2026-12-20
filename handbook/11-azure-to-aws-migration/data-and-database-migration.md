@@ -9,11 +9,16 @@ Tool names here are general. Verify current capabilities, supported engines and 
 
 > **Tenet:** Data is not moved until it is proven equal. "The copy finished" is not evidence. "The numbers match" is.
 
-## In one minute
+## In 60 seconds
 
-- Choose an approach by data size, allowed downtime and engine. Copy once, replicate continuously, or rebuild.
-- Prove the copy with counts, checksums and a sample of real queries before the switch.
-- Always have a rollback path that does not lose writes made after cutover.
+- **Why it matters:** A half-synced database on Monday morning, and nobody knows whether a rollback loses Saturday's orders.
+- **What you do:**
+    1. Write a plan: approach, data size, allowed downtime and rollback method.
+    2. Rehearse a full-size copy and time it.
+    3. Reconcile with counts, checksums and sampled real queries before cutover.
+    4. Encrypt data in transit and at rest from the first byte.
+    5. Keep the Azure copy intact and read-only until the exit gate.
+- **Start with:** [Cutover, Rollback and Decommission](cutover-rollback-and-decommission.md) - the switch itself, and the way back.
 
 ## Why this matters
 
@@ -23,18 +28,18 @@ Good data migration removes surprise. The copy is rehearsed at full size. The re
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MIG-031 | Must | Every data migration has a written plan stating the approach (one-time copy, continuous replication or rebuild), data size, allowed downtime (TBD per workload) and the rollback method. | Migration proposal review; [template](../09-templates/migration-proposal-template.md) |
-| STD-MIG-032 | Must | A full-size rehearsal copy is run and timed before cutover, using production-like volume. The measured time sets the cutover window. | Rehearsal log with start, end and size |
-| STD-MIG-033 | Must | Data is verified by reconciliation before cutover: row or object counts, checksums on key tables or files, and a sampled semantic comparison, per STD-GOV-052. The mismatch threshold is set in advance. | Reconciliation report attached to the cutover record |
-| STD-MIG-034 | Must | Data in transit and at rest is encrypted, with keys owned in the target account, from the first byte copied. | KMS and transfer settings in IaC; Config rules |
-| STD-MIG-035 | Must | Only the data classes approved for the target account are copied. Sensitive data is not placed in a sandbox or non-production account. | Data class tag check; Security sign-off |
-| STD-MIG-036 | Must | The rollback plan states how writes made on AWS after cutover are returned to Azure, or states the explicit data-loss window the business accepts. | Cutover runbook; sponsor sign-off |
-| STD-MIG-037 | Should | Continuous replication runs for at least the period set in the wave plan (TBD) before cutover, with lag monitored and alarmed. | Replication lag dashboard and alarm |
-| STD-MIG-038 | Should | Schema, indexes, stored procedures and jobs are migrated as code and tested, not rebuilt by hand. | IaC and migration scripts in the repository |
-| STD-MIG-039 | Should | Consumers of the data, including undocumented ones found by traffic analysis, are listed and notified before cutover. | Consumer register; [STD-GOV-056](../06-architecture-governance/migration-playbook.md) |
-| STD-MIG-040 | May | Teams may use a parallel-run comparison of query results from both stores for a short time, within the limits on the cutover page. | Comparison job output |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every data migration has a written plan stating the approach (one-time copy, continuous replication or rebuild), data size, allowed downtime (TBD per workload) and the rollback method. | Migration proposal review; [template](../09-templates/migration-proposal-template.md) |
+| Must | A full-size rehearsal copy is run and timed before cutover, using production-like volume. The measured time sets the cutover window. | Rehearsal log with start, end and size |
+| Must | Data is verified by reconciliation before cutover: row or object counts, checksums on key tables or files, and a sampled semantic comparison. The mismatch threshold is set in advance. | Reconciliation report attached to the cutover record |
+| Must | Data in transit and at rest is encrypted, with keys owned in the target account, from the first byte copied. | KMS and transfer settings in IaC; Config rules |
+| Must | Only the data classes approved for the target account are copied. Sensitive data is not placed in a sandbox or non-production account. | Data class tag check; Security sign-off |
+| Must | The rollback plan states how writes made on AWS after cutover are returned to Azure, or states the explicit data-loss window the business accepts. | Cutover runbook; sponsor sign-off |
+| Should | Continuous replication runs for at least the period set in the wave plan (TBD) before cutover, with lag monitored and alarmed. | Replication lag dashboard and alarm |
+| Should | Schema, indexes, stored procedures and jobs are migrated as code and tested, not rebuilt by hand. | IaC and migration scripts in the repository |
+| Should | Consumers of the data, including undocumented ones found by traffic analysis, are listed and notified before cutover. | Consumer register; [Migration Playbook](../06-architecture-governance/migration-playbook.md) |
+| May | Teams may use a parallel-run comparison of query results from both stores for a short time, within the limits on the cutover page. | Comparison job output |
 
 ## How it works
 

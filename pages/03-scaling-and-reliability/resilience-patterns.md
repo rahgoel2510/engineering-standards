@@ -9,24 +9,36 @@ Resilience is the property that a failure in one component does not become a fai
 
 > **Tenet:** Protect the server from its clients, and the client from its dependencies. Every call has a timeout, every retry has a budget, and every dependency has a defined failure behavior.
 
+## In 60 seconds
+
+- **Why it matters:** One slow dependency with no timeout fills every thread. Three layers retrying three times send 27 times the load to the weakest service, and the outage outlives the fault.
+- **What you do:**
+    1. Set explicit connect and request timeouts on every remote call, never infinite.
+    2. Allow at most 3 attempts, with exponential backoff and full jitter.
+    3. Cap retries with a budget of 10 percent of requests, at one layer.
+    4. Use separate thread or connection pools per dependency, so one cannot starve the rest.
+    5. Define a degraded mode per dependency and shed low-priority work first.
+- **Where it fits:** Apply it at EWP design, when each remote call is drawn, and prove it at validate with fault injection.
+- **Start with:** [Load Balancing](load-balancing.md): shows how overload is rejected at the edge.
+
 ## Why this matters
 
 Scenario: service A calls B calls C. C slows from 20 ms to 8 s. B has no timeout, so its threads fill with waiting requests. A retries B three times on timeout, so B sees 4x traffic. B's health check also stalls, the load balancer ejects B hosts, and the remaining hosts take more load. Within minutes A, B and C are all down, and they stay down after C recovers because the retry load keeps them saturated. This is a metastable failure. Timeouts, budgeted retries, breakers and load shedding each remove one link in that chain.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-RES-001 | Must | Every remote call has an explicit connect timeout (at most 1 s intra-region) and request timeout derived from the dependency's p99.9, never infinite or library default | Code review, lint rule, client config check |
-| STD-RES-002 | Must | Retries use exponential backoff with full jitter, a maximum of 3 attempts total, and only on idempotent operations or with idempotency keys | Code review, shared client library |
-| STD-RES-003 | Must | Retry volume is bounded by a retry budget (at most 10 percent of requests) or token bucket; retries happen at one layer only | Library config, design review |
-| STD-RES-004 | Should | Calls to dependencies that can fail wholesale use a circuit breaker with documented thresholds | Design review, ORR |
-| STD-RES-005 | Must | Failure domains are isolated by bulkheads: separate thread pools, connection pools or queues per dependency and per priority | Design review |
-| STD-RES-006 | Must | Services enforce rate limits per caller and shed load by priority at a concurrency cap, returning 429 or 503 with `Retry-After` | Load test, ORR |
-| STD-RES-007 | Must | Each dependency has a documented degraded mode (fallback, stale data, feature off) and it is exercised in tests | Game day evidence |
-| STD-RES-008 | Must | The data plane must not depend on control plane availability at request time (static stability) | Design review, fault injection |
-| STD-RES-009 | Should | Deadlines propagate: each hop passes remaining budget and rejects expired work | Tracing, integration tests |
-| STD-RES-010 | Must | Resilience mechanisms have metrics (retry rate, breaker state, shed count) and alarms | Dashboard, alarm in IaC |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every remote call has an explicit connect timeout (at most 1 s intra-region) and request timeout derived from the dependency's p99.9, never infinite or library default | Code review, lint rule, client config check |
+| Must | Retries use exponential backoff with full jitter, a maximum of 3 attempts total, and only on idempotent operations or with idempotency keys | Code review, shared client library |
+| Must | Retry volume is bounded by a retry budget (at most 10 percent of requests) or token bucket; retries happen at one layer only | Library config, design review |
+| Should | Calls to dependencies that can fail wholesale use a circuit breaker with documented thresholds | Design review, ORR |
+| Must | Failure domains are isolated by bulkheads: separate thread pools, connection pools or queues per dependency and per priority | Design review |
+| Must | Services enforce rate limits per caller and shed load by priority at a concurrency cap, returning 429 or 503 with `Retry-After` | Load test, ORR |
+| Must | Each dependency has a documented degraded mode (fallback, stale data, feature off) and it is exercised in tests | Game day evidence |
+| Must | The data plane must not depend on control plane availability at request time (static stability) | Design review, fault injection |
+| Should | Deadlines propagate: each hop passes remaining budget and rejects expired work | Tracing, integration tests |
+| Must | Resilience mechanisms have metrics (retry rate, breaker state, shed count) and alarms | Dashboard, alarm in IaC |
 
 ## Core concepts
 
@@ -107,6 +119,8 @@ Separate resource pools so one slow dependency cannot consume everything: per-de
 Implementation: distributed counters in Redis (Lua script for atomic token bucket), API Gateway usage plans and throttling (token bucket per key/stage, default 10 000 rps account level and 5 000 burst, check current quotas), AWS WAF rate-based rules for abusive IPs. Dimension limits per customer, per API key and per operation; protect expensive endpoints with lower limits. Full design in [Reference: Rate Limiter](../05-reference-architectures/rate-limiter.md).
 
 ### Load shedding
+
+See also the per-tier concurrency caps and overload behavior in [Load Balancing](load-balancing.md#load-shedding-and-overload-behavior).
 
 Reject excess work early to keep goodput. Triggers: concurrency above cap, queue age above threshold, CPU above 90 percent, downstream breaker open. Policy: shed by priority (health checks and writes of paid customers last; batch, prefetch, analytics first). Cheap rejection: check before parsing the body, before auth if possible (or after a cheap token check). Return 503 with `Retry-After: random(1..5)`. Details in [Load Balancing](load-balancing.md).
 

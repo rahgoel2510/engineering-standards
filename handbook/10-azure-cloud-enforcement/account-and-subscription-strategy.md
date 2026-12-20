@@ -7,6 +7,17 @@ This page defines how Cubic organizes Azure: one Entra ID tenant, a management g
 
 > **Tenet:** The hierarchy is the enforcement surface. Policy and RBAC flow down it, so a subscription in the wrong place is a guardrail that does not apply.
 
+## In 60 seconds
+
+- **Why it matters:** Without a clear hierarchy, one shared subscription (a billing and access boundary) means admin rights reach production data. A second tenant (a separate Entra ID sign-in directory) splits users and leavers. Temporary or permanent: to confirm, because this page does not say. See [Azure to AWS Migration](../11-azure-to-aws-migration/README.md).
+- **What you do:**
+    1. Put every subscription under the Cubic management group, never the Tenant Root Group.
+    2. Keep production and non-production in separate subscriptions.
+    3. Create subscriptions only through the vending pipeline, never the portal.
+    4. Keep two cloud-only break-glass accounts, with an alert on any sign-in.
+    5. Make admin roles eligible in PIM (time-limited admin rights), activated with a reason.
+- **Start with:** [Azure Preventive Guardrails](preventive-guardrails.md) - the Policy and role rules that flow down this hierarchy.
+
 ## Why this matters
 
 In Azure, the subscription is the boundary for billing, quotas, networking defaults and most RBAC scoping. The management group is the boundary for policy inheritance. Teams that start with one shared subscription for everything find, a year later, that they cannot give a team admin rights without giving it access to production data, cannot attribute cost, and are close enough to a subscription-level quota that a noisy neighbour breaks a release. Splitting a subscription after the fact means redeploying resources, because most resources cannot move across subscriptions without constraints. Verify the current move support for each resource type against Azure documentation before you plan one.
@@ -15,18 +26,18 @@ The second failure is identity. Azure resources trust an Entra ID tenant. If two
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AZ-001 | Must | All Azure subscriptions belong to the single Cubic production Entra ID tenant and sit under the Cubic management group hierarchy defined on this page. No subscriptions parked directly under the Tenant Root Group. | Scheduled job listing subscriptions (Azure Resource Graph, `resourcecontainers`) whose management group ancestry does not include the Cubic root; alarm on any result |
-| STD-AZ-002 | Must | Production and non-production workloads run in separate subscriptions. A production subscription holds one workload (or one tightly coupled product), never several unrelated workloads. | Subscription vending pipeline enforces one workload per subscription; quarterly review of the subscription registry |
-| STD-AZ-003 | Must | Subscriptions are created only through the subscription vending pipeline, which places them in the correct management group and applies the baseline. | Azure RBAC: no human or team principal holds the subscription creation right on the billing scope; Activity Log alert on subscription creation not made by the vending identity |
-| STD-AZ-004 | Must | The hierarchy follows the Azure Landing Zones shape: a Cubic root management group, Platform (Identity, Management, Connectivity), Landing Zones (Corp, Online), Sandbox and Decommissioned. Any deviation is an ADR. | Management group tree exported from Resource Graph and diffed against the landing-zone repo in CI |
-| STD-AZ-005 | Must | A dedicated Management subscription holds the central Log Analytics workspace, Automation, Sentinel and the Activity Log archive. Workload principals have no write access beyond diagnostic settings delivery. | Policy assignment `deployIfNotExists` for diagnostic settings; RBAC audit showing zero workload role assignments on the Management subscription |
-| STD-AZ-006 | Must | The Entra ID tenant has at least two cloud-only break-glass accounts, protected with phishing-resistant authentication, excluded from no more than the minimum set of Conditional Access policies, and monitored for any sign-in. | Sentinel analytic rule alerting on any sign-in by the break-glass accounts; quarterly test record in the access register |
-| STD-AZ-007 | Must | Standing Owner and User Access Administrator roles at management group scope and above are held by no human. Privileged roles are Eligible in Privileged Identity Management (PIM) and activated with justification. | PIM configuration exported to Git and compared with the live tenant; Entra ID access reviews on Eligible assignments |
-| STD-AZ-008 | Must | Each subscription has a registered owner team, cost center, environment and data classification in the subscription registry and as tags on the subscription. | Policy `modify` or vending-pipeline output; Resource Graph query for subscriptions missing tags |
-| STD-AZ-009 | Should | Sandbox subscriptions have a spend cap through budgets with automation, a restricted Policy set that blocks connectivity to Corp, and an auto-expiry date. | Budget and Policy assignments in vending stack; weekly expiry report |
-| STD-AZ-010 | Must | Decommissioned subscriptions move to the Decommissioned management group, are disabled before deletion, and are retained disabled for a period set by Security (TBD) before deletion. | Management group membership check; deletion approvals in the change log |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | All Azure subscriptions belong to the single Cubic production Entra ID tenant and sit under the Cubic management group hierarchy defined on this page. No subscriptions parked directly under the Tenant Root Group. | Scheduled job listing subscriptions (Azure Resource Graph, `resourcecontainers`) whose management group ancestry does not include the Cubic root; alarm on any result |
+| Must | Production and non-production workloads run in separate subscriptions. A production subscription holds one workload (or one tightly coupled product), never several unrelated workloads. | Subscription vending pipeline enforces one workload per subscription; quarterly review of the subscription registry |
+| Must | Subscriptions are created only through the subscription vending pipeline, which places them in the correct management group and applies the baseline. | Azure RBAC: no human or team principal holds the subscription creation right on the billing scope; Activity Log alert on subscription creation not made by the vending identity |
+| Must | The hierarchy follows the Azure Landing Zones shape: a Cubic root management group, Platform (Identity, Management, Connectivity), Landing Zones (Corp, Online), Sandbox and Decommissioned. Any deviation is an ADR. | Management group tree exported from Resource Graph and diffed against the landing-zone repo in CI |
+| Must | A dedicated Management subscription holds the central Log Analytics workspace, Automation, Sentinel and the Activity Log archive. Workload principals have no write access beyond diagnostic settings delivery. | Policy assignment `deployIfNotExists` for diagnostic settings; RBAC audit showing zero workload role assignments on the Management subscription |
+| Must | The Entra ID tenant has at least two cloud-only break-glass accounts, protected with phishing-resistant authentication, excluded from no more than the minimum set of Conditional Access policies, and monitored for any sign-in. | Sentinel analytic rule alerting on any sign-in by the break-glass accounts; quarterly test record in the access register |
+| Must | Standing Owner and User Access Administrator roles at management group scope and above are held by no human. Privileged roles are Eligible in Privileged Identity Management (PIM) and activated with justification. | PIM configuration exported to Git and compared with the live tenant; Entra ID access reviews on Eligible assignments |
+| Must | Each subscription has a registered owner team, cost center, environment and data classification in the subscription registry and as tags on the subscription. | Policy `modify` or vending-pipeline output; Resource Graph query for subscriptions missing tags |
+| Should | Sandbox subscriptions have a spend cap through budgets with automation, a restricted Policy set that blocks connectivity to Corp, and an auto-expiry date. | Budget and Policy assignments in vending stack; weekly expiry report |
+| Must | Decommissioned subscriptions move to the Decommissioned management group, are disabled before deletion, and are retained disabled for a period set by Security (TBD) before deletion. | Management group membership check; deletion approvals in the change log |
 
 ## How it works
 
@@ -126,7 +137,7 @@ Break-glass accounts exist for the day Entra ID, a federated identity provider o
 
 - At least two accounts, cloud-only, on the tenant's initial domain, not tied to a person.
 - Strong credentials such as FIDO2 security keys or certificate-based authentication, stored in separate physical locations under dual control.
-- Permanent Global Administrator is the one accepted exception to STD-AZ-007, and only for these accounts.
+- Permanent Global Administrator is the one accepted exception to the rule that no human holds standing owner access, and only for these accounts.
 - Every sign-in raises a high-severity alert to the on-call security engineer and the director (see [Azure Detective Guardrails](detective-guardrails.md)).
 - Tested on a schedule, with the test recorded, and the credentials rotated after every use.
 

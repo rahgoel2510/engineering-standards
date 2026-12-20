@@ -7,19 +7,31 @@ Consistency describes what a reader sees after a write; transactions describe wh
 
 > **Tenet:** Use the weakest consistency that keeps the customer experience correct, and make the guarantee explicit. Keep transactions inside one aggregate or one database, and coordinate across services with sagas and compensation.
 
+## In 60 seconds
+
+- **Why it matters:** A checkout charged a card, then timed out creating the order. The retry made a duplicate order. Customers saw charges with no order.
+- **What you do:**
+    1. State the consistency each operation needs and what users see when data is stale.
+    2. Never use two-phase commit across services; use sagas with compensating actions.
+    3. Make every retryable write idempotent with a key or conditional write.
+    4. Guard concurrent updates with a version number or conditional write.
+    5. Read from the primary when a decision moves money, stock or access.
+- **Start with:** [Event-Driven Architecture and CQRS](event-driven-and-cqrs.md), for how services share facts without shared transactions.
+- **Where it fits:** Use it when you write the design document for an EWP, the plan that answers an EWR, and the design spans more than one datastore; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Why this matters
 
 Scenario: a checkout deducts inventory in one service, charges a card in another, and creates an order in a third, with no coordination beyond sequential calls. The card is charged, the order service times out, and the retry creates a duplicate order; separately, inventory is decremented when the charge later fails. Customers see charges with no order and phantom stock-outs. A saga with compensations and idempotency keys makes each failure path explicit and recoverable.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-DATA-020 | Must | Each design states the consistency requirement per operation (strong, read-your-writes, eventual) and the user-visible effect of staleness | Design review gate |
-| STD-DATA-021 | Must | No distributed transaction (2PC/XA) across service-owned datastores; cross-service workflows use sagas or workflow orchestration with compensating actions | Design review |
-| STD-DATA-022 | Must | Every write that can be retried is idempotent, using a key or a conditional write | Contract and integration tests |
-| STD-DATA-023 | Must | Concurrent updates use optimistic concurrency (version or ETag) or conditional writes; lost updates are impossible by construction | Code review, test |
-| STD-DATA-024 | Should | Replica reads for decisions affecting money, inventory or access go to the primary or use strong-consistency options, with the choice documented | Design review |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Each design states the consistency requirement per operation (strong, read-your-writes, eventual) and the user-visible effect of staleness | Design review gate |
+| Must | No distributed transaction (2PC/XA) across service-owned datastores; cross-service workflows use sagas or workflow orchestration with compensating actions | Design review |
+| Must | Every write that can be retried is idempotent, using a key or a conditional write | Contract and integration tests |
+| Must | Concurrent updates use optimistic concurrency (version or ETag) or conditional writes; lost updates are impossible by construction | Code review, test |
+| Should | Replica reads for decisions affecting money, inventory or access go to the primary or use strong-consistency options, with the choice documented | Design review |
 
 ## Core concepts
 

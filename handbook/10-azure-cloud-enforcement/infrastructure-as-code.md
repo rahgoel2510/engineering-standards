@@ -7,29 +7,40 @@ Production Azure is changed by pipelines that read a Git repository, never by a 
 
 > **Tenet:** The pipeline is the only path to production. A change that cannot be reviewed as a diff, previewed, and rolled back is a change we do not make.
 
+## In 60 seconds
+
+- **Why it matters:** Portal changes leave a subscription nobody can rebuild. The audit trail says only that someone with Contributor did something. Temporary or permanent: to confirm, because this page does not say. See [Azure to AWS Migration](../11-azure-to-aws-migration/README.md).
+- **What you do:**
+    1. Define production resources in Bicep or Terraform and deploy only by pipeline.
+    2. Show a what-if or plan preview in every pull request.
+    3. Sign pipelines in with OIDC (short-lived tokens), never client secrets.
+    4. Pin module and provider versions; update them by reviewed pull request.
+    5. Run drift checks daily and fix drift in code.
+- **Start with:** [Azure Security and Network Baselines](security-and-network-baselines.md) - the settings your templates must set.
+
 ## Why this matters
 
 Portal changes are fast, invisible and unrepeatable. The first one saves ten minutes. The fiftieth leaves a subscription nobody can rebuild, a disaster recovery plan that depends on a person's memory, and an audit trail that says only "someone with Contributor did something". Code gives you review, history, previews, repeatable environments and a rollback path. The pipeline adds a second benefit that matters for security: only one identity holds write access to production, and that identity has no secrets to steal.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AZ-041 | Must | All production Azure resources are defined in Bicep or Terraform and deployed by a pipeline. Portal and CLI writes to production are limited to break-glass and recorded as such. | Activity Log query for write operations by user principals on Prod subscriptions (expected zero outside break-glass); Sentinel alert |
-| STD-AZ-042 | Must | Teams use Bicep (with Azure Verified Modules where available) or Terraform with the `azurerm` or `azapi` providers. Any other tool needs an ADR. | Repo template and CI lint; architecture committee ADR log |
-| STD-AZ-043 | Must | Every change to a production environment shows a preview (Bicep what-if or Terraform plan) in the pull request, and a human approves the exact change that is applied. | Pipeline stores the plan or what-if output as an artifact; the apply stage consumes that artifact; branch protection requires approval |
-| STD-AZ-044 | Must | Pipelines authenticate to Azure with OIDC federated credentials on a Microsoft Entra workload identity (user-assigned managed identity or app registration). No client secrets, no stored certificates. | Entra credential report (STD-AZ-025); CI check that rejects secrets in pipeline variables; secret scanning on repos |
-| STD-AZ-045 | Must | Federated credentials are scoped to a repository, environment and branch or tag (the OIDC subject claim), and the identity holds the least privilege role at the narrowest scope. | Federated credential definitions in code; quarterly review of role assignments for pipeline identities |
-| STD-AZ-046 | Must | Terraform remote state lives in an Azure Storage account with Entra ID authentication, shared key access disabled, versioning and soft delete on, private endpoint access, and one state file per deployable unit. | Policy assignment on the state storage account; plan job fails on local backend |
-| STD-AZ-047 | Must | Production resources that platform owns are deployed as deployment stacks (Bicep) or have an equivalent managed lifecycle in Terraform, with deny settings against out-of-band deletion or write where the resource is critical. | Stack definitions in the repo; Resource Graph query for resources under stacks; test that a manual change is denied |
-| STD-AZ-048 | Must | Policy-as-code and static checks run before merge: Bicep linter, `terraform validate`, a security scanner (such as Checkov or Trivy config scanning), and a check that required tags and approved Regions are present. | Required status checks in branch protection |
-| STD-AZ-049 | Must | Drift is detected at least daily for production: scheduled what-if or plan runs raise a ticket on difference, and untracked changes are reconciled in code, not hidden. | Scheduled pipeline; drift report; alert if the job has not run in 36 hours |
-| STD-AZ-050 | Must | Modules and providers are pinned to versions and updated through reviewed pull requests; no floating references. | Dependency scan; CI check on lock file (`.terraform.lock.hcl`) and module version pins in Bicep registries |
-| STD-AZ-051 | Should | Environments (dev, test, prod) use the same templates with different parameter files, not separate copies. | Repo structure check; code review |
-| STD-AZ-052 | Must | Secrets are never parameters or outputs in code. Key Vault references or runtime identity-based access are used. | Secret scanner; Bicep linter rule on secure parameters; Terraform sensitive output check |
-| STD-AZ-053 | Must | Production deployments use the progressive deployment safety practices in [CI/CD and Deployment Safety](../01-engineering-practices/ci-cd-and-deployment-safety.md): staged environments, bake time, automatic rollback where the platform supports it. | Pipeline template; deployment audit |
-| STD-AZ-054 | Should | Every repo includes a documented rollback or roll-forward procedure for infrastructure changes, tested in non-production. | Runbook link in repo template; ORR check |
-| STD-AZ-055 | Should | Shared modules have an owner, a changelog, semantic versions and tests against a throwaway subscription. | Module repo CI; module registry metadata |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | All production Azure resources are defined in Bicep or Terraform and deployed by a pipeline. Portal and CLI writes to production are limited to break-glass and recorded as such. | Activity Log query for write operations by user principals on Prod subscriptions (expected zero outside break-glass); Sentinel alert |
+| Must | Teams use Bicep (with Azure Verified Modules where available) or Terraform with the `azurerm` or `azapi` providers. Any other tool needs an ADR. | Repo template and CI lint; architecture committee ADR log |
+| Must | Every change to a production environment shows a preview (Bicep what-if or Terraform plan) in the pull request, and a human approves the exact change that is applied. | Pipeline stores the plan or what-if output as an artifact; the apply stage consumes that artifact; branch protection requires approval |
+| Must | Pipelines authenticate to Azure with OIDC federated credentials on a Microsoft Entra workload identity (user-assigned managed identity or app registration). No client secrets, no stored certificates. | Entra credential report; CI check that rejects secrets in pipeline variables; secret scanning on repos |
+| Must | Federated credentials are scoped to a repository, environment and branch or tag (the OIDC subject claim), and the identity holds the least privilege role at the narrowest scope. | Federated credential definitions in code; quarterly review of role assignments for pipeline identities |
+| Must | Terraform remote state lives in an Azure Storage account with Entra ID authentication, shared key access disabled, versioning and soft delete on, private endpoint access, and one state file per deployable unit. | Policy assignment on the state storage account; plan job fails on local backend |
+| Must | Production resources that platform owns are deployed as deployment stacks (Bicep) or have an equivalent managed lifecycle in Terraform, with deny settings against out-of-band deletion or write where the resource is critical. | Stack definitions in the repo; Resource Graph query for resources under stacks; test that a manual change is denied |
+| Must | Policy-as-code and static checks run before merge: Bicep linter, `terraform validate`, a security scanner (such as Checkov or Trivy config scanning), and a check that required tags and approved Regions are present. | Required status checks in branch protection |
+| Must | Drift is detected at least daily for production: scheduled what-if or plan runs raise a ticket on difference, and untracked changes are reconciled in code, not hidden. | Scheduled pipeline; drift report; alert if the job has not run in 36 hours |
+| Must | Modules and providers are pinned to versions and updated through reviewed pull requests; no floating references. | Dependency scan; CI check on lock file (`.terraform.lock.hcl`) and module version pins in Bicep registries |
+| Should | Environments (dev, test, prod) use the same templates with different parameter files, not separate copies. | Repo structure check; code review |
+| Must | Secrets are never parameters or outputs in code. Key Vault references or runtime identity-based access are used. | Secret scanner; Bicep linter rule on secure parameters; Terraform sensitive output check |
+| Must | Production deployments use the progressive deployment safety practices in [CI/CD and Deployment Safety](../01-engineering-practices/ci-cd-and-deployment-safety.md): staged environments, bake time, automatic rollback where the platform supports it. | Pipeline template; deployment audit |
+| Should | Every repo includes a documented rollback or roll-forward procedure for infrastructure changes, tested in non-production. | Runbook link in repo template; ORR check |
+| Should | Shared modules have an owner, a changelog, semantic versions and tests against a throwaway subscription. | Module repo CI; module registry metadata |
 
 ## How it works
 

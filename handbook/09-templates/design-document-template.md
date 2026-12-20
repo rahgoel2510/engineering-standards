@@ -3,11 +3,22 @@
 
 > **Status:** draft · **Owner:** TBD · **Labels:** template, design-review, narrative
 
-Use this template for any Tier 1 or Tier 2 design submitted to the Architecture Committee (ARC). A design document is a narrative of 2 to 6 pages (excluding appendices), written in full sentences, read silently at the start of review. Bullets are fine for lists; reasoning must be in prose. Copy the block below into a new document and replace the guidance text.
+Use this template for any R1 or R2 design submitted to the Architecture Committee (ARC). A design document is a narrative of 2 to 6 pages (excluding appendices), written in full sentences, read silently at the start of review. Bullets are fine for lists; reasoning must be in prose. Copy the block below into a new document and replace the guidance text.
+
+## In 60 seconds
+
+- **Why it matters:** A design that starts with the solution can build the wrong thing. Reviewers then find the gaps late, when change is costly.
+- **What you do:**
+    1. Classify the door and review level first.
+    2. Write the customer problem before the solution.
+    3. Give numbers for latency, availability, throughput and cost.
+    4. Include at least two real alternatives and the failure modes.
+    5. Submit 5 business days before the Architecture Committee (ARC) meets.
+- **Start with:** [Design Review Process](../06-architecture-governance/design-review-process.md) to see how your document gets reviewed.
 
 ## How to use this template
 
-1. Classify the door and tier first, using [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md).
+1. Classify the door and review level first, using [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md). R1 and R2 are review levels (how deep the review goes), defined in [Design Review Process](../06-architecture-governance/design-review-process.md). They are not service tiers.
 2. Write the customer problem before the solution. If you cannot, the design is not ready.
 3. Keep the main body to 6 pages. Move tables, diagrams and detailed math to appendices.
 4. Submit at least 5 business days before the ARC meeting, per [Design Review Process](../06-architecture-governance/design-review-process.md).
@@ -20,7 +31,7 @@ Use this template for any Tier 1 or Tier 2 design submitted to the Architecture 
 
 Header
 - Author(s): TBD            Sponsor: TBD            Date: YYYY-MM-DD
-- Tier: 1 / 2               Door: one-way / two-way / two-way with one-way component
+- Review level: R1 / R2             Door: one-way / two-way / two-way with one-way component
 - Reversal cost estimate: <range in engineer-weeks, calendar time, dependent teams>
 - Status: Draft / In review / Approved / Superseded      Review date: TBD
 - Related: <ADRs, RFCs, tickets, prior designs>
@@ -73,7 +84,7 @@ How will this be run? SLOs and the alarms that protect them; dashboards;
 on-call ownership and runbooks; deployment and rollback strategy (canary,
 cells, feature flags); capacity plan and headroom; backup, restore and
 disaster recovery; migration plan if replacing something (link the Migration
-Proposal); launch plan and the Operational Readiness Review date.
+Proposal); launch plan and the Production Readiness Review (ORR) date.
 
 ## Security and privacy
 Data classification, trust boundaries, authentication and authorization,
@@ -111,7 +122,7 @@ cost spreadsheet, glossary. Appendices are not required reading.
 
 | Check | Pass condition |
 |-------|----------------|
-| Door and tier stated | Header filled; reversal cost range given |
+| Door and review level stated | Header filled; reversal cost range given |
 | Customer first | The first section after tenets is the customer, not the architecture |
 | Numbers present | Latency, throughput, availability and cost have numbers or an explicit TBD with a plan to obtain them |
 | Real alternatives | At least two, with reasons for rejection |

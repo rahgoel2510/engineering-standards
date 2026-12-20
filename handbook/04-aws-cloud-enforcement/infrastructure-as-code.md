@@ -7,25 +7,37 @@ Infrastructure as Code (IaC) is where preventive guardrails become part of the d
 
 > **Tenet:** Production changes are made by pipelines, not people. A human with console write access to production is an incident waiting for a postmortem.
 
+## In 60 seconds
+
+- **Why it matters:** A console fix to a database table was undone by the next deploy, and the incident came back at peak. Console edits skip review and cause drift.
+- **What you do:**
+    1. Define all infrastructure in code, AWS CDK or Terraform, stored in Git.
+    2. Keep human roles read-only in production; only the pipeline writes.
+    3. Pass the policy-as-code check before merge and again before deploy.
+    4. Apply the saved plan that was reviewed; never re-plan at apply time.
+    5. Run drift detection daily in production and fix drift fast.
+- **Where it fits:** This applies at build and deploy; it covers new AWS work now, and every migrated workload deploys from code with no console changes in production (see [Azure to AWS Migration](../11-azure-to-aws-migration/README.md)).
+- **Start with:** [Tagging and Cost Governance](tagging-and-cost-governance.md): tags are applied in the same code.
+
 ## Why this matters
 
 An engineer fixes a latency incident by raising a DynamoDB table's capacity in the console. It works. Three weeks later a routine deploy reverts the change because the template still says the old value, and the incident repeats at peak. Console edits are invisible to review, absent from Git history, impossible to roll back as a unit, and they create drift that makes the next deploy dangerous. The cost of the discipline is a slightly slower emergency fix; the cost of its absence is every production change becoming an unreviewed one-way door.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AWS-041 | Must | All AWS infrastructure is defined in CDK (TypeScript or Python) or Terraform, stored in Git, and deployed by a pipeline. | Config rule on `aws:cloudformation:stack-id` tag coverage; weekly report of resources lacking an IaC tag (target above 98 percent managed) |
-| STD-AWS-042 | Must | No console or CLI write changes in Prod accounts. Human roles in Prod are read-only; the pipeline role writes. | Identity Center permission sets (ReadOnly only in Prod); CloudTrail query for write events by SSO roles in Prod OU (expected zero, alerted) |
-| STD-AWS-043 | Must | Every change passes a policy-as-code gate in CI (cdk-nag, Checkov, tfsec/Trivy, or OPA/Conftest) before merge and again before deploy. | Required status check named `iac-policy` on the repo; branch protection |
-| STD-AWS-044 | Must | Terraform state is remote (S3 with versioning, KMS and native locking or DynamoDB lock table), one state per environment per stack, in the workload's own account. | Checkov rule on backend config; bucket Config rules `s3-bucket-versioning-enabled` |
-| STD-AWS-045 | Must | CloudFormation and Terraform stacks have drift detection run at least daily in Prod, with alerts on drift. | Scheduled drift-detection job; drift count metric on the platform dashboard |
-| STD-AWS-046 | Must | Deploys proceed non-prod to prod through the same artifact and template; production deploys require an approved pull request and a passing plan or change set review. | Pipeline definition; deploy role trust policy pinned to the pipeline |
-| STD-AWS-047 | Should | Shared patterns are consumed from versioned internal modules or constructs (semantic versioning, changelog, tests) rather than copy-paste. | Module registry usage report; Checkov custom check forbidding unpinned module sources |
-| STD-AWS-048 | Must | Providers, modules and CDK library versions are pinned; dependency updates arrive through automated PRs. | Lock file in CI; Dependabot or Renovate enabled |
-| STD-AWS-049 | Must | Secrets never appear in code, state or plan output; reference Secrets Manager or SSM Parameter Store SecureString. | Secret scanning in CI (gitleaks); Checkov `CKV_SECRET_*`; state bucket access limited to pipeline role |
-| STD-AWS-050 | Must | Stateful resources (databases, KMS keys, buckets with data) have deletion protection and `RETAIN` removal or `prevent_destroy`. | cdk-nag and Checkov rules; Config `rds-instance-deletion-protection-enabled`, `dynamodb-table-deletion-protection-enabled` |
-| STD-AWS-051 | Should | Emergency "break-glass" console changes are followed by an IaC reconciliation PR within 2 business days. | Break-glass role alarm opens a tracking ticket with 2-day due date |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | All AWS infrastructure is defined in CDK (TypeScript or Python) or Terraform, stored in Git, and deployed by a pipeline. | Config rule on `aws:cloudformation:stack-id` tag coverage for CDK and CloudFormation, and on the `managed-by=terraform` tag for Terraform; weekly report of resources lacking an IaC tag (target above 98 percent managed) |
+| Must | No console or CLI write changes in Prod accounts. Human roles in Prod are read-only; the pipeline role writes. | Identity Center permission sets (ReadOnly only in Prod); CloudTrail query for write events by SSO roles in Prod OU (expected zero, alerted) |
+| Must | Every change passes a policy-as-code gate in CI (cdk-nag, Checkov, tfsec/Trivy, or OPA/Conftest) before merge and again before deploy. | Required status check named `iac-policy` on the repo; branch protection |
+| Must | Terraform state is remote (S3 with versioning, KMS and native locking or DynamoDB lock table), one state per environment per stack, in the workload's own account. | Checkov rule on backend config; bucket Config rules `s3-bucket-versioning-enabled` |
+| Must | CloudFormation and Terraform stacks have drift detection run at least daily in Prod, with alerts on drift. | Scheduled drift-detection job; drift count metric on the platform dashboard |
+| Must | Deploys proceed non-prod to prod through the same artifact and template; production deploys require an approved pull request and a passing plan or change set review. | Pipeline definition; deploy role trust policy pinned to the pipeline |
+| Should | Shared patterns are consumed from versioned internal modules or constructs (semantic versioning, changelog, tests) rather than copy-paste. | Module registry usage report; Checkov custom check forbidding unpinned module sources |
+| Must | Providers, modules and CDK library versions are pinned; dependency updates arrive through automated PRs. | Lock file in CI; Dependabot or Renovate enabled |
+| Must | Secrets never appear in code, state or plan output; reference Secrets Manager or SSM Parameter Store SecureString. | Secret scanning in CI (gitleaks); Checkov `CKV_SECRET_*`; state bucket access limited to pipeline role |
+| Must | Stateful resources (databases, KMS keys, buckets with data) have deletion protection and `RETAIN` removal or `prevent_destroy`. | cdk-nag and Checkov rules; Config `rds-instance-deletion-protection-enabled`, `dynamodb-table-deletion-protection-enabled` |
+| Should | Emergency "break-glass" console changes are followed by an IaC reconciliation PR within 2 business days. | Break-glass role alarm opens a tracking ticket with 2-day due date |
 
 ## How it works
 
@@ -52,7 +64,7 @@ Pick one primary tool per workload and stay with it. Mixing both in one stack's 
 
 ```hcl
 terraform {
-  required_version = ">= 1.9"
+  required_version = ">= 1.10"   # use_lockfile (native S3 locking) needs Terraform 1.10 or later
   backend "s3" {
     bucket         = "TBD-tfstate-<account-id>-<region>"
     key            = "payments-ledger/prod/network/terraform.tfstate"
@@ -147,6 +159,8 @@ jobs:
           aws-region: us-east-1
       - run: terraform init -backend-config=env/${ENV}.hcl && terraform validate
       - run: terraform plan -out=tfplan && terraform show -json tfplan > plan.json
+      - uses: actions/upload-artifact@v4     # hand the reviewed plan to the deploy job
+        with: { name: tfplan, path: tfplan }
       - name: iac-policy (required check)
         run: |
           checkov -f plan.json --framework terraform_plan --hard-fail-on HIGH,CRITICAL
@@ -158,13 +172,16 @@ jobs:
     environment: production          # requires approval; deploy role trust pinned to this environment
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4            # same commit as the plan job
+      - uses: actions/download-artifact@v4   # the saved plan produced by the validate job
+        with: { name: tfplan }
       - uses: aws-actions/configure-aws-credentials@v4
         with: { role-to-assume: "arn:aws:iam::TBD-ACCOUNT-ID:role/iac-deploy-prod", aws-region: us-east-1 }
+      - run: terraform init -backend-config=env/${ENV}.hcl
       - run: terraform apply -auto-approve tfplan   # the reviewed, saved plan; never re-plan at apply
 ```
 
-The deploy applies the saved plan that passed the gate. A plan generated at apply time can differ from the one reviewed.
+The deploy job downloads the saved plan file as a pipeline artifact from the validate job (the two jobs run on different runners, so the file must be passed explicitly) and applies it. A plan generated at apply time can differ from the one reviewed; if state changed since the plan, Terraform refuses the stale plan and the pipeline must plan again. Treat the plan artifact as sensitive: it can contain secret values, so restrict who can read it.
 
 ### Drift detection
 
@@ -195,7 +212,7 @@ The deploy applies the saved plan that passed the gate. A plan generated at appl
 
 ## Worked example
 
-A team adds a public ALB to expose an internal API. The Checkov check `CKV_AWS_2` (HTTPS listener) passes, but the OPA rule fails: the target security group allows 0.0.0.0/0 on port 22, which the engineer added while debugging. The `iac-policy` check blocks merge in 3 minutes. After the fix, the plan is saved, a reviewer approves the `production` environment, and the saved plan applies. Next morning's drift job reports clean. Had the engineer added the rule in the console instead, the SCP-free path would have been Config `restricted-ssh` flagging it within minutes, auto-remediation removing it, and a note to the owner.
+A team adds a public ALB to expose an internal API. The Checkov check `CKV_AWS_2` (HTTPS listener) passes, but the OPA rule fails: the target security group allows 0.0.0.0/0 on port 22, which the engineer added while debugging. The `iac-policy` check blocks merge in 3 minutes. After the fix, the plan is saved, a reviewer approves the `production` environment, and the saved plan applies. Next morning's drift job reports clean. Had the engineer added the rule in the console instead, no pipeline check would have seen it; Config `restricted-ssh` would have flagged it within minutes, auto-remediation removing it, and a note to the owner.
 
 ## Review questions a Bar Raiser will ask
 

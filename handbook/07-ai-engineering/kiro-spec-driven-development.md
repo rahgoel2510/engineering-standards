@@ -3,15 +3,21 @@
 
 > **Status:** draft · **Owner:** TBD · **Labels:** ai, kiro, specs, delivery
 
-Kiro is an agentic IDE. It also has CLI, web and mobile surfaces. Its core idea is the spec: three markdown files that sit in the project next to the code. We use specs as the bridge between our delivery workflow and AI-built code. The spec is where the EWR's acceptance criteria, the design document and the work items meet.
+Kiro is an agentic IDE. Kiro's spec docs list CLI, web and mobile surfaces too. The feature claims on this page (Quick Spec, Requirements-First and Design-First, bugfix specs, parallel tasks) matched the Kiro specs documentation when checked in December 2026; the `.kiro/specs/<name>/` folder path was not stated there, so check it (verify against current Kiro docs). Its core idea is the spec: three markdown files that sit in the project next to the code. We use specs as the bridge between our delivery workflow and AI-built code. The spec is where the EWR's acceptance criteria, the design document and the work items meet.
 
 > **Tenet:** The spec is the contract. AI builds from an approved spec, and a person approves the spec before any code is generated.
 
-## In one minute
+## In 60 seconds
 
-- A Kiro spec has three files: `requirements.md`, `design.md` and `tasks.md`. Each maps to something we already produce.
-- A human approves requirements and design before tasks run. Quick Spec skips those gates, so it is restricted.
-- Specs live in the repo and stay current. When the code changes, the spec changes in the same pull request.
+- **Why it matters:** With only a chat prompt, the intent disappears. The reviewer cannot tell what the code should do, and tests match the code, not the need.
+- **What you do:**
+    1. Create a spec folder with requirements, design and tasks files.
+    2. Have a named human approve requirements and design before tasks run.
+    3. Link every acceptance criterion to at least one task.
+    4. Use a Feature spec, not Quick Spec, for customer-facing or one-way-door work.
+    5. Update the spec in the same pull request as the code.
+- **Try it:** Pick one small EWP item and write three plain acceptance criteria. Create a Feature spec in Kiro and edit all three files (verify against current Kiro docs).
+- **Start with:** [Kiro Steering, Hooks and MCP](kiro-steering-hooks-and-mcp.md), because specs say what to build and steering says how.
 
 ## Why this matters
 
@@ -21,14 +27,18 @@ With a spec, the intent is a file in the repo. The reviewer reads three short do
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AI-050 | Must | Every AI-built feature under an EWP has a Kiro spec in the repo (`.kiro/specs/<name>/`) with requirements, design and tasks files before generated code is merged | PR check that the spec folder exists for PRs labelled AI-assisted; spec link in the PR template |
-| STD-AI-051 | Must | A named human approves `requirements.md` and `design.md` before tasks are executed; approval is recorded in the pull request or work item | Spec review comment or approval on the PR; work item field "spec approved by" |
-| STD-AI-052 | Must | Quick Spec is not used for one-way-door changes or customer-facing behaviour; those use a Feature spec (Requirements-First or Design-First) | Review checklist; PR template question "spec type" |
-| STD-AI-053 | Must | Each acceptance criterion in the EWR or EWP appears in `requirements.md`, and each requirement is linked from at least one task in `tasks.md` | Reviewer traceability check; optional CI script that lists unlinked requirements |
-| STD-AI-054 | Should | Bugs are fixed through a Bugfix spec that records the failing behaviour, the expected behaviour and the regression test | Bug work item links to a `bugfix.md`; reviewer check |
-| STD-AI-055 | Must | When code changes behaviour, the spec is updated in the same pull request, and stale specs are fixed or deleted | PR review checklist; quarterly spec freshness sample |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every AI-built feature under an EWP has a Kiro spec in the repo (`.kiro/specs/<name>/`) with requirements, design and tasks files before generated code is merged | PR check that the spec folder exists for PRs labelled AI-assisted; spec link in the PR template |
+| Must | A named human approves `requirements.md` and `design.md` before tasks are executed; approval is recorded in the pull request or work item | Spec review comment or approval on the PR; work item field "spec approved by" |
+| Must | Quick Spec is not used for one-way-door changes or customer-facing behaviour; those use a Feature spec (Requirements-First or Design-First) | Review checklist; PR template question "spec type" |
+| Must | Each acceptance criterion in the EWR or EWP appears in `requirements.md`, and each requirement is linked from at least one task in `tasks.md` | Reviewer traceability check; optional CI script that lists unlinked requirements |
+| Should | Bugs are fixed through a Bugfix spec that records the failing behaviour, the expected behaviour and the regression test | Bug work item links to a `bugfix.md`; reviewer check |
+| Must | When code changes behaviour, the spec is updated in the same pull request, and stale specs are fixed or deleted | PR review checklist; quarterly spec freshness sample |
+
+## Where specs live
+
+In Kiro, a spec lives in `.kiro/specs/<name>/` with its three files. This page owns that rule for Kiro. The [AI-SDLC Boilerplate Starter Repo](ai-sdlc-boilerplate-starter-repo.md) shows a generic layout with a `work-items/` folder per EWR. It maps like this: `work-items/EWR-0000-name/intent.md` stays in the work-item folder and links to the Kiro spec at `.kiro/specs/<name>/`, which holds `requirements.md`, `design.md` and `tasks.md`. Do not keep two copies. For Copilot, which has no Kiro spec folder, the four files live in `work-items/`; the exact Copilot-side layout is (verify against current Copilot docs).
 
 ## How a spec maps to our workflow
 
@@ -172,7 +182,7 @@ Evidence kept: the spec folder, approval comments, the PR, CI results.
 - Letting `design.md` disagree with the approved design document.
 - Writing a spec once and never updating it, so the next validation team trusts a lie.
 - Giant specs that cover a whole capability. Review quality falls as size rises.
-- Tasks with no tests. Code without a test mapped to a requirement fails [STD-AI-003](ai-sdlc.md).
+- Tasks with no tests. Code without a test mapped to a requirement fails [AI-SDLC](ai-sdlc.md).
 - Pasting secrets or customer data into a spec file. See [AI Code Security and Data Rules](ai-code-security-and-data-rules.md).
 
 ## Review questions

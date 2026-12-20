@@ -42,7 +42,7 @@ Every blueprint page has these `##` sections, in this order. `validate` checks t
 | # | Section heading (exact start) | Must contain |
 |---|---|---|
 | 1 | `What's in it for you?` | Two or three sentences: the time saved, pain removed or clarity gained. Then, each as its own paragraph (blank line between, so they do not merge into one line), `**Applies to:**` listing the roles (see roles below), a line `**Lifecycle stage:**` naming where the page sits in the spec-driven loop (Govern, Spec, Plan, Build, Test, Deploy, Operate, Evaluate; one or more), and optionally `**Principles served:**` (Clarity first, Alignment, Traceability, Change with control). |
-| 2 | `The standard` | Guardrails (enforced) as a table `ID \| Level \| Statement \| Enforced by`. Then team patterns (recommended), clearly separate. Every Must names an automated mechanism that exists or is tracked on a backlog item. |
+| 2 | `The standard` | Guardrails (enforced) as a table `Level \| Statement \| Verified by`. Then team patterns (recommended), clearly separate. Every Must names an automated mechanism that exists or is tracked on a backlog item. |
 | 3 | `Step by step` (add `(AI-SDLC)` when it applies) | Numbered, actionable steps. For technical pages use the AI-SDLC loop: spec, scaffold, test, security validation, runbook, with the human gate named at each step. |
 | 4 | `Starter boilerplate` | Copy-paste material: Kiro spec or steering snippet, CDK or Terraform template, ADR/ORR template, or CI config. If none applies, say why in one line. |
 | 5 | `Role responsibilities` | Table `Role \| Does \| Approves`. Use only the roles that matter on this page. |
@@ -67,8 +67,8 @@ Governance here is spec-driven (`intent.md` section 18): write the spec first, m
 ### Roles (use these names)
 Junior SDE, Senior SDE, Staff or Principal Engineer, Tech Lead, DevOps/SRE, QA, Security, Product or Program Manager (PM/TPM), Engineering Manager (EM).
 
-### Standard IDs
-`STD-<AREA>-NNN`. Areas: CODE, TEST, CICD, SEC, OBS, OPS, DOC, ORR, DEBT, DES, API, DATA, SCALE, RES, DR, CAP, AWS, GOV, AI, MET. Add new areas only with a note in the Governance page. Each ID is defined on exactly one page; other pages link to it.
+### Referring to a standard
+Standards have no codes. Refer to a standard by the title of its page and the words of its statement. Cubic may later approve its own numbering scheme.
 
 ### AWS and Kiro by default
 - Use AWS services in examples, and Kiro as the default way to build and maintain: Kiro specs (requirements, design, tasks), steering files in `.kiro/steering/`, hooks, and `AGENTS.md`. Say plainly when something is a principle versus an AWS or Kiro implementation.

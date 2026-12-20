@@ -9,6 +9,17 @@ Metrics change behaviour. Used well, they help a team find friction. Used badly,
 
 > **Tenet:** We measure systems and outcomes to improve them. We never measure people to rank them. If a metric could be used against an individual, assume it will be.
 
+## In 60 seconds
+
+- **Why it matters:** A leaderboard of pull requests per engineer rewards volume. Mentors who unblock others sink to the bottom, and delivery does not improve.
+- **What you do:**
+    1. Measure teams and systems, never individuals.
+    2. Pair every metric with one that exposes gaming.
+    3. Use trends from a baseline instead of fixed targets.
+    4. Never collect per-person counts, activity tracking or leaderboards.
+    5. Ask how a new metric could be gamed before you ship it.
+- **Start with:** [Goal-Question-Metric](goal-question-metric.md), to pick metrics that drive a real decision.
+
 ## Why this matters
 
 A manager, with good intentions, publishes a weekly leaderboard of PRs merged per engineer "to celebrate contributors". Within a month PRs are smaller and more numerous, reviews are rubber-stamped to keep the numbers moving, an engineer who spent the week unblocking three teammates appears at the bottom, and the quietest, most senior mentors stop mentoring. Output counts went up. Delivery did not.
@@ -17,12 +28,12 @@ Nothing in that story required bad intent. The metric simply rewarded one visibl
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MET-082 | Must | The measures listed under "What we will never measure" below are not collected, computed, displayed or requested by any team, manager or tool | Data access policy; dataset schema review; Bar Raiser review |
-| STD-MET-083 | Must | Any new metric proposal states how it could be gamed and names the pair metric that exposes gaming | Metric registry entry (STD-MET-040); proposal review |
-| STD-MET-084 | Must | Metrics are not used as individual goals, individual performance ratings, bonuses or ranking inputs, and teams are not stack-ranked against each other on scorecard values | Performance-process policy; compensation guidelines review |
-| STD-MET-085 | Should | Teams review each metric they use at least every 6 months for gaming, drift and usefulness, and retire those that no longer change a decision | Metric registry review date; WBR record |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | The measures listed under "What we will never measure" below are not collected, computed, displayed or requested by any team, manager or tool | Data access policy; dataset schema review; Bar Raiser review |
+| Must | Any new metric proposal states how it could be gamed and names the pair metric that exposes gaming | Metric registry entry; proposal review |
+| Must | Metrics are not used as individual goals, individual performance ratings, bonuses or ranking inputs, and teams are not stack-ranked against each other on scorecard values | Performance-process policy; compensation guidelines review |
+| Should | Teams review each metric they use at least every 6 months for gaming, drift and usefulness, and retire those that no longer change a decision | Metric registry review date; WBR record |
 
 ## How it works
 
@@ -41,8 +52,8 @@ Goodhart's law is usually quoted as: when a measure becomes a target, it ceases 
 
 Defences, in order of strength:
 
-1. **Measure outcomes with pairs.** Speed beside quality, output beside outcome (STD-MET-032).
-2. **Use trends and baselines**, not fixed targets, as the first tool (STD-MET-037).
+1. **Measure outcomes with pairs.** Speed beside quality, output beside outcome.
+2. **Use trends and baselines**, not fixed targets, as the first tool.
 3. **Keep the metric for learning**, not for reward.
 4. **Look for the gaming**: sudden step changes, suspiciously round values, a metric that improves while its pair worsens.
 5. **Review and retire** metrics on a schedule.
@@ -64,7 +75,7 @@ Software delivery is a team activity. A change reaches production because someon
 | Individual output counts (commits, PRs, lines, tickets, reviews) | No | Reward visible activity, penalise invisible work such as mentoring, design, unblocking and incident response |
 | Individual self-reported feedback for the person's own use | Yes | It belongs to them |
 
-This is the rule behind STD-MET-031: per-person cuts of scorecard metrics are prohibited. The [SPACE Framework](space-framework.md) makes the same point from research.
+This is the rule behind the team scorecard standard: per-person cuts of scorecard metrics are prohibited. The [SPACE Framework](space-framework.md) makes the same point from research.
 
 ### Gaming, and how to spot it
 
@@ -105,11 +116,11 @@ Forcing a ranking of engineers, or ranking teams from best to worst on scorecard
 - It encourages gaming, because the reward is relative.
 - It makes honest reporting, especially of incidents and failed changes, a personal risk.
 
-We do not stack-rank people or teams on these metrics (STD-MET-084). Calibration of individuals is a separate HR process based on impact, behaviours and judgement, not on scorecard figures. Teams compare themselves with their own trend, and leadership uses the scorecard to decide where to help.
+We do not stack-rank people or teams on these metrics. Calibration of individuals is a separate HR process based on impact, behaviours and judgement, not on scorecard figures. Teams compare themselves with their own trend, and leadership uses the scorecard to decide where to help.
 
 ### What we will never measure
 
-These are not collected, computed, stored or displayed (STD-MET-082):
+These are not collected, computed, stored or displayed:
 
 | Never | Why |
 |-------|-----|
@@ -132,7 +143,7 @@ Aggregates at team level, or below five people where data could identify someone
 | Single metric | One number tells the story | Pairs; at least three dimensions (SPACE) |
 | Mean instead of median | One outlier moves the story | Median and p90 |
 | Metric with no decision | Nobody can say what changed | GQM decision rule |
-| Hand-collected numbers | Late, inconsistent, argued | Computed from systems of record (STD-MET-041) |
+| Hand-collected numbers | Late, inconsistent, argued | Computed from systems of record |
 | Comparing unlike teams | Platform versus consumer app | Compare to own history; see [Choosing Metrics by Team Type](choosing-metrics-by-team-type.md) |
 | Hiding unknowns | Missing data shown as green | Unknown counts as Amber |
 | Surveys without action | Falling response rate | Share results, agree actions in 2 weeks |
@@ -161,7 +172,7 @@ If you cannot answer 2, 3 and 6, do not ship the metric.
 
 ## Worked example
 
-A director asks for a monthly list of "engineers with the lowest commit counts" to identify underperformers. The Engineering Manager declines the request under STD-MET-082 and STD-MET-084 and offers an alternative using the same underlying question: "Are there people who are struggling or blocked?"
+A director asks for a monthly list of "engineers with the lowest commit counts" to identify underperformers. The Engineering Manager declines the request and offers an alternative using the same underlying question: "Are there people who are struggling or blocked?"
 
 The alternative: look at team flow (are items waiting for review, for approval, for an answer?), team health survey items on workload and support, and one-to-ones. Within a month the team finds a single reviewer is the bottleneck for three services, review times are 3 days at the median, and two engineers who looked "low" on commits are the ones doing the reviews. The fix is a review rota and a rule for first response within 4 hours. The leaderboard would have penalised the people doing the most valuable work.
 

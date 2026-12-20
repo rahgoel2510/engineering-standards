@@ -9,11 +9,16 @@ A workload here means one deployable system with one owner team, such as a servi
 
 > **Tenet:** Decide the end state of every workload before moving any of them. Moving without a destination is how clouds end up doubled.
 
-## In one minute
+## In 60 seconds
 
-- Every workload gets exactly one disposition: rehost, replatform, refactor, retire or retain.
-- Workloads move in waves. A wave starts only when its entry criteria pass and ends only when Azure is off for it.
-- The programme is a one-way door. We record each big decision as an ADR and review it early.
+- **Why it matters:** Without a per-workload decision, unused services get migrated and a shared database stalls the first wave.
+- **What you do:**
+    1. List every workload in one inventory with owner, data class and dependencies.
+    2. Give each workload one disposition: rehost, replatform, refactor, retire or retain.
+    3. Put workloads that share a data store in the same wave.
+    4. Write entry and exit criteria; exit means Azure is off.
+    5. Record each one-way decision as an ADR with a revisit trigger.
+- **Start with:** [Azure to AWS Service Mapping](azure-to-aws-service-mapping.md) - what each Azure service becomes on AWS.
 
 ## Why this matters
 
@@ -23,18 +28,18 @@ With a portfolio assessment, the six unused services are retired and never cost 
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MIG-001 | Must | Every in-scope workload is listed in a single migration inventory with an owner team, data class, dependencies and a disposition. | Inventory review at each wave gate; no wave starts with a workload missing from the inventory |
-| STD-MIG-002 | Must | Each workload has exactly one disposition from this set: rehost, replatform, refactor, retire, retain. A disposition change is recorded in the inventory with a reason and date. | Inventory change log; ARC wave review |
-| STD-MIG-003 | Must | A workload marked retain on Azure has a written reason, a named owner and a review date, and is reported as an open item in the programme report. | Programme report section "Retained on Azure" |
-| STD-MIG-004 | Must | Every workload is assigned to one wave. Workloads that share a data store, a queue or a release train are assigned to the same wave or to adjacent waves with a documented bridge. | Dependency map attached to the wave plan |
-| STD-MIG-005 | Must | Each wave has written entry criteria and exit criteria, approved before the wave starts. Exit criteria include Azure resources switched off and evidence stored. | Wave plan checklist; [migration proposal](../09-templates/migration-proposal-template.md) |
-| STD-MIG-006 | Must | The programme as a whole, and each workload cutover, is classified as a one-way door under [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md), with the door type stated in an ADR. | ADR log entry per decision; ARC register |
-| STD-MIG-007 | Must | Each wave plan is reviewed by the ARC as Tier 1 or Tier 2 before start, per [Migration Playbook](../06-architecture-governance/migration-playbook.md) STD-GOV-050. | Design-review register |
-| STD-MIG-008 | Should | The first wave contains low-risk, low-dependency workloads chosen to test the landing zone, the pipelines and the runbook. | Wave 1 plan review |
-| STD-MIG-009 | Should | A workload's disposition is chosen with the decision questions on this page, and the answers are stored with the inventory row. | Inventory completeness check |
-| STD-MIG-010 | May | A team may pilot a workload before the formal wave start to learn AWS, provided the pilot has no customer data and a named end date. | Pilot note in the inventory |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every in-scope workload is listed in a single migration inventory with an owner team, data class, dependencies and a disposition. | Inventory review at each wave gate; no wave starts with a workload missing from the inventory |
+| Must | Each workload has exactly one disposition from this set: rehost, replatform, refactor, retire, retain. A disposition change is recorded in the inventory with a reason and date. | Inventory change log; ARC wave review |
+| Must | A workload marked retain on Azure has a written reason, a named owner and a review date, and is reported as an open item in the programme report. | Programme report section "Retained on Azure" |
+| Must | Every workload is assigned to one wave. Workloads that share a data store, a queue or a release train are assigned to the same wave or to adjacent waves with a documented bridge. | Dependency map attached to the wave plan |
+| Must | Each wave has written entry criteria and exit criteria, approved before the wave starts. Exit criteria include Azure resources switched off and evidence stored. | Wave plan checklist; [migration proposal](../09-templates/migration-proposal-template.md) |
+| Must | The programme as a whole, and each workload cutover, is classified as a one-way door under [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md), with the door type stated in an ADR. | ADR log entry per decision; ARC register |
+| Must | Each wave plan is reviewed by the ARC as Tier 1 or Tier 2 before start, per [Migration Playbook](../06-architecture-governance/migration-playbook.md). | Design-review register |
+| Should | The first wave contains low-risk, low-dependency workloads chosen to test the landing zone, the pipelines and the runbook. | Wave 1 plan review |
+| Should | A workload's disposition is chosen with the decision questions on this page, and the answers are stored with the inventory row. | Inventory completeness check |
+| May | A team may pilot a workload before the formal wave start to learn AWS, provided the pilot has no customer data and a named end date. | Pilot note in the inventory |
 
 ## How it works
 

@@ -9,6 +9,17 @@ Developer experience (DevEx) is what it is actually like to build software in yo
 
 > **Tenet:** The best source on friction is the person experiencing it. Ask, then confirm with system data, then remove the friction. Never turn a developer experience score into a ranking of teams or people.
 
+## In 60 seconds
+
+- **Why it matters:** A 38-minute pipeline can cost a team a day a week in lost focus. Delivery numbers alone looked fine.
+- **What you do:**
+    1. Measure developer experience with one survey measure and one system measure.
+    2. Ask about feedback loops, cognitive load and flow state.
+    3. Run a short survey each quarter, 8 to 12 items.
+    4. Agree 1 to 3 actions within 2 weeks, and tell people what changed.
+    5. Never use scores to rank teams or people.
+- **Start with:** [Team Health and Engagement](team-health-and-engagement.md), which shares the survey rules.
+
 ## Why this matters
 
 A team's pipeline takes 38 minutes on average. Nobody has complained loudly. A short survey shows 70 percent of engineers say they "often switch to something else while waiting for CI", and the system data shows a re-run rate of 22 percent from flaky tests. The cost is not 38 minutes; it is the lost context every time someone switches away and the half hour to rebuild it. The delivery metrics looked acceptable. The experience was costing the team a day a week.
@@ -17,11 +28,11 @@ DevEx metrics find that kind of friction. They also give platform and tooling te
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MET-076 | Must | Each team that owns a developer-facing platform, pipeline or tool measures developer experience with at least one perceptual measure and one system measure, reviewed quarterly | Scorecard developer-experience section; WBR review |
-| STD-MET-077 | Must | DevEx survey results are reported at team level and above, below the 5-respondent threshold they are suppressed, and they are not used in individual evaluation or to rank teams | Survey tool configuration; policy (STD-MET-062, STD-MET-065) |
-| STD-MET-078 | Should | Every DevEx finding that is acted on records the friction, the fix, and the before and after measure | Action log; platform team roadmap |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Each team that owns a developer-facing platform, pipeline or tool measures developer experience with at least one perceptual measure and one system measure, reviewed quarterly | Scorecard developer-experience section; WBR review |
+| Must | DevEx survey results are reported at team level and above, below the 5-respondent threshold they are suppressed, and they are not used in individual evaluation or to rank teams | Survey tool configuration; policy |
+| Should | Every DevEx finding that is acted on records the friction, the fix, and the before and after measure | Action log; platform team roadmap |
 
 ## How it works
 
@@ -65,8 +76,8 @@ The DX Core 4 is a framework from the developer-intelligence company DX that com
 
 Our position on Core 4:
 
-- We like the idea that four balanced dimensions, with speed always read beside quality and effectiveness, protect against gaming. This is the same principle as our scorecard pairs (STD-MET-032).
-- We do not adopt output-per-engineer counts (diffs per engineer, revenue per engineer) as a management metric. They are per-person cuts that STD-MET-031 prohibits, and the people-level figures are exactly what Goodhart's law punishes. If a team wants to look at PR throughput, it uses the team total, in context, never ranked.
+- We like the idea that four balanced dimensions, with speed always read beside quality and effectiveness, protect against gaming. This is the same principle as our scorecard pairs.
+- We do not adopt output-per-engineer counts (diffs per engineer, revenue per engineer) as a management metric. They are per-person cuts that our team scorecard standard prohibits, and the people-level figures are exactly what Goodhart's law punishes. If a team wants to look at PR throughput, it uses the team total, in context, never ranked.
 - We map Core 4 to our scorecard rather than replacing it:
 
 | Core 4 dimension | Scorecard section |
@@ -142,7 +153,7 @@ band: Reported on the Team Scorecard under Developer experience, beside delivery
 
 A platform team owns the shared CI pipeline used by 14 product teams. Their quarterly survey shows "build and test speed" at 41 percent favourable and "I trust test results" at 48 percent. System data shows CI p50 of 14 minutes, p90 of 37 minutes, 19 percent of runs re-run after a flaky failure, and median time to first review of 9 hours.
 
-The team picks one finding: flaky tests. They publish the top 20 flaky tests by owning team, add a quarantine lane so flaky tests stop blocking merges, and cache dependencies. The Core 4 mapping puts this under Effectiveness (trust and speed) with a Quality check (change failure rate must not rise because tests were quarantined). Next quarter: re-run rate 6 percent, p90 17 minutes, "I trust test results" 71 percent favourable, change failure rate unchanged. The fix is recorded with before and after figures (STD-MET-078), and the platform team uses it to justify its next investment.
+The team picks one finding: flaky tests. They publish the top 20 flaky tests by owning team, add a quarantine lane so flaky tests stop blocking merges, and cache dependencies. The Core 4 mapping puts this under Effectiveness (trust and speed) with a Quality check (change failure rate must not rise because tests were quarantined). Next quarter: re-run rate 6 percent, p90 17 minutes, "I trust test results" 71 percent favourable, change failure rate unchanged. The fix is recorded with before and after figures, and the platform team uses it to justify its next investment.
 
 ## Review questions a Bar Raiser will ask
 

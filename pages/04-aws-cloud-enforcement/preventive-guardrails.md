@@ -9,27 +9,39 @@ Preventive guardrails make a class of mistake impossible rather than merely disc
 
 > **Tenet:** An SCP is a one-way door for every team beneath it. Write it narrowly, test it in a canary OU, and never let an engineer discover it in production at 2 a.m.
 
+## In 60 seconds
+
+- **Why it matters:** A stolen admin role can switch off logging and launch servers in far-off Regions within minutes. A service control policy (SCP) makes those moves impossible.
+- **What you do:**
+    1. Attach the baseline SCPs to every non-management organizational unit (OU).
+    2. Limit use to approved Regions, with exemptions for global services.
+    3. Deny turning off logging, security services or S3 Block Public Access.
+    4. Give team-made roles the team permission boundary; allow no user access keys.
+    5. Change SCPs by pull request: canary OU, 7-day soak, two reviewers.
+- **Where it fits:** These rules are already in place when you design and build, so they apply now to new AWS work and must be active in the target OUs before a migrated workload arrives (see [Azure to AWS Migration](../11-azure-to-aws-migration/_index.md)).
+- **Start with:** [Detective Guardrails and Findings SLAs](detective-guardrails.md): covers what a block rule cannot catch.
+
 ## Why this matters
 
 SCPs and detective controls answer different questions. A Config rule tells you a CloudTrail trail was stopped; an SCP means nobody, including an account administrator, could stop it. A compromised admin role in a workload account is the realistic worst case: the attacker's first moves are to disable logging and leave the Region. Preventive controls cut those moves off before detection even matters. They are also the cheapest control to operate: zero findings, zero tickets.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AWS-011 | Must | The baseline SCP set below is attached to the Root or to every non-management OU, and managed as code through a pipeline. | CI check comparing live SCP attachments (`organizations:ListPoliciesForTarget`) to the Git repo; drift alarm |
-| STD-AWS-012 | Must | No principal may leave the organization, close member accounts outside vending, or act as the root user in member accounts. | SCPs `DenyLeaveOrg`, `DenyRootUser` |
-| STD-AWS-013 | Must | Use is limited to approved Regions (TBD list; default us-east-1 plus TBD DR Region), with explicit global-service exemptions. | SCP `DenyUnapprovedRegions`; weekly Config aggregator query for resources in non-approved Regions (expected zero) |
-| STD-AWS-014 | Must | Security services (CloudTrail, Config, GuardDuty, Security Hub, Access Analyzer, Macie) cannot be disabled, deleted or reconfigured by workload principals. | SCP `DenySecurityServiceTampering`; EventBridge alarm on denied attempts |
-| STD-AWS-015 | Must | S3 Block Public Access cannot be disabled at account or bucket level; objects require server-side encryption. | SCP `DenyS3PublicAndUnencrypted`; Security Hub S3.1, S3.2, S3.8 |
-| STD-AWS-016 | Must | New EC2 instances require IMDSv2 and existing instances cannot downgrade. | SCP `RequireIMDSv2`; Security Hub EC2.8 |
-| STD-AWS-017 | Should | Prod and NonProd OUs restrict EC2 instance types to an approved list; unusual GPU or large instances require an exception. | SCP `DenyUnapprovedInstanceTypes`; Cost Explorer anomaly check |
-| STD-AWS-018 | Must | No IAM users with access keys for people or pipelines. Federated roles only; break-glass excepted. | Security Hub IAM.3 (keys rotated) and IAM.22; SCP `DenyIAMUserKeys` in workload OUs |
-| STD-AWS-019 | Must | Any role that teams create must carry the team permission boundary; roles cannot grant themselves more than the boundary. | IAM policy conditioned on `iam:PermissionsBoundary`; IaC check; Access Analyzer |
-| STD-AWS-020 | Must | Human role session duration is at most 4 hours (1 hour for admin permission sets); machine sessions at most 1 hour. | Identity Center permission set definitions in Git; Config rule `iam-role-managed-policy-check` plus custom Config rule on `MaxSessionDuration` |
-| STD-AWS-021 | Must | Workload policies avoid `Action: *` and `Resource: *` combinations; least privilege is validated before merge. | IAM Access Analyzer policy validation and `iam-policy-no-statements-with-admin-access` Config rule; CI check |
-| STD-AWS-022 | Must | IAM Access Analyzer (external access and unused access) is enabled organization-wide and findings follow the SLAs in [Detective Guardrails](detective-guardrails.md). | Delegated-admin analyzer in Audit account; Security Hub finding age dashboard |
-| STD-AWS-023 | Must | SCP changes follow the change procedure below: canary OU, 7-day soak, two reviewers from Platform Security. | Pull request template and required reviewers on the SCP repo |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | The baseline SCP set below is attached to the Root or to every non-management OU, and managed as code through a pipeline. | CI check comparing live SCP attachments (`organizations:ListPoliciesForTarget`) to the Git repo; drift alarm |
+| Must | No principal may leave the organization, close member accounts outside vending, or act as the root user in member accounts. | SCPs `DenyLeaveOrg`, `DenyRootUser` |
+| Must | Use is limited to approved Regions (TBD list; default us-east-1 plus TBD DR Region), with explicit global-service exemptions. | SCP `DenyUnapprovedRegions`; weekly Config aggregator query for resources in non-approved Regions (expected zero) |
+| Must | Security services (CloudTrail, Config, GuardDuty, Security Hub, Access Analyzer, Macie) cannot be disabled, deleted or reconfigured by workload principals. | SCP `DenySecurityServiceTampering`; EventBridge alarm on denied attempts |
+| Must | S3 Block Public Access cannot be disabled at account or bucket level; objects require server-side encryption. | SCP `DenyS3PublicAndUnencrypted`; Security Hub S3.1, S3.2, S3.8 |
+| Must | New EC2 instances require IMDSv2 and existing instances cannot downgrade. | SCP `RequireIMDSv2`; Security Hub EC2.8 |
+| Should | Prod and NonProd OUs restrict EC2 instance types to an approved list; unusual GPU or large instances require an exception. | SCP `DenyUnapprovedInstanceTypes`; Cost Explorer anomaly check |
+| Must | No IAM users with access keys for people or pipelines. Federated roles only; break-glass excepted. | Security Hub IAM.3 (keys rotated) and IAM.22; SCP `DenyIAMUserKeys` in workload OUs |
+| Must | Any role that teams create must carry the team permission boundary; roles cannot grant themselves more than the boundary. | IAM policy conditioned on `iam:PermissionsBoundary`; IaC check; Access Analyzer |
+| Must | Human role session duration is at most 4 hours (1 hour for admin permission sets); machine sessions at most 1 hour. | Identity Center permission set definitions in Git; Config rule `iam-role-managed-policy-check` plus custom Config rule on `MaxSessionDuration` |
+| Must | Workload policies avoid `Action: *` and `Resource: *` combinations; least privilege is validated before merge. | IAM Access Analyzer policy validation and `iam-policy-no-statements-with-admin-access` Config rule; CI check |
+| Must | IAM Access Analyzer (external access and unused access) is enabled organization-wide and findings follow the SLAs in [Detective Guardrails](detective-guardrails.md). | Delegated-admin analyzer in Audit account; Security Hub finding age dashboard |
+| Must | SCP changes follow the change procedure below: canary OU, 7-day soak, two reviewers from Platform Security. | Pull request template and required reviewers on the SCP repo |
 
 ## How it works
 

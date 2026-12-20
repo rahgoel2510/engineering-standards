@@ -7,20 +7,31 @@ The Weekly Business Review (WBR) is a standing meeting where engineering leaders
 
 > **Tenet:** The WBR is for noticing. We look at the same charts every week so that a change in shape is obvious, and we leave each meeting with named owners and dates.
 
+## In 60 seconds
+
+- **Why it matters:** Without a weekly rhythm, drift hides. Deploys slow, failures creep up and pages double, each looking tolerable alone.
+- **What you do:**
+    1. Publish the metrics pre-read at least one business day ahead.
+    2. Open with the action log, then walk the sections in fixed order.
+    3. For each outlier, ask: what happened, what do we know, what will you do by when?
+    4. Give every action one owner and a due date.
+    5. Discuss systems, never individuals or team rankings.
+- **Start with:** [Team Scorecard](team-scorecard.md), the core metric set this meeting reviews.
+
 ## Why this matters
 
 Without a rhythm, problems surface through escalation: a missed date, an outage, a resignation. By then the cost is high. A team's deployment frequency drifts down for six weeks, its change failure rate creeps up, and on-call pages double; each alone looked tolerable, and nobody saw them together. A WBR puts those lines on one page every week, so the drift is a conversation in week two, not a crisis in week ten.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MET-001 | Must | A WBR runs weekly, using the same metric set and order, with a pre-read published at least one business day before | Calendar; pre-read link in meeting notes |
-| STD-MET-002 | Must | Every metric on the deck has a named owner who explains variance outside its band | Deck metadata |
-| STD-MET-003 | Must | Each action has one owner and a due date, tracked in a shared list and reviewed at the start of the next WBR | Action log |
-| STD-MET-004 | Should | The deck shows 13 weeks of trend plus the target band, not a single week's number | Deck template |
-| STD-MET-005 | Must | Metric definitions come from [Metric Definitions](metric-definitions.md); changes to definitions are announced and the history restated | Definition change log |
-| STD-MET-006 | Must | The WBR does not rank individuals or compare teams without context | Facilitator guidance; anti-pattern review |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | A WBR runs weekly, using the same metric set and order, with a pre-read published at least one business day before | Calendar; pre-read link in meeting notes |
+| Must | Every metric on the deck has a named owner who explains variance outside its band | Deck metadata |
+| Must | Each action has one owner and a due date, tracked in a shared list and reviewed at the start of the next WBR | Action log |
+| Should | The deck shows 13 weeks of trend plus the target band, not a single week's number | Deck template |
+| Must | Metric definitions come from [Metric Definitions](metric-definitions.md); changes to definitions are announced and the history restated | Definition change log |
+| Must | The WBR does not rank individuals or compare teams without context | Facilitator guidance; anti-pattern review |
 
 ## How it works
 

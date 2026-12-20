@@ -7,11 +7,16 @@ Once an EWP is approved, engineering work starts under a capability. UMB is one 
 
 > **Tenet:** Small slices that deliver value are easier to build, easier to test and easier to undo.
 
-## In one minute
+## In 60 seconds
 
-- A capability is the home for related engineering work. Work items and tasks live inside it.
-- Slice work so each item is small, testable and valuable. Define ready and done for every item.
-- Keep the trace: EWR to EWP to capability to work item to pull request to release.
+- **Why it matters:** One huge work item sits at 80% for weeks and nobody knows what is left. A huge pull request gets a slow, shallow review.
+- **What you do:**
+    1. Link every work item to its capability and its EWP (the engineering work plan).
+    2. Write acceptance criteria before work starts.
+    3. Slice work so each piece can be shown and tested alone.
+    4. Put the work item ID in each pull request.
+    5. Close an item only when it meets the definition of done.
+- **Start with:** [Build and Quality Gates](build-and-quality-gates.md) to see the checks every change must pass.
 
 ## Why this matters
 
@@ -21,15 +26,15 @@ Smaller items show progress honestly. They fail early. They are reviewed in minu
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-WF-035 | Must | Every work item links to its capability and to the EWP it came from. | Required link fields on the work item (tool TBD) |
-| STD-WF-036 | Must | Every work item has acceptance criteria written before work starts. | Definition of ready check on the item |
-| STD-WF-037 | Must | Every pull request references one or more work item IDs. | Pull request template field; pipeline gate on missing reference |
-| STD-WF-038 | Must | A work item is closed only when it meets the definition of done below. | Done checklist on the item; sampled in validation |
-| STD-WF-039 | Should | A work item is sized to finish within a short period. An illustrative default is no more than 5 working days. The team may set its own limit. | Work item age report |
-| STD-WF-040 | Should | The release notes for each release list the work items and the EWRs they came from. | Release notes template; launch checklist item |
-| STD-WF-041 | Should | A release can be traced back to its EWR in under 10 minutes by someone who was not involved. The 10-minute figure is illustrative. | Quarterly trace drill, sampled by the TPM |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every work item links to its capability and to the EWP it came from. | Required link fields on the work item (tool TBD) |
+| Must | Every work item has acceptance criteria written before work starts. | Definition of ready check on the item |
+| Must | Every pull request references one or more work item IDs. | Pull request template field; pipeline gate on missing reference |
+| Must | A work item is closed only when it meets the definition of done below. | Done checklist on the item; sampled in validation |
+| Should | A work item is sized to finish within a short period. An illustrative default is no more than 5 working days. The team may set its own limit. | Work item age report |
+| Should | The release notes for each release list the work items and the EWRs they came from. | Release notes template; launch checklist item |
+| Should | A release can be traced back to its EWR in under 10 minutes by someone who was not involved. The 10-minute figure is illustrative. | Quarterly trace drill, sampled by the TPM |
 
 ## Capabilities
 

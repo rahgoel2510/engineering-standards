@@ -7,18 +7,30 @@ Every design starts with the same two steps: pin down what the system must do an
 
 > **Tenet:** Work backwards from the customer, then forwards from the numbers. If you cannot state the target latency, availability and load in one sentence each, you are not ready to choose a technology.
 
+## In 60 seconds
+
+- **Why it matters:** One team sized a notification service for 300 messages a second. A campaign then sent 5 500 a second. A ten-minute estimate would have caught it.
+- **What you do:**
+    1. State the requirements, the non-goals and measurable targets in the design document.
+    2. Turn vague words like "fast" into numbers for latency, availability and load.
+    3. Estimate request rate, data and bandwidth at launch, one year and three years.
+    4. State peak load separately from average, using a justified peak factor.
+    5. List every assumption so reviewers can challenge it.
+- **Start with:** [Design Document Template](../09-templates/design-document-template.md), the place to record your numbers and assumptions.
+- **Where it fits:** Use it when you turn an EWR, the work request that arrives from the Program team, into a design document and ROM estimate; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Why this matters
 
 Scenario: a team builds a notification service as a single Postgres table with a polling worker. Nobody estimated volume. The product launches with a marketing campaign sending 20 million messages in an hour, which is 5 500 per second sustained, against a design that handles about 300 per second. A ten-minute estimate (users x messages x peak factor) would have shown the mismatch before a line of code. The reverse also happens: a team builds a sharded, multi-region design for 50 requests per second because nobody did the arithmetic.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-DES-001 | Must | Every design document states functional requirements, explicit non-goals, and measurable non-functional requirements (latency percentiles, availability, durability, throughput, consistency) | Design review gate, template check |
-| STD-DES-002 | Must | Every design includes a back-of-envelope estimate of request rate, data volume, bandwidth and storage at launch, 1 year and 3 years, with assumptions listed | Design review gate |
-| STD-DES-003 | Must | Peak load is stated separately from average, using a measured or justified peak-to-average factor | Design review |
-| STD-DES-004 | Should | Requirements name the customer and the user-visible outcome ("working backwards"), and the SLO is derived from them | Narrative review, [Observability and SLOs](../01-engineering-practices/observability-and-slos.md) |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every design document states functional requirements, explicit non-goals, and measurable non-functional requirements (latency percentiles, availability, durability, throughput, consistency) | Design review gate, template check |
+| Must | Every design includes a back-of-envelope estimate of request rate, data volume, bandwidth and storage at launch, 1 year and 3 years, with assumptions listed | Design review gate |
+| Must | Peak load is stated separately from average, using a measured or justified peak-to-average factor | Design review |
+| Should | Requirements name the customer and the user-visible outcome ("working backwards"), and the SLO is derived from them | Narrative review, [Observability and SLOs](../01-engineering-practices/observability-and-slos.md) |
 
 ## Core concepts
 
@@ -92,11 +104,11 @@ Indicative figures; verify against current AWS documentation and pricing before 
 
 Design: a URL shortener for 100 million new URLs per month and 10 billion redirects per month (see [Reference: URL Shortener](../05-reference-architectures/url-shortener.md)).
 
-1. **Writes.** 100 million / 2.6 million seconds = about 40 writes per second average; peak 3x gives about 120 per second.
-2. **Reads.** 10 billion / 2.6 million = about 3 850 per second average; peak 3x gives about 11 500 per second. Read/write = 100:1, so cache-first and replica-friendly.
-3. **Storage.** 100 million per month x 12 months x 5 years = 6 billion records x 500 bytes = 3 TB; with replication factor 3 and indexes about 12 TB. Fits comfortably in DynamoDB; no sharding gymnastics needed.
-4. **Cache.** Zipfian hot set about 20 percent of daily-accessed URLs; if 200 million are touched daily, 20 percent is 40 million x 500 B = 20 GB; fits in a small Redis cluster. Expect hit rate 90 percent or more, so origin read peak about 1 150 per second, within a single DynamoDB table with on-demand capacity.
-5. **Bandwidth.** Redirect response about 500 B x 11 500 rps = 5.75 MB/s. Trivial.
+1. **Writes.** 100 million / 2.6 million seconds = about 40 writes per second average; peak 10x gives about 400 per second. The 10x peak factor is a justified assumption for link traffic, which is spiky (a viral campaign), unlike the 2x to 5x typical of steady consumer traffic; the same factor is used on the reference page.
+2. **Reads.** 10 billion / 2.6 million = about 3 850 per second, rounded to 4 000 average (40 writes x 100); peak 10x gives about 40 000 per second. Read/write = 100:1, so cache-first and replica-friendly.
+3. **Storage.** 100 million per month x 12 months x 5 years = 6 billion records x 500 bytes = 3 TB; with replication factor 3 and indexes about 10 TB. Fits comfortably in DynamoDB; no sharding gymnastics needed.
+4. **Cache.** Traffic is skewed (Zipfian): cache the hottest 1 percent of links = 60 million x 500 B = 30 GB; fits in a small Redis cluster. Expect a hit rate above 95 percent, so origin read peak is about 5 percent of 40 000 = 2 000 per second, within a single DynamoDB table with on-demand capacity.
+5. **Bandwidth.** Redirect response about 500 B x 40 000 rps = 20 MB/s. Trivial.
 6. **Key space.** 6 billion keys need log base 62 of 6e9 = about 6 characters (62^6 = 56.8 billion). Use 7 characters (3.5 trillion) for headroom.
 7. **Availability.** Redirect is the customer path: target 99.99 percent (about 4.3 minutes per month), p99 under 50 ms. The create path can be 99.9 percent. This asymmetry drives separate failure domains.
 

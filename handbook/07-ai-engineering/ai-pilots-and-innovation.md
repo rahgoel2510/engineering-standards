@@ -7,21 +7,33 @@ New AI tools and techniques appear weekly. Adopting each one on enthusiasm creat
 
 > **Tenet:** A pilot is a question with a deadline. It ends with a decision (adopt, iterate or stop), never with drift.
 
+## In 60 seconds
+
+- **Why it matters:** A trial meant to last a few weeks can spread to twelve repos with private source access. Nobody remembers what success was.
+- **What you do:**
+    1. Write a proposal first: hypothesis, metrics, scope, owner and exit criteria.
+    2. Take a baseline before kickoff.
+    3. Get a security review before any code, data or access is granted.
+    4. Run 4 to 6 weeks; extend once, in writing.
+    5. End with a decision: adopt, iterate or stop, then clean up.
+- **Try it:** Fill in the first three sections of the pilot proposal template for one Kiro idea you want to test.
+- **Start with:** [Template: AI Pilot Proposal](../09-templates/ai-pilot-template.md), to write your proposal in one sitting.
+
 ## Why this matters
 
 A team trials an AI code-review tool "for a few weeks". Eight months later it is wired into twelve repos, has read access to private source, costs real money, and nobody remembers what success was supposed to look like. Removing it now is politically hard, and Security has never reviewed it. A pilot with a written hypothesis, a six-week limit and an exit decision would have either proven the value and triggered a proper adoption path, or ended cleanly.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AI-040 | Must | Every pilot has a written proposal with hypothesis, success metrics, scope, owner, timebox and exit criteria before any production data or access is granted | [AI Pilot Proposal template](../09-templates/ai-pilot-template.md); pilot register |
-| STD-AI-041 | Must | Pilots run 4 to 6 weeks; extension requires a written reason and approval, once | Pilot register dates |
-| STD-AI-042 | Must | Pilots touching company code, customer data, credentials or production systems get a security review before start | Security review ticket |
-| STD-AI-043 | Must | Each pilot ends with a decision record (adopt, iterate, stop) and a short results write-up shared at the Architecture Committee | ARC agenda; decision log |
-| STD-AI-044 | Should | A pilot defines a baseline and measures against it | Proposal metrics table |
-| STD-AI-045 | Must | Pilot tools, accounts and data are removed or migrated when the pilot ends | Exit checklist |
-| STD-AI-046 | Should | Adopted pilots update the Technology Radar and, where needed, this handbook | [Technology Radar](../06-architecture-governance/technology-radar.md) entry |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every pilot has a written proposal with hypothesis, success metrics, scope, owner, timebox and exit criteria before any production data or access is granted | [AI Pilot Proposal template](../09-templates/ai-pilot-template.md); pilot register |
+| Must | Pilots run 4 to 6 weeks; extension requires a written reason and approval, once | Pilot register dates |
+| Must | Pilots touching company code, customer data, credentials or production systems get a security review before start | Security review ticket |
+| Must | Each pilot ends with a decision record (adopt, iterate, stop) and a short results write-up shared at the Architecture Committee | ARC agenda; decision log |
+| Should | A pilot defines a baseline and measures against it | Proposal metrics table |
+| Must | Pilot tools, accounts and data are removed or migrated when the pilot ends | Exit checklist |
+| Should | Adopted pilots update the Technology Radar and, where needed, this handbook | [Technology Radar](../06-architecture-governance/technology-radar.md) entry |
 
 ## How it works
 
@@ -120,7 +132,7 @@ EXAMPLE: AI-assisted pull request pre-review pilot.
 - Security: bot has read access to two repos and write access to PR comments only; vendor retention terms reviewed; no training on our data; spend cap set (TBD).
 - Week 3 check: time to first review down to 14 hours, but 41 percent of comments marked noise. The team tunes the rules file and mutes style comments.
 - Week 6 results: time to first review 10 hours; change failure rate flat; noise 24 percent; cost within cap. Outcome: adopt.
-- Architecture Committee: reviews at the AI corner, approves for L2 teams with the instruction-file setup, adds a Technology Radar entry at "Trial", and schedules a six-month review.
+- Architecture Committee: reviews at the AI corner, approves for M2 teams with the instruction-file setup, adds a Technology Radar entry at "Trial", and schedules a six-month review.
 
 ## Review questions a Bar Raiser will ask
 

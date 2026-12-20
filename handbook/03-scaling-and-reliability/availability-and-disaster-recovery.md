@@ -7,22 +7,34 @@ Availability is the fraction of time a system does what its customers need; disa
 
 > **Tenet:** Availability is a product of dependencies, bought with redundancy and proven by drills. A recovery plan that has never been executed is a hypothesis.
 
+## In 60 seconds
+
+- **Why it matters:** Five dependencies at 99.9 percent each cap you at 99.5 percent, about 44 hours of downtime a year. A recovery plan never practiced may take 9 hours against a 4-hour goal.
+- **What you do:**
+    1. Set availability (SLO), data-loss limit (RPO) and recovery time (RTO) targets, plus a tier.
+    2. Multiply the availability of every dependency in series to find your ceiling.
+    3. Use at least 2 Availability Zones (AZs), with capacity to lose one.
+    4. Copy backups to a second account and test a restore every quarter.
+    5. Rehearse disaster recovery (DR) failover twice a year for Tier 0 and Tier 1.
+- **Where it fits:** Set targets and strategy at EWP design, then prove them at validate with a drill whose record goes into the Production Readiness Review (ORR).
+- **Start with:** [Capacity Planning and Cost](capacity-planning-and-cost.md): size each zone so losing one still works.
+
 ## Why this matters
 
 Scenario: a team promises 99.99 percent to customers. The service calls five internal dependencies in series, each at 99.9 percent. The ceiling is 0.999^5 = 99.5 percent, about 44 hours of downtime a year, before counting the service's own bugs and deploys. Separately, the DR plan says "restore from backup in us-west-2" but the runbook has never been run, the restore takes 9 hours against a 4-hour RTO, and the IAM roles needed do not exist in the target region. Both gaps are discoverable on paper in an hour.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-DR-001 | Must | Every service declares an availability SLO, RPO and RTO, and a tier (below) in its design document and ORR | ORR checklist, service catalog |
-| STD-DR-002 | Must | Production workloads run in at least 2 AZs (3 for quorum-based stores) with capacity to lose one AZ at peak | Config rule, load test |
-| STD-DR-003 | Must | The availability budget is computed from critical-path dependencies in series; dependencies with lower availability than the SLO require redundancy, caching or degradation | Design review |
-| STD-DR-004 | Must | Backups are automated, encrypted, copied to a second account (and region for Tier 1), with restore tested at least quarterly | AWS Backup reports, restore drill record |
-| STD-DR-005 | Must | The DR strategy matches the tier and RTO/RPO (table below) and is exercised in a drill at least twice a year for Tier 0 and 1 | Game day record, ORR |
-| STD-DR-006 | Must | Failover and recovery use data-plane actions and pre-provisioned resources; no dependency on control-plane creation during a regional event | Design review, drill |
-| STD-DR-007 | Should | Multi-region active-active is chosen only with a written justification of the cost and a data conflict strategy | Architecture review |
-| STD-DR-008 | Must | Runbooks for failover and failback exist, are automated where possible, and are owned by the on-call team | Runbook review, drill |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every service declares an availability SLO, RPO and RTO, and a tier (below) in its design document and ORR | ORR checklist, service catalog |
+| Must | Production workloads run in at least 2 AZs (3 for quorum-based stores) with capacity to lose one AZ at peak | Config rule, load test |
+| Must | The availability budget is computed from critical-path dependencies in series; dependencies with lower availability than the SLO require redundancy, caching or degradation | Design review |
+| Must | Backups are automated, encrypted, copied to a second account (and region for Tier 0 and 1), with restore tested at least quarterly | AWS Backup reports, restore drill record |
+| Must | The DR strategy matches the tier and RTO/RPO (table below) and is exercised in a drill at least twice a year for Tier 0 and 1 | Game day record, ORR |
+| Must | Failover and recovery use data-plane actions and pre-provisioned resources; no dependency on control-plane creation during a regional event | Design review, drill |
+| Should | Multi-region active-active is chosen only with a written justification of the cost and a data conflict strategy | Architecture review |
+| Must | Runbooks for failover and failback exist, are automated where possible, and are owned by the on-call team | Runbook review, drill |
 
 ## Core concepts
 
@@ -47,7 +59,7 @@ Scenario: a team promises 99.99 percent to customers. The service calls five int
 
 **Parallel redundancy** (any one works, independent failures): `A = 1 - (1 - a)^n`. Two at 99.9 percent: 1 - 0.001^2 = 99.9999 percent. Caveats: independence is the hard part (shared deployment, shared config, shared bugs, shared dependency make failures correlated), and failover mechanisms themselves have availability and detection time. Treat computed parallel numbers as upper bounds.
 
-**Mixed.** Service with web (99.95 percent, 3 AZs each independently 99.9 percent so web tier effectively limited by deploys), cache optional (not in series because of fallback), database Multi-AZ (99.95 percent SLA), and an external payment provider (99.9 percent, in series for checkout only): checkout ceiling about 0.9995 x 0.9995 x 0.999 = 99.7 percent; to promise 99.9 percent, the payment dependency needs a queue-and-retry design (accept the order, settle asynchronously) which removes it from the synchronous series.
+**Mixed.** Service with web (99.95 percent, 3 AZs each independently 99.9 percent so web tier effectively limited by deploys), cache optional (not in series because of fallback), database Multi-AZ (99.95 percent SLA), and an external payment provider (99.9 percent, in series for checkout only): checkout ceiling about 0.9995 x 0.9995 x 0.999 = 0.99800, so about 99.8 percent (multiply the three availabilities as fractions, not percentages); to promise 99.9 percent, the payment dependency needs a queue-and-retry design (accept the order, settle asynchronously) which removes it from the synchronous series.
 
 Other levers: deployment failures cause most outages, so safe deployment (see [CI/CD and Deployment Safety](../01-engineering-practices/ci-cd-and-deployment-safety.md)) often moves the number more than extra redundancy. Measure from the customer perspective, include planned maintenance, and remember AWS service SLAs are credits, not guarantees (EC2 region SLA 99.99 percent; single instance 99.5 percent).
 
@@ -176,7 +188,7 @@ Tier assignment is a decision made with the business owner using cost of downtim
 | Aurora cross-region promote | About 1 to 2 min (managed failover) |
 | DynamoDB Global Tables | Typically around 1 s replication; last writer wins |
 | S3 CRR with RTC | 99.99 percent of objects within 15 minutes |
-| RDS Multi-AZ failover | About 60 to 120 s; Aurora typically under 30 s |
+| RDS Multi-AZ failover | About 60 to 120 s; Aurora typically 30 to 60 s (verify against current AWS documentation) |
 | Route 53 failover | TTL plus health-check time, often 1 to 3 min |
 | Global Accelerator failover | About 30 s |
 | EC2 single-instance SLA | 99.5 percent; Region-level SLA 99.99 percent |

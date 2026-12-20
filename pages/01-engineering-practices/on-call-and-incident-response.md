@@ -1,6 +1,7 @@
 ---
 title: On-Call and Incident Response
 labels: on-call, incident-response, coe, engineering-practices
+order: 6
 status: draft
 owner: TBD
 ---
@@ -9,23 +10,34 @@ Teams that build a service operate it. On-call is how that ownership becomes rea
 
 > **Tenet:** On-call is a product of engineering quality, not a tax on engineers; if the pager is painful, the fix is to change the system, not to hire tougher people.
 
+## In 60 seconds
+
+- **Why it matters:** A small team with a noisy pager burns out and quits. The same failures then repeat, slower each time.
+- **What you do:**
+    1. Staff a rotation of at least 6 engineers, plus a secondary.
+    2. Keep pages at 5 or fewer per on-call week (one week-long primary shift) on average.
+    3. Declare severity early; anyone can declare, and you can downgrade later.
+    4. Mitigate first (roll back, fail over), then investigate.
+    5. Write a blameless Correction of Errors (COE) within 5 business days of a Sev1 or Sev2.
+- **Start with:** [Template: Correction of Errors (COE)](../09-templates/coe-template.md), to write your next review.
+
 ## Why this matters
 
 A team of four carries a pager for a service that pages 40 times a week, 70 percent outside business hours, with no runbooks. After three months two engineers resign and the remaining two cover week-on, week-off. Each page is handled by memory and heroics, so the same failures repeat. The outcome is predictable: slower response, more mistakes, attrition. Capping load, requiring runbooks and treating pages as defects breaks this loop.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|---|---|---|---|
-| STD-OPS-001 | Must | Every production service has a named owning team, a primary and secondary on-call rotation, and an escalation path registered in the paging tool. | Service catalog entry check in CI; ORR gate |
-| STD-OPS-002 | Must | A rotation has at least 6 engineers (8 preferred) so no one is on primary more than 1 week in 6. Rotations below 5 require director approval and a hiring or consolidation plan. | Rotation roster report from paging tool |
-| STD-OPS-003 | Must | Pager load stays at or below 2 incidents per 12-hour on-call shift on average, and at or below 2 off-hours pages per week per engineer; sustained breach triggers an operational improvement sprint. | Monthly on-call report; team scorecard |
-| STD-OPS-004 | Must | Every page links to a runbook; every runbook is exercised (game day or real use) at least twice per year. | Alarm-to-runbook link check; game-day log |
-| STD-OPS-005 | Must | Severity is declared using the definitions below; response-time targets are tracked. | Incident tool metrics; weekly review |
-| STD-OPS-006 | Must | Every Sev1 and Sev2, and any incident with customer data impact, receives a blameless COE within 5 business days, reviewed in a meeting, with action items owned and dated. | COE tracker; closure-rate dashboard |
-| STD-OPS-007 | Should | COE action items are closed within 30 days for high-priority items and 90 days otherwise; overdue items are reported in the WBR. | COE tracker aging report |
-| STD-OPS-008 | Should | Engineers on-call receive compensation or time off in lieu per TBD policy, and are excused from planned work during off-hours pages. | HR policy; manager attestation |
-| STD-OPS-009 | Should | New on-call engineers shadow at least 2 shifts and complete a readiness review before taking primary. | Onboarding checklist |
+| Level | Statement | Verified by |
+|---|---|---|
+| Must | Every production service has a named owning team, a primary and secondary on-call rotation, and an escalation path registered in the paging tool. | Service catalog entry check in CI; ORR gate |
+| Must | A rotation has at least 6 engineers (8 preferred) so no one is on primary more than 1 week in 6. Rotations below 5 require director approval and a hiring or consolidation plan. | Rotation roster report from paging tool |
+| Must | Pager load (this page owns the definition: pages received by the primary during one week-long on-call shift) stays at or below 5 on average, with at or below 2 of them off-hours; sustained breach triggers an operational improvement sprint. | Monthly on-call report; team scorecard |
+| Must | Every page links to a runbook; every runbook is exercised (game day or real use) at least twice per year. | Alarm-to-runbook link check; game-day log |
+| Must | Severity is declared using the definitions below; response-time targets are tracked. | Incident tool metrics; weekly review |
+| Must | Every Sev1 and Sev2, and any incident with customer data impact, receives a blameless COE within 5 business days, reviewed in a meeting, with action items owned and dated. | COE tracker; closure-rate dashboard |
+| Should | COE action items are closed within 30 days for high-priority items and 90 days otherwise; overdue items are reported in the WBR. | COE tracker aging report |
+| Should | Engineers on-call receive compensation or time off in lieu per TBD policy, and are excused from planned work during off-hours pages. | HR policy; manager attestation |
+| Should | New on-call engineers shadow at least 2 shifts and complete a readiness review before taking primary. | Onboarding checklist |
 
 ## How it works
 
@@ -55,13 +67,13 @@ Order of operations: stop the bleeding (rollback, fail over, shed load, disable 
 
 ### On-call load management
 
-Track these per rotation each month:
+Track these per rotation each month. A "shift" means one week as primary on-call; every other page uses this definition of pager load.
 
 | Metric | Healthy | Action threshold |
 |---|---|---|
 | Pages per on-call week | 5 or fewer | More than 10 |
 | Off-hours pages per week | 2 or fewer | More than 5 |
-| Pages with no action required | Under 30 percent | Over 50 percent |
+| Pages with no action required (target owned by [Observability and SLOs](observability-and-slos.md): at least 70 percent actionable) | Under 30 percent | Over 50 percent |
 | Time to acknowledge (Sev1) | Under 5 minutes | Over 10 minutes |
 | Repeat incidents (same cause within 90 days) | 0 | Any |
 

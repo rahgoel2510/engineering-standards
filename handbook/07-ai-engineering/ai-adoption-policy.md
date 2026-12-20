@@ -7,23 +7,35 @@ This page sets the working agreements for using AI assistants and agents in day-
 
 > **Tenet:** The person who merges AI-assisted code owns it exactly as if they had typed it, and no data goes into a tool that we have not approved for that data class.
 
+## In 60 seconds
+
+- **Why it matters:** One pasted stack trace can put a customer ID and a connection string in a third party's logs. Security then spends days finding what else leaked.
+- **What you do:**
+    1. Use only tools on the approved AI tool list.
+    2. Keep secrets and customer personal data out of prompts.
+    3. Label AI-assisted pull requests and write what you verified.
+    4. Review AI code like any code; risky areas get a second reviewer.
+    5. Keep a short `AGENTS.md` or `CLAUDE.md` instruction file in each repo.
+- **Try it:** Ask Kiro to draft an instruction file for one repo. Cut it to build commands, three conventions and three "do not" rules.
+- **Start with:** [AI Code Security and Data Rules](ai-code-security-and-data-rules.md), to see what may go to which tool.
+
 ## Why this matters
 
 An engineer pastes a stack trace containing a customer identifier and a connection string into a public chat assistant to find a bug faster. The fix is correct. The string is now in a third party's logs, a credential rotation is required, and Security spends two days establishing what else was exposed. Separately, a reviewer approves a generated function that reproduces a well-known open-source snippet under a license incompatible with the product. Both failures are preventable with five plain rules applied consistently.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AI-010 | Must | Only tools on the approved AI tool list are used with company code or data; the list records permitted data classes per tool | Tool list (owner TBD); network egress policy; access reviews |
-| STD-AI-011 | Must | No secrets, credentials, private keys, customer PII or regulated data are placed in prompts, repo instruction files or tool configuration unless the tool is approved for that class | Secret scanning on commits; DLP controls; training |
-| STD-AI-012 | Must | AI-assisted PRs carry an attribution label and a short "what I verified" statement | PR template; CI check that the field is present |
-| STD-AI-013 | Must | AI-assisted code receives the same review as any code; changes to auth, crypto, payments, data deletion or IAM receive a second reviewer | CODEOWNERS; branch protection |
-| STD-AI-014 | Must | AI-assisted code meets the standard test bar: tests for new behavior, at least one human-verified test per requirement | CI coverage on changed lines; reviewer checklist |
-| STD-AI-015 | Must | Generated code passes license and dependency scanning; code similar to public code with a restrictive license is rejected | SCA and code-similarity scan where available; Legal guidance TBD |
-| STD-AI-016 | Should | Each active repo has an instruction file (`AGENTS.md` or `CLAUDE.md`) reviewed like code | Repo audit; Team Scorecard |
-| STD-AI-017 | Must | Model outputs used in production decisions are not trained on or retained by the vendor beyond what the approved agreement allows | Vendor review; contract terms (owner TBD) |
-| STD-AI-018 | Should | Teams do not use AI to bypass a control (disabling a linter, suppressing a finding, widening an IAM policy) without the owner's approval | Review; audit of suppressions |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Only tools on the approved AI tool list are used with company code or data; the list records permitted data classes per tool | Tool list (owner TBD); network egress policy; access reviews |
+| Must | No secrets, credentials, private keys, customer PII or regulated data are placed in prompts, repo instruction files or tool configuration unless the tool is approved for that class | Secret scanning on commits; DLP controls; training |
+| Must | AI-assisted PRs carry an attribution label and a short "what I verified" statement | PR template; CI check that the field is present |
+| Must | AI-assisted code receives the same review as any code; changes to auth, crypto, payments, data deletion or IAM receive a second reviewer | CODEOWNERS; branch protection |
+| Must | AI-assisted code meets the standard test bar: tests for new behavior, at least one human-verified test per requirement | CI coverage on changed lines; reviewer checklist |
+| Must | Generated code passes license and dependency scanning; code similar to public code with a restrictive license is rejected | SCA and code-similarity scan where available; Legal guidance TBD |
+| Should | Each active repo has an instruction file (`AGENTS.md` or `CLAUDE.md`) reviewed like code | Repo audit; Team Scorecard |
+| Must | Model outputs used in production decisions are not trained on or retained by the vendor beyond what the approved agreement allows | Vendor review; contract terms (owner TBD) |
+| Should | Teams do not use AI to bypass a control (disabling a linter, suppressing a finding, widening an IAM policy) without the owner's approval | Review; audit of suppressions |
 
 ## How it works
 
@@ -146,7 +158,7 @@ Keep instruction files under about 150 lines; long files dilute the signal. Revi
 
 EXAMPLE: An engineer asks an assistant to add pagination to a list endpoint. The assistant also changes the IAM policy in `infra/` to allow `dynamodb:Scan` because its first approach scanned the table.
 
-The reviewer, following the checklist, sees an unrelated `infra/` change in a logic PR, rejects the infra part under STD-AI-013 and STD-AI-018, and asks for a query on an existing index instead. The author updates the PR attribution to say the first approach was discarded. The instruction file gains a line: "Do not modify `infra/` without a human instruction", which it already had; the team checks why the assistant ignored it (file not loaded by the tool) and adds the check to onboarding.
+The reviewer, following the checklist, sees an unrelated `infra/` change in a logic PR, rejects the infra part, and asks for a query on an existing index instead. The author updates the PR attribution to say the first approach was discarded. The instruction file gains a line: "Do not modify `infra/` without a human instruction", which it already had; the team checks why the assistant ignored it (file not loaded by the tool) and adds the check to onboarding.
 
 ## Review questions a Bar Raiser will ask
 

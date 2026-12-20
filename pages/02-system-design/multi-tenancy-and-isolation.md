@@ -9,20 +9,32 @@ A multi-tenant system serves many customers (tenants) from shared infrastructure
 
 > **Tenet:** Tenant identity is a first-class input to every request, every query, every log line and every limit. If a code path can run without knowing the tenant, it will eventually run for the wrong one.
 
+## In 60 seconds
+
+- **Why it matters:** One engineer forgot a tenant filter on a report query. For six hours, customers could see each other's numbers. One large customer's export also slowed everyone else.
+- **What you do:**
+    1. Name your isolation model (pool, bridge or silo) and the trigger to move a tenant.
+    2. Take the tenant from the signed-in identity, never from the request body.
+    3. Enforce tenant filtering in one shared data layer or database policy.
+    4. Set per-tenant limits for request rate, concurrency, storage and batch size.
+    5. Run an automated test in CI that tries to cross tenant lines.
+- **Start with:** [Security Architecture and Zero Trust](security-architecture-and-zero-trust.md), for the identity and key rules this model relies on.
+- **Where it fits:** Use it when you draw the proposed design in the design document for an EWP, the plan that answers an EWR; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Why this matters
 
 Scenario: a B2B analytics product runs all customers on one database with a tenant column. A new engineer ships a report endpoint and forgets the tenant filter on one query. For six hours, customers can see each other's aggregate numbers. Separately, one large customer launches a campaign and runs an export that saturates the shared database; every other tenant sees 8 second page loads. Finally, a bank prospect asks for a dedicated environment and a customer-held encryption key, and the team discovers the architecture cannot offer either without a rewrite. All three are the same missing decision: how tenants are isolated, throttled and separated.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-DES-050 | Must | Designs for multi-tenant systems name the isolation model (pool, bridge, silo or a tiered mix), the tenant identifier, and the trigger that moves a tenant to a stronger tier | Design review gate |
-| STD-DES-051 | Must | Tenant context is derived from the authenticated identity, never from a client-supplied parameter, and is enforced in a shared data-access layer or database policy rather than in each query | Code review, integration tests with cross-tenant access attempts, row-level security or equivalent policy |
-| STD-DES-052 | Must | Every tenant-scoped resource has per-tenant limits (request rate, concurrency, storage, batch size) with documented defaults and an override process | Load test report; gateway or quota configuration review |
-| STD-DES-053 | Must | An automated cross-tenant access test suite runs in CI and before release; it attempts to read and write another tenant's data through every public interface | CI gate; security test results |
-| STD-DES-054 | Should | Logs, metrics and traces carry a tenant identifier so that per-tenant cost, latency and error rate can be reported | Observability dashboard review |
-| STD-DES-055 | Should | Tenants with regulatory, residency or contractual isolation requirements are served by a silo or cell and recorded in a tenant register with the requirement and owner | Tenant register; compliance review |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Designs for multi-tenant systems name the isolation model (pool, bridge, silo or a tiered mix), the tenant identifier, and the trigger that moves a tenant to a stronger tier | Design review gate |
+| Must | Tenant context is derived from the authenticated identity, never from a client-supplied parameter, and is enforced in a shared data-access layer or database policy rather than in each query | Code review, integration tests with cross-tenant access attempts, row-level security or equivalent policy |
+| Must | Every tenant-scoped resource has per-tenant limits (request rate, concurrency, storage, batch size) with documented defaults and an override process | Load test report; gateway or quota configuration review |
+| Must | An automated cross-tenant access test suite runs in CI and before release; it attempts to read and write another tenant's data through every public interface | CI gate; security test results |
+| Should | Logs, metrics and traces carry a tenant identifier so that per-tenant cost, latency and error rate can be reported | Observability dashboard review |
+| Should | Tenants with regulatory, residency or contractual isolation requirements are served by a silo or cell and recorded in a tenant register with the requirement and owner | Tenant register; compliance review |
 
 ## Core concepts
 

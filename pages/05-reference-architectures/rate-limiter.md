@@ -9,6 +9,19 @@ A rate limiter decides, in microseconds, whether a request may proceed. It prote
 
 > **Tenet:** A rate limiter must be faster and more available than the thing it protects, and it must fail open or closed by deliberate decision, never by accident.
 
+## In 60 seconds
+
+- **Design question it answers:** How do we share capacity fairly between customers, so one noisy caller cannot slow the rest?
+- **Why it matters:** Without per-customer limits, one heavy caller slows everyone. A bad rule, such as a limit set to zero, can also trigger a company-wide wave of 429 errors.
+- **What you do:**
+    1. Default to a token bucket, with a sustained rate and a burst allowance.
+    2. Update counters atomically in Redis with a Lua script, one key per call.
+    3. Choose fail open or fail closed for each rule, on purpose.
+    4. Return 429 with `Retry-After` and remaining-quota headers.
+    5. Roll out rule changes in stages, with a canary tenant and automatic revert.
+- **Start with:** [API Design](../02-system-design/api-design.md), for the limit and error rules callers will see.
+- **Where it fits:** Use it as a benchmark while writing the design document for an EWP, the plan that answers an EWR; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Problem and customer
 
 Press release: Today we launched per-customer throttling for our platform APIs. Every customer now gets a predictable, documented quota, and a noisy neighbour can no longer slow down anyone else. Callers who exceed their quota receive a clear 429 with a Retry-After header, and the limiter adds less than 2 ms to the 99th percentile of any request.

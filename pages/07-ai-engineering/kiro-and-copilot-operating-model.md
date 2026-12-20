@@ -9,11 +9,17 @@ We use AWS Kiro and GitHub Copilot today. We want an AI-first way of working wit
 
 > **Tenet:** One set of rules, two tools. The tool may change; the standard and the human gates do not.
 
-## In one minute
+## In 60 seconds
 
-- Kiro is the main tool for planned work: specs, multi-file changes and anything tied to an EWP.
-- Copilot stays useful for quick inline help while habits move. Its role shrinks as Kiro practice matures.
-- Rules are written once, then copied to each tool's own file. Licences and access are owned and reviewed.
+- **Why it matters:** A rule given to one tool and not the other lets a feature ship without audit logs. Two rule sets drift apart.
+- **What you do:**
+    1. Use only tools on the approved AI tool list.
+    2. Write AI rules once, then copy them into each tool's own file.
+    3. Start planned EWP work as a Kiro spec; keep Copilot for inline help.
+    4. Apply the same gates to the output of either tool.
+    5. Review licences and seat removals every quarter.
+- **Try it:** Find where your team's AI rules live and count the copies. Put one rule in both `.kiro/steering/` and `.github/copilot-instructions.md` from one source (verify against current Kiro docs and GitHub documentation).
+- **Start with:** [Kiro Steering, Hooks and MCP](kiro-steering-hooks-and-mcp.md), to write the rules Kiro reads.
 
 ## Why this matters
 
@@ -23,13 +29,13 @@ A clear operating model prevents this drift. It also stops two tools from fighti
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AI-062 | Must | Only tools on the approved AI tool list are used; Kiro and GitHub Copilot are listed with permitted data classes | Approved tool list ([STD-AI-010](ai-adoption-policy.md)); quarterly review |
-| STD-AI-063 | Must | Rules for AI behaviour have one source (the org baseline); tool-specific files are derived from it and not edited separately | Repo audit comparing derived files with the baseline; PR review |
-| STD-AI-064 | Must | Every AI-assisted change follows the same gates whichever tool produced it: spec approval where required, human review, tests, scans | Branch protection; PR template; CI results |
-| STD-AI-065 | Should | Planned feature work under an EWP starts in a Kiro spec; Copilot is used for inline assistance and quick questions | Spec link on PRs; tool usage review by team lead |
-| STD-AI-066 | Must | Licence assignment and access removal for each tool are owned, recorded and reviewed at least quarterly (owner TBD, process TBD) | Licence register; access review record |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Only tools on the approved AI tool list are used; Kiro and GitHub Copilot are listed with permitted data classes | Approved tool list ([AI Adoption Policy](ai-adoption-policy.md)); quarterly review |
+| Must | Rules for AI behaviour have one source (the org baseline); tool-specific files are derived from it and not edited separately | Repo audit comparing derived files with the baseline; PR review |
+| Must | Every AI-assisted change follows the same gates whichever tool produced it: spec approval where required, human review, tests, scans | Branch protection; PR template; CI results |
+| Should | Planned feature work under an EWP starts in a Kiro spec; Copilot is used for inline assistance and quick questions | Spec link on PRs; tool usage review by team lead |
+| Must | Licence assignment and access removal for each tool are owned, recorded and reviewed at least quarterly (owner TBD, process TBD) | Licence register; access review record |
 
 ## Which tool for which job
 
@@ -56,7 +62,7 @@ Each tool reads its own file.
 |------|--------------------|
 | Kiro | `.kiro/steering/*.md` (see [Kiro Steering, Hooks and MCP](kiro-steering-hooks-and-mcp.md)) |
 | GitHub Copilot | `.github/copilot-instructions.md` (repository custom instructions; verify against current GitHub documentation) |
-| Any other agent | `AGENTS.md` or `CLAUDE.md` ([STD-AI-016](ai-adoption-policy.md)) |
+| Any other agent | `AGENTS.md` or `CLAUDE.md` ([AI Adoption Policy](ai-adoption-policy.md)) |
 
 Keep one source and derive the rest.
 
@@ -97,7 +103,7 @@ These are placeholders. Fill them in with the team that owns tool procurement.
 | Plan, data-retention and training terms | TBD, record from the vendor agreement |
 | Contractors and third parties | TBD |
 
-Do not assume what each plan does with our code. Read the agreement and record it in [STD-AI-017](ai-adoption-policy.md) terms before widening use.
+Do not assume what each plan does with our code. Read the agreement and record it in [AI Adoption Policy](ai-adoption-policy.md) terms before widening use.
 
 ## What not to do
 

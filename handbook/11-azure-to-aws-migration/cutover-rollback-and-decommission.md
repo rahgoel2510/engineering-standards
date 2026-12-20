@@ -9,11 +9,16 @@ The generic rules are in the [Migration Playbook](../06-architecture-governance/
 
 > **Tenet:** A migration is finished when the old system is off, the evidence is stored, and the data is deleted on schedule.
 
-## In one minute
+## In 60 seconds
 
-- Every cutover has a written runbook, a rehearsal, go and rollback criteria with numbers, and one person who may call a rollback.
-- Parallel running is allowed only for a short, planned period. Past that limit, you finish or you roll back.
-- Decommission has a date, a checklist and stored evidence. Data deletion and retention follow policy.
+- **Why it matters:** A Friday cutover with no rollback trigger and an absent owner can leave both clouds running, and paid for, for eight months.
+- **What you do:**
+    1. Write a runbook with numbered steps, owners, go criteria and rollback triggers.
+    2. Name a cutover owner who can call rollback alone.
+    3. Rehearse the whole runbook, including rollback, within 30 days of cutover.
+    4. Set a maximum parallel-run time in the wave plan.
+    5. Decommission with a checklist and store the evidence.
+- **Start with:** [Cost and FinOps During Migration](cost-and-finops-during-migration.md) - the dual-running bill that follows a cutover.
 
 ## Why this matters
 
@@ -23,18 +28,18 @@ A runbook with clear triggers and an owner would have caught the job in a rehear
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MIG-061 | Must | Every cutover has a written runbook with numbered steps, owners per step, timings, go criteria, rollback criteria and a communication plan. | Runbook review before the wave; [ORR](../09-templates/orr-template.md) |
-| STD-MIG-062 | Must | A named cutover owner has authority to call rollback without further approval. Their deputy and contact route are listed. | Runbook header; on-call roster |
-| STD-MIG-063 | Must | The full runbook is rehearsed, including rollback, within 30 days before cutover, in line with STD-GOV-053. Findings are fixed or accepted in writing. | Rehearsal log |
-| STD-MIG-064 | Must | Rollback triggers are numeric and written in advance, for example error rate, latency, reconciliation mismatch, or elapsed time past plan. Values are set per workload (TBD). | Runbook trigger table |
-| STD-MIG-065 | Must | Parallel running of Azure and AWS for a workload has a planned maximum duration set in the wave plan. Extension beyond it needs ARC notification and a new date. | Wave plan; ARC register; STD-GOV-057 |
-| STD-MIG-066 | Must | The Azure environment stays intact and restorable until the rollback window closes. After that it is decommissioned within the limit in STD-GOV-055 (90 days of cutover completion) unless an exception is approved. | Decommission tracker; cost dashboard |
-| STD-MIG-067 | Must | Decommission follows a checklist and produces evidence: resource list before and after, deletion logs, DNS and access removal, and cost drop. Evidence is stored with the wave record. | Evidence folder; wave exit review |
-| STD-MIG-068 | Must | Data deletion on Azure follows the retention and legal rules for its data class. Data due for retention is archived to AWS first. Deletion is recorded with who approved it. | Retention register; Security sign-off |
-| STD-MIG-069 | Should | Cutover happens at a low-traffic time, with staffing and support cover for the full watch period, and avoids known peak or holiday periods. | Runbook schedule; calendar check |
-| STD-MIG-070 | Should | A short review is held within two weeks after exit and records what to change for the next wave. | Lessons log |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every cutover has a written runbook with numbered steps, owners per step, timings, go criteria, rollback criteria and a communication plan. | Runbook review before the wave; [ORR](../09-templates/orr-template.md) |
+| Must | A named cutover owner has authority to call rollback without further approval. Their deputy and contact route are listed. | Runbook header; on-call roster |
+| Must | The full runbook is rehearsed, including rollback, within 30 days before cutover. Findings are fixed or accepted in writing. | Rehearsal log |
+| Must | Rollback triggers are numeric and written in advance, for example error rate, latency, reconciliation mismatch, or elapsed time past plan. Values are set per workload (TBD). | Runbook trigger table |
+| Must | Parallel running of Azure and AWS for a workload has a planned maximum duration set in the wave plan. Extension beyond it needs ARC notification and a new date. | Wave plan; ARC register |
+| Must | The Azure environment stays intact and restorable until the rollback window closes. After that it is decommissioned within the limit in the migration playbook (90 days of cutover completion, a proposed value) unless an exception is approved. | Decommission tracker; cost dashboard |
+| Must | Decommission follows a checklist and produces evidence: resource list before and after, deletion logs, DNS and access removal, and cost drop. Evidence is stored with the wave record. | Evidence folder; wave exit review |
+| Must | Data deletion on Azure follows the retention and legal rules for its data class. Data due for retention is archived to AWS first. Deletion is recorded with who approved it. | Retention register; Security sign-off |
+| Should | Cutover happens at a low-traffic time, with staffing and support cover for the full watch period, and avoids known peak or holiday periods. | Runbook schedule; calendar check |
+| Should | A short review is held within two weeks after exit and records what to change for the next wave. | Lessons log |
 
 ## How it works
 

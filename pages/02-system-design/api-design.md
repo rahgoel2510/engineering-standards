@@ -9,23 +9,35 @@ An API is a contract that outlives the code behind it. Once a customer or anothe
 
 > **Tenet:** Design the API for the caller you cannot talk to. Make the safe thing easy, the compatible change the default, and the breaking change a deliberate, announced decision.
 
+## In 60 seconds
+
+- **Why it matters:** A new enum value crashed three downstream teams. A retried payment request charged a customer twice. Both were avoidable with simple rules.
+- **What you do:**
+    1. Keep a machine-readable spec in the repo and review it before coding.
+    2. Accept an `Idempotency-Key` on writes that create or charge; keep it 24 hours or more.
+    3. Paginate every list with opaque cursors; default page 50, maximum 1 000.
+    4. Check object-level access and enforce documented rate limits on every request.
+    5. Keep changes backward compatible; give 6 months notice externally, 3 internally, before breaking.
+- **Start with:** [Reference: Rate Limiter](../05-reference-architectures/rate-limiter.md), a worked example of the rate-limit rule.
+- **Where it fits:** Use it when you describe interfaces in the design document for an EWP, the plan that answers an EWR; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Why this matters
 
 Scenario: an endpoint returns `status` as a string with values `pending` and `done`. A year later the team adds `failed`, then `cancelled`. Consumers written with a strict enum crash on the unknown value, and three downstream teams page out during the rollout. Separately, a `POST /payments` without idempotency means a client timeout followed by a retry creates two charges. Both are avoidable with defined rules: tolerate unknown enum values, and require idempotency keys on non-idempotent writes.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-API-001 | Must | Every API has a machine-readable spec (OpenAPI 3.x, protobuf, or GraphQL schema) in the repo, reviewed before implementation | CI lint (Spectral, buf), design review |
-| STD-API-002 | Must | Non-idempotent writes (POST that creates or charges) accept an `Idempotency-Key` and return the original result on replay for at least 24 hours | Contract test, review |
-| STD-API-003 | Must | All list endpoints are paginated with opaque cursors and a documented maximum page size (default 50, max 1 000) | Spectral rule, contract test |
-| STD-API-004 | Must | Errors use a consistent structured format with a stable machine-readable code, a human message and a request ID | Contract test |
-| STD-API-005 | Must | Changes are backward compatible within a major version; breaking changes require a new version, a deprecation notice of at least 6 months (external) or 3 months (internal), and consumer migration tracking | CI breaking-change detector (oasdiff, buf breaking), review |
-| STD-API-006 | Must | Every API is authenticated and authorized per request; authorization checks are object-level, not only endpoint-level | Security review, tests |
-| STD-API-007 | Must | Every API enforces rate limits and documents them with `429` and `Retry-After` | Load test, gateway config |
-| STD-API-008 | Should | Responses carry a request ID, and servers propagate trace context (W3C `traceparent`) | Tracing coverage dashboard |
-| STD-API-009 | Should | Request and response sizes are bounded (for example 1 MB default) and timeouts documented | Gateway config, spec |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every API has a machine-readable spec (OpenAPI 3.x, protobuf, or GraphQL schema) in the repo, reviewed before implementation | CI lint (Spectral, buf), design review |
+| Must | Non-idempotent writes (POST that creates or charges) accept an `Idempotency-Key` and return the original result on replay for at least 24 hours | Contract test, review |
+| Must | All list endpoints are paginated with opaque cursors and a documented maximum page size (default 50, max 1 000) | Spectral rule, contract test |
+| Must | Errors use a consistent structured format with a stable machine-readable code, a human message and a request ID | Contract test |
+| Must | Changes are backward compatible within a major version; breaking changes require a new version, a deprecation notice of at least 6 months (external) or 3 months (internal), and consumer migration tracking | CI breaking-change detector (oasdiff, buf breaking), review |
+| Must | Every API is authenticated and authorized per request; authorization checks are object-level, not only endpoint-level | Security review, tests |
+| Must | Every API enforces rate limits and documents them with `429` and `Retry-After` | Load test, gateway config |
+| Should | Responses carry a request ID, and servers propagate trace context (W3C `traceparent`) | Tracing coverage dashboard |
+| Should | Request and response sizes are bounded (for example 1 MB default) and timeouts documented | Gateway config, spec |
 
 ## Core concepts
 
@@ -60,7 +72,7 @@ Default: REST/JSON for external and cross-team, gRPC or REST for internal, Graph
 
 ## Idempotency
 
-Client generates a unique key (UUID) per logical operation and sends `Idempotency-Key: <key>`. Server stores key, request hash and response atomically with the side effect, for 24 to 72 hours. Same key and same payload returns the stored response; same key and different payload returns `422` or `409`; a request in progress returns `409` or waits. This lets clients retry safely after timeouts, the exact failure that retries are meant to cover (see [Resilience Patterns](../03-scaling-and-reliability/resilience-patterns.md)).
+Client generates a unique key (UUID) per logical operation and sends `Idempotency-Key: <key>`. Server stores key, request hash and response atomically with the side effect, for at least 24 hours (7 days recommended, as on the payments ledger reference). Same key and same payload returns the stored response; same key and different payload returns `422` or `409`; a request in progress returns `409` or waits. This lets clients retry safely after timeouts, the exact failure that retries are meant to cover (see [Resilience Patterns](../03-scaling-and-reliability/resilience-patterns.md)).
 
 ```text
 POST /v1/payments
@@ -131,7 +143,7 @@ Compatible (do freely): add optional request fields, add response fields, add ne
 | Item | Value |
 |------|-------|
 | Default / max page size | 50 / 1 000 |
-| Idempotency key retention | 24 to 72 hours |
+| Idempotency key retention | At least 24 hours; 7 days recommended |
 | Deprecation window | 6 months external, 3 months internal |
 | Sync request budget | Respond under 1 s p99 typically; over 30 s use async |
 | API Gateway integration timeout | 29 s default hard maximum (REST) |
@@ -144,7 +156,7 @@ Compatible (do freely): add optional request fields, add response fields, add ne
 Design `POST /v1/refunds` for a payments platform.
 
 1. Contract in OpenAPI: request `{ paymentId, amount, reason }`, response `Refund { id, status, amount, currency, createdAt }`, status enum documented as open (clients must tolerate new values).
-2. Idempotency: `Idempotency-Key` required; server writes `(key, requestHash, responseBody)` in the same DynamoDB transaction as the refund item with a TTL of 72 hours. Replay returns `201` with the same body.
+2. Idempotency: `Idempotency-Key` required; server writes `(key, requestHash, responseBody)` in the same DynamoDB transaction as the refund item with a TTL of 7 days. Replay returns `201` with the same body.
 3. Semantics: amount in minor units; refund over the remaining balance returns `422 REFUND_EXCEEDS_BALANCE`; processing at the bank takes up to 30 s so the response is `202` with `status: "pending"` plus a `Location` to `GET /v1/refunds/{id}` and a `refund.succeeded` webhook.
 4. Authorization: caller must own the payment's merchant account (object-level check), scope `refunds:write`.
 5. Limits: 50 requests per second per merchant, burst 100; `429` with `Retry-After`.

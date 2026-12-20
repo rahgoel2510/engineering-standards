@@ -9,6 +9,19 @@ A payments system moves money between parties and must be able to prove, at any 
 
 > **Tenet:** Money is never updated, only appended. Every effect is idempotent, every balance is derivable from immutable entries, and every external claim is reconciled.
 
+## In 60 seconds
+
+- **Design question it answers:** How do we move money so a retry never double-charges and every cent can be explained?
+- **Why it matters:** Wrong money is a financial and regulatory incident, not a slow page. A customer who taps Pay twice must be charged once.
+- **What you do:**
+    1. Require an idempotency key on every payment, stored with the effect in one transaction.
+    2. Record money as balanced entries that are only appended, never edited.
+    3. Store amounts as whole minor units, such as cents, never decimals.
+    4. Call the payment processor outside the database transaction, from an outbox.
+    5. Reconcile daily against processor and bank files; fix breaks with adjusting entries.
+- **Start with:** [Consistency and Distributed Transactions](../02-system-design/consistency-and-transactions.md), for the idempotency and outbox ideas used here.
+- **Where it fits:** Use it as a benchmark while writing the design document for an EWP, the plan that answers an EWR; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Problem and customer
 
 Press release: Today we launched Payments Platform, one reliable way for any product to charge customers, refund them and pay out partners. A customer who taps Pay twice, loses signal mid-payment or retries from another device is charged exactly once. Finance can explain every cent in any account from an immutable record, and discrepancies with banks and processors are found within a day, not at quarter end.

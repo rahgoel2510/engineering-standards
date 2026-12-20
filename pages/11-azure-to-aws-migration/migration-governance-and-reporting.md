@@ -1,6 +1,7 @@
 ---
 title: Migration Governance and Reporting
 labels: migration, governance, arc, reporting, exceptions
+order: 10
 status: draft
 owner: TBD
 ---
@@ -11,11 +12,16 @@ The review bodies and templates already exist. We reuse them and do not invent n
 
 > **Tenet:** Governance should make problems visible early and decisions fast. If it only adds meetings, we have built it wrong.
 
-## In one minute
+## In 60 seconds
 
-- Each wave plan goes to the ARC before it starts. Bar Raisers review the hard designs.
-- Decisions that are costly to reverse become ADRs with a revisit trigger.
-- Each wave has a red, amber or green status with fixed definitions, reported weekly and bi-weekly through the existing reports.
+- **Why it matters:** Without a steady loop, a wave slips unseen and a quick exception to a rule stays forever.
+- **What you do:**
+    1. Send each wave plan to the Architecture Review Committee (ARC) before it starts.
+    2. Get an outside Bar Raiser on every Tier 1 migration design.
+    3. Record each one-way decision as an ADR with a revisit trigger.
+    4. Set Red, Amber or Green weekly, with one sentence of reason.
+    5. File migration exceptions normally; migration earns no longer duration.
+- **Start with:** [Migration Strategy and Waves](migration-strategy-and-waves.md) - what the governance loop is steering.
 
 ## Why this matters
 
@@ -25,16 +31,16 @@ A weekly status with clear definitions makes slippage visible while it is small.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MIG-081 | Must | Each wave plan is reviewed by the ARC before start, using the [Migration Proposal Template](../09-templates/migration-proposal-template.md). The ARC outcome is recorded in the design-review register. | Design-review register; wave plan |
-| STD-MIG-082 | Must | At least one Bar Raiser from outside the owning team reviews each Tier 1 migration design, per [Bar Raising](../06-architecture-governance/bar-raising.md). | Review record |
-| STD-MIG-083 | Must | Each one-way decision in the programme is recorded as an ADR with options, door type, reversal cost and revisit trigger, using the [ADR template](../09-templates/adr-template.md). | ADR log; ARC register |
-| STD-MIG-084 | Must | Every wave has a status of Red, Amber or Green using the definitions on this page, updated at least weekly by the wave owner. | Programme dashboard timestamp |
-| STD-MIG-085 | Must | Migration status feeds the [Weekly Status Report](../08-operating-rhythm-and-metrics/weekly-status-report.md) and the [Bi-Weekly Project Update](../08-operating-rhythm-and-metrics/biweekly-project-update.md), and is reviewed in the [Weekly Business Review](../08-operating-rhythm-and-metrics/weekly-business-review.md) as the programme lead decides. | Report archive |
-| STD-MIG-086 | Must | Exceptions during coexistence follow the [Cloud Exceptions Process](../04-aws-cloud-enforcement/exceptions-process.md) and, for Azure, the [Azure Exceptions Process](../10-azure-cloud-enforcement/exceptions-process.md). Migration is not a reason for a longer duration or lighter approval. | Exception registry sample each quarter |
-| STD-MIG-087 | Should | Exceptions raised for migration reasons carry a `migration-wave` label so the programme can see how many exist, how old they are and when they expire. | Registry query by label |
-| STD-MIG-088 | Should | After each wave, the programme records lessons and updates the standards, templates or paved road. Changes follow [Standards Lifecycle and Exceptions](../06-architecture-governance/standards-lifecycle-and-exceptions.md). | Lessons log; standards change records |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Each wave plan is reviewed by the ARC before start, using the [Migration Proposal Template](../09-templates/migration-proposal-template.md). The ARC outcome is recorded in the design-review register. | Design-review register; wave plan |
+| Must | At least one Bar Raiser from outside the owning team reviews each Tier 1 migration design, per [Bar Raising](../06-architecture-governance/bar-raising.md). | Review record |
+| Must | Each one-way decision in the programme is recorded as an ADR with options, door type, reversal cost and revisit trigger, using the [ADR template](../09-templates/adr-template.md). | ADR log; ARC register |
+| Must | Every wave has a status of Red, Amber or Green using the definitions on this page, updated at least weekly by the wave owner. | Programme dashboard timestamp |
+| Must | Migration status feeds the [Weekly Status Report](../08-operating-rhythm-and-metrics/weekly-status-report.md) and the [Bi-Weekly Project Update](../08-operating-rhythm-and-metrics/biweekly-project-update.md), and is reviewed in the [Weekly Business Review](../08-operating-rhythm-and-metrics/weekly-business-review.md) as the programme lead decides. | Report archive |
+| Must | Exceptions during coexistence follow the [Cloud Exceptions Process](../04-aws-cloud-enforcement/exceptions-process.md) and, for Azure, the [Azure Exceptions Process](../10-azure-cloud-enforcement/exceptions-process.md). Migration is not a reason for a longer duration or lighter approval. | Exception registry sample each quarter |
+| Should | Exceptions raised for migration reasons carry a `migration-wave` label so the programme can see how many exist, how old they are and when they expire. | Registry query by label |
+| Should | After each wave, the programme records lessons and updates the standards, templates or paved road. Changes follow [Standards Lifecycle and Exceptions](../06-architecture-governance/standards-lifecycle-and-exceptions.md). | Lessons log; standards change records |
 
 ## How it works
 
@@ -57,7 +63,7 @@ The ARC, described in [Architecture Committee](../08-operating-rhythm-and-metric
 | Programme-level decisions, such as identity provider, network model, commitment strategy | Tier 1, before the first wave |
 | Each wave plan | Tier 1 or Tier 2, before that wave starts |
 | Designs with approximate service matches that change behaviour | Tier 2 |
-| Parallel-run extensions beyond plan | Notification, per STD-GOV-057 |
+| Parallel-run extensions beyond plan | Notification only, with a new date |
 | Wave exit and lessons | Summary at the next ARC |
 
 Keep packets short. A wave plan for review has the inventory rows, the dependency map, entry and exit criteria, the cutover and rollback summary, the budget, the risks and the open exceptions. Follow the [Design Review Process](../06-architecture-governance/design-review-process.md) for timing and format.

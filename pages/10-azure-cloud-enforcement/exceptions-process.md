@@ -9,24 +9,35 @@ Every guardrail will sometimes be wrong for a legitimate case. The question is w
 
 > **Tenet:** An exception is a loan, not a gift. It has a lender, an amount, a due date and interest, and the interest is the compensating control.
 
+## In 60 seconds
+
+- **Why it matters:** Informal exceptions pile up. One subscription-wide Policy exemption (a rule waiver) made during an incident can hide a hundred non-compliant resources for years. Temporary or permanent: to confirm, because this page does not say. See [Azure to AWS Migration](../11-azure-to-aws-migration/_index.md).
+- **What you do:**
+    1. Open a pull request in the exceptions repository with a registry record.
+    2. Deploy and verify the compensating control first.
+    3. Create the exemption in code with an expiry date and the exception ID.
+    4. Scope it to one resource, then a resource group; never a management group.
+    5. Let it expire, or file a new request.
+- **Start with:** [Azure Preventive Guardrails](preventive-guardrails.md) - the rules an exemption relaxes.
+
 ## Why this matters
 
 Without an exception path, teams either stop shipping or find a way around the control. Both are worse than a managed exception. With an informal path, exceptions accumulate: an exemption on a whole subscription, created during an incident, still there two years later, hiding a hundred non-compliant resources behind one green compliance tick. Azure makes this easy to do accidentally because a Policy exemption is a single resource that can be created by anyone with the right to write exemptions at that scope, and it silently removes the resource from compliance reporting for that assignment. The mechanism has to make the quiet path the loud one.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AZ-101 | Must | Any deviation from a Must in the Azure Cloud Enforcement section requires an approved exception in the registry before it reaches production. | Policy exemption creation is alerted; Sentinel rule matches exemption to registry ID; unmatched exemptions are reverted |
-| STD-AZ-102 | Must | Exceptions use the durations, approval levels, required request fields and emergency procedure defined in [STD-AWS-102 to STD-AWS-110](../04-aws-cloud-enforcement/exceptions-process.md). Azure adds no separate numbers. | Registry schema shared across clouds; review sample each quarter |
-| STD-AZ-103 | Must | Every Azure Policy exemption has an `expiresOn` date equal to the approved exception expiry, an `exemptionCategory` (`Waiver` or `Mitigated`) that matches the exception type, and a display name and description containing the exception ID. | Exemption definitions in IaC only; Resource Graph query for exemptions without expiry or without the ID, expected zero |
-| STD-AZ-104 | Must | Exemptions are created through the exceptions repository by pull request, not in the portal. The pull request links the registry record and is approved by Platform Security and the approver tier in STD-AWS-104. | Branch protection on the repo; RBAC allows exemption writes only for the pipeline identity (`Microsoft.Authorization/policyExemptions/write`); Activity Log alert on writes by others |
-| STD-AZ-105 | Must | Exemptions are scoped to the narrowest scope that works: a single resource, then a resource group, then a subscription. Management group scope exemptions are not allowed; use a different assignment or a policy change instead. | Weekly Resource Graph report of exemptions by scope (management group scope expected zero); Activity Log alert on exemption writes at that scope |
-| STD-AZ-106 | Must | Specific policy definitions inside an initiative are exempted by reference ID, not the whole initiative, unless the exception covers the initiative in full. | Review checklist; exemption definition field `policyDefinitionReferenceIds` required by repo schema |
-| STD-AZ-107 | Must | Resources under an exemption carry the tag `exception-id`, and the registry lists them. Expiry and renewal follow the AWS owner page, with notices at 30 and 7 days. | Policy audit on `exception-id` vs exemptions; scheduled job notifications |
-| STD-AZ-108 | Must | When an exemption expires, Azure Policy resumes evaluating the resource; findings reopen and the SLA restarts, and the pipeline fails if a deployment relies on the expired exemption. | Policy behavior on expiry; pipeline Policy preflight; findings report |
-| STD-AZ-109 | Must | Compensating controls are deployed and verified before the exemption takes effect. For a `Mitigated` exemption the control is named in the request and linked in the exemption description. | Reviewer checklist with evidence links; Defender for Cloud recommendation for the control |
-| STD-AZ-110 | Should | Three or more similar exemptions in two quarters trigger a review of the Policy or the paved road, with the outcome recorded in the standards process. | Quarterly roll-up; [Standards Lifecycle and Exceptions](../06-architecture-governance/standards-lifecycle-and-exceptions.md) |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Any deviation from a Must in the Azure Cloud Enforcement section requires an approved exception in the registry before it reaches production. | Policy exemption creation is alerted; Sentinel rule matches exemption to registry ID; unmatched exemptions are reverted |
+| Must | Exceptions use the durations, approval levels, required request fields and emergency procedure defined in [9 rules](../04-aws-cloud-enforcement/exceptions-process.md). Azure adds no separate numbers. | Registry schema shared across clouds; review sample each quarter |
+| Must | Every Azure Policy exemption has an `expiresOn` date equal to the approved exception expiry, an `exemptionCategory` (`Waiver` or `Mitigated`) that matches the exception type, and a display name and description containing the exception ID. | Exemption definitions in IaC only; Resource Graph query for exemptions without expiry or without the ID, expected zero |
+| Must | Exemptions are created through the exceptions repository by pull request, not in the portal. The pull request links the registry record and is approved by Platform Security and the approver tier defined in the AWS exceptions process. | Branch protection on the repo; RBAC allows exemption writes only for the pipeline identity (`Microsoft.Authorization/policyExemptions/write`); Activity Log alert on writes by others |
+| Must | Exemptions are scoped to the narrowest scope that works: a single resource, then a resource group, then a subscription. Management group scope exemptions are not allowed; use a different assignment or a policy change instead. | Weekly Resource Graph report of exemptions by scope (management group scope expected zero); Activity Log alert on exemption writes at that scope |
+| Must | Specific policy definitions inside an initiative are exempted by reference ID, not the whole initiative, unless the exception covers the initiative in full. | Review checklist; exemption definition field `policyDefinitionReferenceIds` required by repo schema |
+| Must | Resources under an exemption carry the tag `exception-id`, and the registry lists them. Expiry and renewal follow the AWS owner page, with notices at 30 and 7 days. | Policy audit on `exception-id` vs exemptions; scheduled job notifications |
+| Must | When an exemption expires, Azure Policy resumes evaluating the resource; findings reopen and the SLA restarts, and the pipeline fails if a deployment relies on the expired exemption. | Policy behavior on expiry; pipeline Policy preflight; findings report |
+| Must | Compensating controls are deployed and verified before the exemption takes effect. For a `Mitigated` exemption the control is named in the request and linked in the exemption description. | Reviewer checklist with evidence links; Defender for Cloud recommendation for the control |
+| Should | Three or more similar exemptions in two quarters trigger a review of the Policy or the paved road, with the outcome recorded in the standards process. | Quarterly roll-up; [Standards Lifecycle and Exceptions](../06-architecture-governance/standards-lifecycle-and-exceptions.md) |
 
 ## How it works
 
@@ -96,7 +107,7 @@ Defender for Cloud recommendations can be exempted separately from Policy. Treat
 
 ### Guardrails around the exemption mechanism itself
 
-- Restrict who can write exemptions. The right is `Microsoft.Authorization/policyExemptions/write`; give it to the exceptions pipeline identity and the platform team only. See STD-AZ-104.
+- Restrict who can write exemptions. The right is `Microsoft.Authorization/policyExemptions/write`; give it to the exceptions pipeline identity and the platform team only. See the exemption rule in the table above.
 - Alert on every exemption creation, change and deletion in the Activity Log and match it against the registry in Sentinel. An exemption with no registry record is reverted by the pipeline and raises an incident.
 - Report weekly: exemptions by assignment, scope, category, owner, age and days to expiry, plus exemptions with no expiry (expected zero).
 - Do not exempt the deny assignments that protect the security tooling or the exemption mechanism. Those require a Policy change, reviewed by Platform Security.

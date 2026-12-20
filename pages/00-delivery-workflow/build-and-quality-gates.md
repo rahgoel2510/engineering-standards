@@ -10,11 +10,16 @@ While a quarter's scope is being built, every change passes through gates. A gat
 
 > **Tenet:** A gate that a person can skip is a suggestion. Put the check in the pipeline and keep the evidence.
 
-## In one minute
+## In 60 seconds
 
-- Five groups of gates apply during build: code review, testing, CI/CD, security and observability.
-- Each gate leaves evidence that someone else can find later.
-- Evidence from build feeds the validation stage a quarter later.
+- **Why it matters:** If scan output is not saved at build time, validation a quarter later has no proof. The team re-runs scans, finds new issues, and the launch slips.
+- **What you do:**
+    1. Open every change as a pull request with a reviewer who is not the author.
+    2. Let the pipeline run tests and security scans before merge.
+    3. Deploy only through the pipeline, never by hand.
+    4. State in the pull request how a failure will be seen.
+    5. Link all evidence from the work item and the release.
+- **Start with:** [Validation and Launch Readiness](validation-and-launch-readiness.md) to see how this evidence gets used later.
 
 ## Why this matters
 
@@ -24,15 +29,15 @@ Gates protect quality. Evidence protects the schedule.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-WF-042 | Must | Every change reaches the main branch through a pull request with at least one reviewer who is not the author. | Branch protection rule; see [Code Quality and Review](../01-engineering-practices/code-quality-and-review.md) |
-| STD-WF-043 | Must | Every pull request passes automated tests in the pipeline before merge. | Required status check on the pipeline |
-| STD-WF-044 | Must | Every build runs the security scans required by [Security Engineering](../01-engineering-practices/security-engineering.md), and a failing critical finding blocks merge. | Pipeline gate; scan report stored with the build |
-| STD-WF-045 | Must | Every change reaches production only through the deployment pipeline described in [CI/CD and Deployment Safety](../01-engineering-practices/ci-cd-and-deployment-safety.md). | Deployment permissions limited to the pipeline identity |
-| STD-WF-046 | Must | Every change that affects behaviour in production states how it will be observed: which metric, log or alarm shows if it fails. | Pull request template field; reviewer check |
-| STD-WF-047 | Must | The evidence for each gate is stored in one place that is linked from the work item and the release. | Evidence link field on the work item; launch checklist |
-| STD-WF-048 | Should | Tests are written at the same time as code, and each acceptance criterion maps to at least one test. | Test-to-criterion table in the pull request or the work item |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every change reaches the main branch through a pull request with at least one reviewer who is not the author. | Branch protection rule; see [Code Quality and Review](../01-engineering-practices/code-quality-and-review.md) |
+| Must | Every pull request passes automated tests in the pipeline before merge. | Required status check on the pipeline |
+| Must | Every build runs the security scans required by [Security Engineering](../01-engineering-practices/security-engineering.md), and a failing critical finding blocks merge. | Pipeline gate; scan report stored with the build |
+| Must | Every change reaches production only through the deployment pipeline described in [CI/CD and Deployment Safety](../01-engineering-practices/ci-cd-and-deployment-safety.md). | Deployment permissions limited to the pipeline identity |
+| Must | Every change that affects behaviour in production states how it will be observed: which metric, log or alarm shows if it fails. | Pull request template field; reviewer check |
+| Must | The evidence for each gate is stored in one place that is linked from the work item and the release. | Evidence link field on the work item; launch checklist |
+| Should | Tests are written at the same time as code, and each acceptance criterion maps to at least one test. | Test-to-criterion table in the pull request or the work item |
 
 ## The gates and where the detail lives
 

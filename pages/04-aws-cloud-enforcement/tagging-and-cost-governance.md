@@ -9,26 +9,38 @@ Tags are the join key between a running resource and the people, money and risk 
 
 > **Tenet:** Every dollar and every resource has an owner. Cost is a design constraint measured at launch, not a surprise at month end.
 
+## In 60 seconds
+
+- **Why it matters:** With 40 percent of spend untagged, nobody could say who owned a bill rise or a runaway cluster. Weeks went to digging.
+- **What you do:**
+    1. Apply five tags in code: owner, service, environment, cost-center, data-classification.
+    2. Use a team name as owner, never a person.
+    3. Set a monthly budget on every account, alerting at 50, 80 and 100 percent.
+    4. Turn on cost anomaly alerts that reach a team channel within 24 hours.
+    5. Report a unit cost, such as cost per 1,000 requests.
+- **Where it fits:** Tags go on at build, from the first deploy, and budgets run while you operate; this applies now to new AWS work, and migrated resources are tagged from first deploy (see [Azure to AWS Migration](../11-azure-to-aws-migration/_index.md)).
+- **Start with:** [Capacity Planning and Cost](../03-scaling-and-reliability/capacity-planning-and-cost.md): the sizing side of the same discipline.
+
 ## Why this matters
 
 A monthly bill rises 40 percent. Finance asks who is responsible. Forty percent of spend carries no `owner` tag, and the owning team of a 3 TB OpenSearch domain left the company a year ago. Weeks go to archaeology, and nobody can say if the growth is customer-driven or waste. With enforced tags, the anomaly alert names the team, the cost center and the service in the first message, and unit-cost trends (cost per request, per tenant) tell you whether growth is healthy. See [Capacity Planning and Cost](../03-scaling-and-reliability/capacity-planning-and-cost.md) for the sizing side of the same discipline.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AWS-076 | Must | Every taggable resource carries the five mandatory tags in the table below with allowed values. | AWS Organizations tag policy plus Config rule `required-tags`; Security Hub finding if coverage below 98 percent |
-| STD-AWS-077 | Must | Tags are applied in IaC at stack level (CDK `Tags.of(app)`, Terraform provider `default_tags`) and not by hand. | OPA and Checkov rule on tags; cdk-nag custom rule |
-| STD-AWS-078 | Must | Creation of selected resource types (EC2, RDS, EBS, ECS/EKS clusters, Lambda, S3, DynamoDB, OpenSearch) is denied when the `owner` and `cost-center` tags are absent from the request. | SCP `RequireTagsOnCreate` below |
-| STD-AWS-079 | Must | The mandatory tags are activated as cost allocation tags in the Billing console and appear in Cost and Usage Reports within 24 hours. | Platform check of `ce:ListCostAllocationTags`; CUR to Athena validation query |
-| STD-AWS-080 | Must | Tags on resources may be changed only by the pipeline or the platform role; `data-classification` is changed only through a reviewed PR. | SCP protecting tag keys with `aws:TagKeys` and `aws:PrincipalArn` conditions |
-| STD-AWS-081 | Must | Each account has an AWS Budget (monthly, cost) with alerts at 50, 80, 100 percent actual and 100 percent forecast, sent to the owner team. | Vending pipeline stack; Config-style report of accounts without budgets |
-| STD-AWS-082 | Must | AWS Cost Anomaly Detection monitors for each service dimension and for each cost-center tag, alerting within 24 hours to a team channel and ticket. | Monitor and subscription IaC in landing zone; anomaly SLA report |
-| STD-AWS-083 | Must | Commitments (Savings Plans, Reserved Instances) are reviewed monthly by FinOps with a target coverage and utilization band. | Monthly FinOps review record; Cost Explorer coverage and utilization reports |
-| STD-AWS-084 | Should | Rightsizing recommendations (Compute Optimizer, Trusted Advisor) are reviewed quarterly per team; actioned or explicitly declined with a reason. | Compute Optimizer export; rightsizing backlog dashboard |
-| STD-AWS-085 | Must | Untagged or ownerless resources detected by Config are escalated: ticket at day 0, owner chase at day 7, stop or quarantine at day 14 in non-prod. | Config `required-tags` plus the escalation job; weekly count |
-| STD-AWS-086 | Should | Each service reports a unit cost (for example cost per 1,000 requests or per active customer) in its scorecard. | Team scorecard metric; CUR-derived dashboard |
-| STD-AWS-087 | Must | New services above TBD monthly cost (suggested USD 5,000 per month projected) include a cost estimate in the design document. | Design review checklist (see design review process) |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every taggable resource carries the five mandatory tags in the table below with allowed values. | AWS Organizations tag policy plus Config rule `required-tags`; Security Hub finding if coverage below 98 percent |
+| Must | Tags are applied in IaC at stack level (CDK `Tags.of(app)`, Terraform provider `default_tags`) and not by hand. | OPA and Checkov rule on tags; cdk-nag custom rule |
+| Must | Creation of selected resource types (EC2, EBS, RDS, ECS and EKS clusters, EMR, Lambda, DynamoDB, OpenSearch, ElastiCache) is denied when the `owner` and `cost-center` tags are absent from the request. | SCP statements `RequireOwnerAndCostCenterOnCreate` and `RequireCostCenterOnCreate` below; S3 buckets are covered by the Config `required-tags` backstop because tag-on-create support for bucket creation varies (verify against current AWS documentation) |
+| Must | The mandatory tags are activated as cost allocation tags in the Billing console and appear in Cost and Usage Reports within 24 hours. | Platform check of `ce:ListCostAllocationTags`; CUR to Athena validation query |
+| Must | Tags on resources may be changed only by the pipeline or the platform role; `data-classification` is changed only through a reviewed PR. | SCP protecting tag keys with `aws:TagKeys` and `aws:PrincipalArn` conditions |
+| Must | Each account has an AWS Budget (monthly, cost) with alerts at 50, 80, 100 percent actual and 100 percent forecast, sent to the owner team. | Vending pipeline stack; Config-style report of accounts without budgets |
+| Must | AWS Cost Anomaly Detection monitors for each service dimension and for each cost-center tag, alerting within 24 hours to a team channel and ticket. | Monitor and subscription IaC in landing zone; anomaly SLA report |
+| Must | Commitments (Savings Plans, Reserved Instances) are reviewed monthly by FinOps with a target coverage and utilization band. | Monthly FinOps review record; Cost Explorer coverage and utilization reports |
+| Should | Rightsizing recommendations (Compute Optimizer, Trusted Advisor) are reviewed quarterly per team; actioned or explicitly declined with a reason. | Compute Optimizer export; rightsizing backlog dashboard |
+| Must | Untagged or ownerless resources detected by Config are escalated: ticket at day 0, owner chase at day 7, stop or quarantine at day 14 in non-prod. | Config `required-tags` plus the escalation job; weekly count |
+| Should | Each service reports a unit cost (for example cost per 1,000 requests or per active customer) in its scorecard. | Team scorecard metric; CUR-derived dashboard |
+| Must | New services above TBD monthly cost (suggested USD 5,000 per month projected) include a cost estimate in the design document. | Design review checklist (see design review process) |
 
 ## How it works
 
@@ -42,7 +54,7 @@ A monthly bill rises 40 percent. Finance asks who is responsible. Forty percent 
 | `cost-center` | Financial allocation | Valid code from finance list (TBD) | `TBD-CC-1234` | Account vending, inherited |
 | `data-classification` | Highest classification the resource holds | `public`, `internal`, `confidential`, `restricted` | `confidential` | IaC; reviewed PR to change |
 
-Recommended optional tags: `backup` (`tier1`, `tier2`, `tier3`, `none`), `compliance-scope`, `expiry` (ISO date for temporary resources; Sandbox cleanup honors it), `exception-id` (links a deviation to the registry), `managed-by` (`cdk`, `terraform`), `repo`.
+Recommended optional tags: `backup` (`tier01`, `tier2`, `tier3`, `none`; matches the backup plans for the service tiers in [Security and Network Baselines](security-and-network-baselines.md)), `compliance-scope`, `expiry` (ISO date for temporary resources; Sandbox cleanup honors it), `exception-id` (links a deviation to the registry), `managed-by` (`cdk`, `terraform`), `repo`.
 
 Rules: keys are lowercase and hyphenated; keys and values are case-consistent (tag policies enforce it); no personal data in tags (they appear in billing exports and logs); max 50 tags per resource, so the mandatory five must stay compact.
 
@@ -81,14 +93,14 @@ Tag policies check only tags that already exist; they do not require presence. P
     {
       "Sid": "RequireOwnerAndCostCenterOnCreate",
       "Effect": "Deny",
-      "Action": ["ec2:RunInstances", "ec2:CreateVolume", "rds:CreateDBInstance", "rds:CreateDBCluster", "dynamodb:CreateTable", "lambda:CreateFunction", "es:CreateDomain", "elasticache:CreateCacheCluster"],
+      "Action": ["ec2:RunInstances", "ec2:CreateVolume", "rds:CreateDBInstance", "rds:CreateDBCluster", "dynamodb:CreateTable", "lambda:CreateFunction", "es:CreateDomain", "elasticache:CreateCacheCluster", "ecs:CreateCluster", "eks:CreateCluster", "elasticmapreduce:RunJobFlow"],
       "Resource": "*",
       "Condition": {"Null": {"aws:RequestTag/owner": "true"}}
     },
     {
       "Sid": "RequireCostCenterOnCreate",
       "Effect": "Deny",
-      "Action": ["ec2:RunInstances", "ec2:CreateVolume", "rds:CreateDBInstance", "rds:CreateDBCluster", "dynamodb:CreateTable", "lambda:CreateFunction", "es:CreateDomain", "elasticache:CreateCacheCluster"],
+      "Action": ["ec2:RunInstances", "ec2:CreateVolume", "rds:CreateDBInstance", "rds:CreateDBCluster", "dynamodb:CreateTable", "lambda:CreateFunction", "es:CreateDomain", "elasticache:CreateCacheCluster", "ecs:CreateCluster", "eks:CreateCluster", "elasticmapreduce:RunJobFlow"],
       "Resource": "*",
       "Condition": {"Null": {"aws:RequestTag/cost-center": "true"}}
     },
@@ -106,7 +118,7 @@ Tag policies check only tags that already exist; they do not require presence. P
 }
 ```
 
-Caveats: not every service supports tag-on-create conditions, and RunInstances needs the condition on the instance resource ARN for accurate evaluation. Verify each action in a canary OU first (see [Preventive Guardrails](preventive-guardrails.md)). Where the SCP cannot reach, the Config `required-tags` rule is the backstop.
+Caveats: not every service supports tag-on-create conditions, and RunInstances needs the condition on the instance resource ARN for accurate evaluation. The action list above must match the resource types in the Must row; verify each action in a canary OU first (see [Preventive Guardrails](preventive-guardrails.md)). Where the SCP cannot reach, the Config `required-tags` rule is the backstop.
 
 IaC default tags:
 

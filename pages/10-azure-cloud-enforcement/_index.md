@@ -13,6 +13,16 @@ Every standard here names the mechanism that verifies it: an Azure Policy assign
 
 > **Tenet:** Good intentions do not scale; mechanisms do. If a rule matters, a machine must enforce it before the change lands or detect it within hours after.
 
+## In 60 seconds
+
+- **Why it matters:** Azure runs workloads today, and a workload with no guardrails invites exposed data and surprise bills. Temporary or permanent: to confirm, because this page does not say. See [Azure to AWS Migration](../11-azure-to-aws-migration/_index.md).
+- **What you do:**
+    1. Read this page, then the account and subscription page.
+    2. Check whether your workload runs on Azure or depends on an Azure service.
+    3. Record in an ADR why Azure was chosen over the AWS default.
+    4. Pick the right layer: prevent what is never fine, detect the rest.
+- **Start with:** [Azure Account and Subscription Strategy](account-and-subscription-strategy.md) - nothing else makes sense without the hierarchy.
+
 ## How enforcement is layered
 
 The four layers are the same as in AWS. Only the products change.
@@ -51,17 +61,17 @@ The expensive decisions on Azure are made early and are hard to undo. Treat them
 
 ## Pages in this section
 
-| Page | What it decides | STD IDs |
+| Page | What it decides | Rules |
 |------|-----------------|---------|
-| [Azure Account and Subscription Strategy](account-and-subscription-strategy.md) | Management groups, subscriptions, landing zone, Entra ID tenancy, break-glass | STD-AZ-001 to 010 |
-| [Azure Preventive Guardrails](preventive-guardrails.md) | Azure Policy deny and modify, initiatives, RBAC, PIM, blocked Regions and SKUs | STD-AZ-011 to 025 |
-| [Azure Detective Guardrails](detective-guardrails.md) | Defender for Cloud, Policy compliance, Activity Log, Log Analytics, Sentinel, alert routing | STD-AZ-026 to 040 |
-| [Azure Infrastructure as Code](infrastructure-as-code.md) | Bicep and Terraform, deployment stacks, what-if, state, OIDC pipelines, drift | STD-AZ-041 to 055 |
-| [Azure Security and Network Baselines](security-and-network-baselines.md) | Hub-spoke, Private Link, NSGs, Azure Firewall, Key Vault, managed identities, encryption, Front Door and WAF | STD-AZ-056 to 075 |
-| [Azure Tagging and Cost Governance](tagging-and-cost-governance.md) | Tag policy, Cost Management budgets, commitments, FinOps | STD-AZ-076 to 090 |
-| [Azure Well-Architected Reviews](well-architected-reviews.md) | Five pillars, review cadence, link to readiness review and Bar Raiser | STD-AZ-091 to 100 |
-| [Azure Exceptions Process](exceptions-process.md) | Policy exemptions, expiry, approvals | STD-AZ-101 to 110 |
-| [Azure Service Selection Guide](service-selection-guide.md) | Compute, data, messaging decisions and the AWS to Azure mapping | STD-AZ-111 to 120 |
+| [Azure Account and Subscription Strategy](account-and-subscription-strategy.md) | Management groups, subscriptions, landing zone, Entra ID tenancy, break-glass | 10 rules |
+| [Azure Preventive Guardrails](preventive-guardrails.md) | Azure Policy deny and modify, initiatives, RBAC, PIM, blocked Regions and SKUs | 15 rules |
+| [Azure Detective Guardrails](detective-guardrails.md) | Defender for Cloud, Policy compliance, Activity Log, Log Analytics, Sentinel, alert routing | 15 rules |
+| [Azure Infrastructure as Code](infrastructure-as-code.md) | Bicep and Terraform, deployment stacks, what-if, state, OIDC pipelines, drift | 15 rules |
+| [Azure Security and Network Baselines](security-and-network-baselines.md) | Hub-spoke, Private Link, NSGs, Azure Firewall, Key Vault, managed identities, encryption, Front Door and WAF | 20 rules |
+| [Azure Tagging and Cost Governance](tagging-and-cost-governance.md) | Tag policy, Cost Management budgets, commitments, FinOps | 15 rules |
+| [Azure Well-Architected Reviews](well-architected-reviews.md) | Five pillars, review cadence, link to readiness review and Bar Raiser | 10 rules |
+| [Azure Exceptions Process](exceptions-process.md) | Policy exemptions, expiry, approvals | 10 rules |
+| [Azure Service Selection Guide](service-selection-guide.md) | Compute, data, messaging decisions and the AWS to Azure mapping | 10 rules |
 
 ## Reading order
 
@@ -88,21 +98,21 @@ The structure is deliberately identical so a reviewer who knows one section can 
 
 Two differences matter in practice. First, Azure Policy is both a preventive and a detective control: the same assignment can deny a deployment and report compliance on existing resources, so the preventive and detective pages cross-reference heavily. Second, Azure separates identity (Entra ID) from resource hierarchy (management groups and subscriptions). A tenant-level mistake is a different class of incident from a subscription-level one, and the standards treat them separately.
 
-## Standard ID map
+## Rules by page
 
-All standards in this section use `STD-AZ-NNN`. Ranges are reserved per page so IDs stay stable.
+Each page lists its own rules.
 
-| Range | Page |
-|-------|------|
-| 001-010 | Account and Subscription Strategy |
-| 011-025 | Preventive Guardrails |
-| 026-040 | Detective Guardrails |
-| 041-055 | Infrastructure as Code |
-| 056-075 | Security and Network Baselines |
-| 076-090 | Tagging and Cost Governance |
-| 091-100 | Well-Architected Reviews |
-| 101-110 | Exceptions Process |
-| 111-120 | Service Selection |
+| Page | Must | Should | May | Total |
+|------|------|--------|-----|-------|
+| [Account and Subscription Strategy](account-and-subscription-strategy.md) | 9 | 1 | 0 | 10 |
+| [Preventive Guardrails](preventive-guardrails.md) | 13 | 2 | 0 | 15 |
+| [Detective Guardrails](detective-guardrails.md) | 12 | 3 | 0 | 15 |
+| [Infrastructure as Code](infrastructure-as-code.md) | 12 | 3 | 0 | 15 |
+| [Security and Network Baselines](security-and-network-baselines.md) | 18 | 2 | 0 | 20 |
+| [Tagging and Cost Governance](tagging-and-cost-governance.md) | 11 | 4 | 0 | 15 |
+| [Well-Architected Reviews](well-architected-reviews.md) | 7 | 3 | 0 | 10 |
+| [Exceptions Process](exceptions-process.md) | 9 | 1 | 0 | 10 |
+| [Service Selection](service-selection-guide.md) | 7 | 3 | 0 | 10 |
 
 ## A note on accuracy
 

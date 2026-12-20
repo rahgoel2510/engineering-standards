@@ -7,21 +7,33 @@ Asynchronous messaging decouples producers from consumers in time, rate and fail
 
 > **Tenet:** Assume at-least-once delivery and out-of-order arrival. Design every consumer to be idempotent, and every queue to have a dead-letter path and an age alarm.
 
+## In 60 seconds
+
+- **Why it matters:** A message that always fails, with no dead-letter queue (DLQ), can silently stop billing for days. A visibility timeout shorter than the work means customers get charged twice.
+- **What you do:**
+    1. Give every queue a DLQ and an alarm that fires on any message.
+    2. Make every consumer safe to run twice, using an idempotency key.
+    3. Set visibility timeout to at least 6 times p99 (slowest 1 percent) processing time.
+    4. Publish events through the transactional outbox, never as a separate second write.
+    5. Alarm on the age of the oldest message and on consumer errors.
+- **Where it fits:** Apply it at EWP design, when you choose queue or stream, and prove it at validate with a duplicate-injection test.
+- **Start with:** [Resilience Patterns](resilience-patterns.md): retries and timeouts decide how many duplicates your consumers see.
+
 ## Why this matters
 
 Scenario: an order service publishes `OrderPlaced` to SNS, which feeds SQS queues for billing and shipping. A deploy bug makes the billing consumer throw on one malformed message. With no DLQ and `maxReceiveCount` unset, that message is redelivered forever, blocks a FIFO message group, and billing silently stops for that customer for two days. Separately, a visibility timeout shorter than processing time caused every slow message to be processed twice and customers were charged twice. Both are standard failure modes with standard mitigations.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-SCALE-030 | Must | Every queue has a DLQ with `maxReceiveCount` between 3 and 10 and an alarm on DLQ depth greater than 0 | Config rule, IaC policy check |
-| STD-SCALE-031 | Must | Every consumer is idempotent, using an idempotency key persisted atomically with the side effect | Design review, duplicate-injection test |
-| STD-SCALE-032 | Must | Visibility timeout is at least 6 times the p99 processing time, or the consumer extends it by heartbeat | Review, load test |
-| STD-SCALE-033 | Must | Events that must match a database change are published through the transactional outbox (or CDC), never as a dual write | Design review |
-| STD-SCALE-034 | Must | Each queue has alarms on `ApproximateAgeOfOldestMessage` and consumer error rate tied to the SLO | Dashboard, alarm in IaC |
-| STD-SCALE-035 | Should | Message schemas are versioned, additive-only, and registered (EventBridge schema registry, Glue, or repo) | Contract tests in CI |
-| STD-SCALE-036 | Should | Producers and consumers use bounded concurrency and honor backpressure; no unbounded in-memory buffering | Load test |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every queue has a DLQ with `maxReceiveCount` between 3 and 10 and an alarm on DLQ depth greater than 0 | Config rule, IaC policy check |
+| Must | Every consumer is idempotent, using an idempotency key persisted atomically with the side effect | Design review, duplicate-injection test |
+| Must | Visibility timeout is at least 6 times the p99 processing time, or the consumer extends it by heartbeat | Review, load test |
+| Must | Events that must match a database change are published through the transactional outbox (or CDC), never as a dual write | Design review |
+| Must | Each queue has alarms on `ApproximateAgeOfOldestMessage` and consumer error rate tied to the SLO | Dashboard, alarm in IaC |
+| Should | Message schemas are versioned, additive-only, and registered (EventBridge schema registry, Glue, or repo) | Contract tests in CI |
+| Should | Producers and consumers use bounded concurrency and honor backpressure; no unbounded in-memory buffering | Load test |
 
 ## Core concepts
 
@@ -149,10 +161,10 @@ Order placed flow: 500 orders/s peak, each fans out to billing, shipping, search
 
 1. Order service writes `orders` row and `outbox` row in one DynamoDB transaction (`TransactWriteItems`); DynamoDB Streams drive a relay Lambda that publishes to an SNS topic with `eventId`, `orderId`, `version`.
 2. SNS fans out to four SQS queues with filter policies. Each queue has a DLQ (`maxReceiveCount` 5), retention 14 days, long polling 20 s.
-3. Billing consumer: p99 processing 2 s, visibility timeout 30 s (above 6x), reserved concurrency 50 (the payment provider limit is 100 rps), idempotency table keyed by `eventId`, charge call passes `Idempotency-Key = eventId`.
+3. Billing consumer: p99 processing 2 s, visibility timeout 30 s (above 6x), reserved concurrency 200 (average charge call 100 ms, so 200 workers could offer up to 2 000 calls/s; the payment provider limit of 1 000 rps, TBD per contract, is the real cap), idempotency table keyed by `eventId`, charge call passes `Idempotency-Key = eventId`.
 4. Shipping needs per-order order: use a FIFO queue with `MessageGroupId = orderId`; 500 msg/s needs high-throughput FIFO or batching.
 5. Alarms: oldest message age above 60 s for billing (SLO 99 percent processed under 30 s), DLQ depth above 0 pages the owning team.
-6. Failure drill: kill billing for 10 minutes; backlog 300 000, age grows to 10 min; on recovery, concurrency capped at 50 drains at about 25 msg/s per worker x 50 = 1 250 msg/s (bounded by the provider limit), clearing in minutes with no duplicate charges.
+6. Failure drill: kill billing for 10 minutes; backlog 300 000, age grows to 10 min; on recovery the consumers drain at the provider limit of 1 000 msg/s while 500 msg/s of new orders keep arriving, so the backlog shrinks by about 500 msg/s: 300 000 / 500 = about 10 minutes to clear, with no duplicate charges. If the provider limit were only 600 rps, the backlog would shrink by just 100 msg/s and take 50 minutes, which is why the limit belongs in the capacity model.
 
 ## Anti-patterns
 

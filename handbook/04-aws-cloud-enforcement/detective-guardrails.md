@@ -7,26 +7,38 @@ Preventive controls cannot cover everything: some misconfigurations are legitima
 
 > **Tenet:** A finding without an owner and a deadline is noise. Every finding routes to a team, carries a severity SLA, and is measured as a number leadership reviews weekly.
 
+## In 60 seconds
+
+- **Why it matters:** A dashboard with 14,000 open findings is a liability, not a control. Nobody knows which five matter, and an auditor reads the backlog age as negligence.
+- **What you do:**
+    1. Turn on CloudTrail, Config, Security Hub and GuardDuty in every account.
+    2. Route each finding to the owning team using the account owner tag.
+    3. Fix by severity: Critical 24 hours, High 7 days, Medium 30, Low 90.
+    4. Auto-fix safe, repeatable problems, such as a public bucket.
+    5. Get an exception ID before suppressing any finding.
+- **Where it fits:** Detection runs while you operate, but you set it up at build; it applies now to new AWS work, and migrated workloads must report into the Audit account before their first deploy (see [Azure to AWS Migration](../11-azure-to-aws-migration/README.md)).
+- **Start with:** [Cloud Exceptions Process](exceptions-process.md): the only valid route to suppress a finding.
+
 ## Why this matters
 
 A Security Hub dashboard with 14,000 open findings is not a control, it is a liability: nobody knows which five matter, and an auditor can read the backlog age as evidence of negligence. Teams that treat findings as the security team's problem see backlogs grow without bound. The fix is mechanical: normalize findings into one place, route them by account owner tag, set SLAs per severity, auto-remediate the boring high-volume classes, and escalate on breach.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AWS-026 | Must | An organization trail logs management and data events (S3 object-level for classified buckets, Lambda invoke, DynamoDB) in all Regions to the Log Archive account, with log file validation and KMS encryption. | Config rules `cloud-trail-enabled`, `cloud-trail-log-file-validation-enabled`, `cloud-trail-encryption-enabled`; Security Hub CloudTrail.1, CloudTrail.2, CloudTrail.4 |
-| STD-AWS-027 | Must | AWS Config records all supported resource types in all accounts and approved Regions, with the delegated aggregator in the Audit account. | Security Hub Config.1; aggregator coverage report (accounts reporting / accounts in Organizations = 100 percent) |
-| STD-AWS-028 | Must | Security Hub is enabled org-wide with AWS Foundational Security Best Practices (FSBP) and CIS AWS Foundations Benchmark (current version) standards, cross-Region aggregation to one home Region. | Security Hub auto-enable for new accounts; central configuration policy in Git |
-| STD-AWS-029 | Must | GuardDuty is enabled org-wide with S3 Protection, EKS Protection, Malware Protection, RDS Protection and Runtime Monitoring where applicable. | GuardDuty auto-enable for members; Security Hub GuardDuty.1 |
-| STD-AWS-030 | Must | Findings are remediated within the SLA: Critical 24 hours, High 7 days, Medium 30 days, Low 90 days, measured from first observed. | Weekly findings-age report from Security Hub; SLA breach pages the account owner and the director |
-| STD-AWS-031 | Must | Findings route to the owning team using the account's `owner` tag, as a Jira ticket plus a chat channel notification. | EventBridge rule to routing Lambda; report of findings with no resolved owner (target zero) |
-| STD-AWS-032 | Must | Low-risk, high-volume misconfigurations auto-remediate through SSM Automation (listed below). | Config remediation configuration in the conformance pack; remediation success rate dashboard (target above 95 percent) |
-| STD-AWS-033 | Should | The Cubic conformance pack (managed rules below) is deployed organization-wide and versioned in Git. | CI check on the conformance pack repo; Config compliance percent per account |
-| STD-AWS-034 | Must | GuardDuty Critical or High findings of credential-compromise and exfiltration types trigger the incident process within 15 minutes. | EventBridge to paging integration; quarterly game day |
-| STD-AWS-035 | Must | CloudTrail log integrity: logs stored with S3 Object Lock (compliance mode, TBD retention, suggested at least 1 year hot, 7 years archive per policy) and queried with Athena or CloudTrail Lake. | Config rule `s3-bucket-default-lock-enabled` on Log Archive buckets |
-| STD-AWS-036 | Should | Suppressions in Security Hub require an exception ID from the [Cloud Exceptions Process](exceptions-process.md) and an expiry. | Automation rule that reopens suppressed findings lacking a valid exception tag; monthly review |
-| STD-AWS-037 | Must | The team scorecard includes open findings by severity and median age per account. | Dashboard in the metrics platform (see Team Scorecard in operating-rhythm section) |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | An organization trail logs management and data events (S3 object-level for classified buckets, Lambda invoke, DynamoDB) in all Regions to the Log Archive account, with log file validation and KMS encryption. | Config rules `cloud-trail-enabled`, `cloud-trail-log-file-validation-enabled`, `cloud-trail-encryption-enabled`; Security Hub CloudTrail.1, CloudTrail.2, CloudTrail.4 |
+| Must | AWS Config records all supported resource types in all accounts and approved Regions, with the delegated aggregator in the Audit account. | Security Hub Config.1; aggregator coverage report (accounts reporting / accounts in Organizations = 100 percent) |
+| Must | Security Hub is enabled org-wide with AWS Foundational Security Best Practices (FSBP) and CIS AWS Foundations Benchmark (current version) standards, cross-Region aggregation to one home Region. | Security Hub auto-enable for new accounts; central configuration policy in Git |
+| Must | GuardDuty is enabled org-wide with S3 Protection, EKS Protection, Malware Protection, RDS Protection and Runtime Monitoring where applicable. | GuardDuty auto-enable for members; Security Hub GuardDuty.1 |
+| Must | Findings are remediated within the SLA: Critical 24 hours, High 7 days, Medium 30 days, Low 90 days, measured from first observed. | Weekly findings-age report from Security Hub; SLA breach pages the account owner and the director |
+| Must | Findings route to the owning team using the account's `owner` tag, as a Jira ticket plus a chat channel notification. | EventBridge rule to routing Lambda; report of findings with no resolved owner (target zero) |
+| Must | Low-risk, high-volume misconfigurations auto-remediate through SSM Automation (listed below). | Config remediation configuration in the conformance pack; remediation success rate dashboard (target above 95 percent) |
+| Should | The Cubic conformance pack (managed rules below) is deployed organization-wide and versioned in Git. | CI check on the conformance pack repo; Config compliance percent per account |
+| Must | GuardDuty Critical or High findings of credential-compromise and exfiltration types trigger the incident process within 15 minutes. | EventBridge to paging integration; quarterly game day |
+| Must | CloudTrail log integrity: logs stored with S3 Object Lock (compliance mode, TBD retention, suggested at least 1 year hot, 7 years archive per policy) and queried with Athena or CloudTrail Lake. | Config rule `s3-bucket-default-lock-enabled` on Log Archive buckets |
+| Should | Suppressions in Security Hub require an exception ID from the [Cloud Exceptions Process](exceptions-process.md) and an expiry. | Automation rule that reopens suppressed findings lacking a valid exception tag; monthly review |
+| Must | The team scorecard includes open findings by severity and median age per account. | Dashboard in the metrics platform (see Team Scorecard in operating-rhythm section) |
 
 ## How it works
 

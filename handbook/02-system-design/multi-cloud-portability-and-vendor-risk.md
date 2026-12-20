@@ -7,6 +7,18 @@ Every technology choice binds you to a vendor to some degree. Multi-cloud is oft
 
 > **Tenet:** Lock-in is a price you pay for speed and capability. Decide the price consciously, cap it where the downside is large, and never pay for portability you will not use.
 
+## In 60 seconds
+
+- **Why it matters:** One company ordered "cloud agnostic" designs. Delivery slowed by a third and on-call load tripled. Two years later, no workload had moved.
+- **What you do:**
+    1. List each provider-specific service and mark it a two-way or one-way door.
+    2. Write an exit plan for each one-way dependency on a Tier 1 or Tier 2 system (service-criticality tiers 0 to 3; Tier 0 and 1 are the most critical; see [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md)).
+    3. Get an approved business case before using more than one cloud.
+    4. Use open standards at the edges, such as SQL, HTTP and OCI containers.
+    5. Test a data export in an open format at least yearly.
+- **Start with:** [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md), to classify each dependency correctly.
+- **Where it fits:** Use it when you state the door classification in the design document for an EWP, the plan that answers an EWR; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Why this matters
 
 Scenario: a leadership team mandates that all new systems must be "cloud agnostic" after a vendor price increase. Teams avoid managed databases, queues and identity services, and instead run open-source equivalents on virtual machines so that they could move. Delivery slows by a third, on-call load triples, and security patching becomes the team's job. Two years later no workload has moved, because the real obstacles (data gravity, identity integration, network design, team skills) were never addressed by running the same software. The company paid the portability premium every day and never collected the benefit.
@@ -15,13 +27,13 @@ The opposite failure is also real: a regulator, a customer contract or an acquis
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-DES-090 | Must | Designs state the dependency on provider-specific services and classify each as a two-way door (replaceable in under one quarter) or a one-way door (months of work or data migration to leave) | Design review gate; ADR |
-| STD-DES-091 | Must | Every one-way provider dependency on a Tier 1 or Tier 2 system has a written exit plan covering data export, replacement options, estimated effort and cost, and a named owner; it is reviewed at least annually | Exit plan register; architecture review |
-| STD-DES-092 | Must | Multi-cloud or multi-provider architecture requires an approved business case naming the specific risk it mitigates, the measured cost and the team that will operate it | ARC decision record |
-| STD-DES-093 | Should | Business logic, data formats and interfaces use open standards (SQL, HTTP, OpenAPI, OCI containers, Parquet, OpenTelemetry) at the edges so a provider-specific service can be swapped behind a seam | Architecture review; dependency scan |
-| STD-DES-094 | Should | Critical data is exportable in an open format on demand and the export is tested at least annually | Export test record |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Designs state the dependency on provider-specific services and classify each as a two-way door (replaceable in under one quarter) or a one-way door (months of work or data migration to leave) | Design review gate; ADR |
+| Must | Every one-way provider dependency on a Tier 1 or Tier 2 system (service-criticality tiers, defined in [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md)) has a written exit plan covering data export, replacement options, estimated effort and cost, and a named owner; it is reviewed at least annually | Exit plan register; architecture review |
+| Must | Multi-cloud or multi-provider architecture requires an approved business case naming the specific risk it mitigates, the measured cost and the team that will operate it | ARC decision record |
+| Should | Business logic, data formats and interfaces use open standards (SQL, HTTP, OpenAPI, OCI containers, Parquet, OpenTelemetry) at the edges so a provider-specific service can be swapped behind a seam | Architecture review; dependency scan |
+| Should | Critical data is exportable in an open format on demand and the export is tested at least annually | Export test record |
 
 ## Core concepts
 

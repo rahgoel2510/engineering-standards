@@ -1,6 +1,7 @@
 ---
 title: CI/CD and Deployment Safety
 labels: cicd, deployment, rollback, engineering-practices
+order: 3
 status: draft
 owner: TBD
 ---
@@ -9,23 +10,34 @@ Most production incidents are caused by a change. The goal of a delivery pipelin
 
 > **Tenet:** Deploy small, deploy often, and make every deployment reversible in minutes without a human deciding to be brave.
 
+## In 60 seconds
+
+- **Why it matters:** Most incidents come from a change. A deploy to every region at once can hurt all customers before anyone notices.
+- **What you do:**
+    1. Deploy only through the automated pipeline; never change production by hand.
+    2. Build the artifact once and promote the same one everywhere.
+    3. Roll out in waves, starting with one box or cell.
+    4. Bake 30 minutes per wave, with alarms wired to automatic rollback.
+    5. Keep the last 3 artifacts and rehearse rollback each quarter.
+- **Start with:** [Observability and SLOs](observability-and-slos.md), to build the alarms that gate each wave.
+
 ## Why this matters
 
 A team deploys on Friday afternoon to all regions at once. A configuration change disables connection pooling; latency climbs gradually as pools exhaust, and the only alarm is on error rate, which stays flat for 25 minutes. By the time errors appear, every region is affected, and rollback requires a manual rebuild because the previous artifact was not retained. Had the deploy gone to one cell first, baked for 30 minutes with latency alarms wired to auto-rollback, the customer impact would have been one cell for a few minutes.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|---|---|---|---|
-| STD-CICD-001 | Must | Every production deployment runs through an automated pipeline from a merged commit; no manual console or SSH changes to production. | CloudTrail alert on manual changes outside the pipeline role; SCP restricting write access |
-| STD-CICD-002 | Must | Artifacts are built once, immutable, versioned, and promoted unchanged through environments. | Pipeline definition review; artifact digest recorded per stage |
-| STD-CICD-003 | Must | Production deployments are progressive: one-box or single-cell first, then waves, never all regions or all cells at once. | Pipeline wave configuration; deployment dashboard |
-| STD-CICD-004 | Must | Each wave has a bake time and automatic rollback on alarm; defaults are in the table below. | Pipeline config includes alarm gates and rollback triggers |
-| STD-CICD-005 | Must | The previous N=3 artifacts are retained and a rollback is tested in pre-production at least quarterly. | Artifact retention policy; rollback drill record |
-| STD-CICD-006 | Should | Deployments occur only in business hours of the owning team, Monday to Thursday, outside change-freeze windows. Automated rollbacks and security patches are exempt. | Pipeline calendar gate; exception log |
-| STD-CICD-007 | Must | Infrastructure and configuration changes follow the same pipeline, review and progressive rules as code. | IaC pipeline; config changes in version control |
-| STD-CICD-008 | Should | Schema and data migrations follow the expand-and-contract pattern and are deployed separately from code that depends on them. | Migration review gate; PR checklist in CODEOWNERS paths |
-| STD-CICD-009 | Should | Pipeline lead time from merge to production is under 1 day for services with no manual approvals; change failure rate is under 15 percent. | Delivery metrics dashboard (see team scorecard) |
+| Level | Statement | Verified by |
+|---|---|---|
+| Must | Every production deployment runs through an automated pipeline from a merged commit; no manual console or SSH changes to production. | CloudTrail alert on manual changes outside the pipeline role; SCP restricting write access |
+| Must | Artifacts are built once, immutable, versioned, and promoted unchanged through environments. | Pipeline definition review; artifact digest recorded per stage |
+| Must | Production deployments are progressive: one-box or single-cell first, then waves, never all regions or all cells at once. | Pipeline wave configuration; deployment dashboard |
+| Must | Each wave has a bake time and automatic rollback on alarm; defaults are in the table below. | Pipeline config includes alarm gates and rollback triggers |
+| Must | The previous N=3 artifacts are retained and a rollback is tested in pre-production at least quarterly. | Artifact retention policy; rollback drill record |
+| Should | Deployments occur only in business hours of the owning team, Monday to Thursday, outside change-freeze windows. Automated rollbacks and security patches are exempt. | Pipeline calendar gate; exception log |
+| Must | Infrastructure and configuration changes follow the same pipeline, review and progressive rules as code. | IaC pipeline; config changes in version control |
+| Should | Schema and data migrations follow the expand-and-contract pattern and are deployed separately from code that depends on them. | Migration review gate; PR checklist in CODEOWNERS paths |
+| Should | Pipeline time from merge to production (one part of lead time, which is measured from first commit to production per [Metric Definitions](../08-operating-rhythm-and-metrics/metric-definitions.md)) is under 1 day for services with no manual approvals; change failure rate is under 15 percent. | Delivery metrics dashboard (see team scorecard) |
 
 ## How it works
 

@@ -9,11 +9,16 @@ Training programmes, certification names and course content change. Verify curre
 
 > **Tenet:** Skills are part of the migration plan, not a side activity. A team that cannot operate AWS should not run production on it.
 
-## In one minute
+## In 60 seconds
 
-- Learn in stages: basics, build, secure and operate, then design for the move.
-- Each role has its own path. Engineers build, architects design, SREs operate, managers steer.
-- Learn by doing in the sandbox. Reading alone does not stick.
+- **Why it matters:** A team that copies Azure habits requests broad permissions to get unblocked. Its first incident takes hours.
+- **What you do:**
+    1. Finish stage 1 and 2 items for your role before the entry gate.
+    2. Run three sandbox labs: hello account, first stack, break a guardrail.
+    3. Put learning hours in the wave schedule.
+    4. Make sure one person per wave finishes stage 3 and joins on-call.
+    5. Map one real Azure service of your team to AWS.
+- **Start with:** [AWS Cloud Enforcement overview](../04-aws-cloud-enforcement/README.md) - first stop in the suggested reading order.
 
 ## Why this matters
 
@@ -23,14 +28,14 @@ A small, early investment avoids this. Two weeks of structured learning and a fe
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MIG-091 | Must | Every member of a workload team has completed the stage 1 and stage 2 items for their role before their wave's entry gate. | Learning tracker; wave entry checklist |
-| STD-MIG-092 | Must | Each wave has at least one person who has completed the stage 3 operate items and is on the on-call rotation for the migrated workload. | On-call roster; learning tracker |
-| STD-MIG-093 | Must | A sandbox OU or account exists for hands-on practice, with spend limits and no production data, per [STD-MIG-028](landing-zone-and-guardrails-first.md). | Budget settings; OU listing |
-| STD-MIG-094 | Should | Each team completes at least one hands-on lab from the lab list on this page in the sandbox before migrating real data. | Lab completion record |
-| STD-MIG-095 | Should | Time for learning is planned in the wave schedule (hours per person TBD) and tracked, not left to evenings. | Wave plan; manager review |
-| STD-MIG-096 | Should | Learning gaps found in a wave are fed back into this path, and the path is reviewed each quarter. | Lessons log; page change history |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every member of a workload team has completed the stage 1 and stage 2 items for their role before their wave's entry gate. | Learning tracker; wave entry checklist |
+| Must | Each wave has at least one person who has completed the stage 3 operate items and is on the on-call rotation for the migrated workload. | On-call roster; learning tracker |
+| Must | A sandbox OU or account exists for hands-on practice, with spend limits and no production data, per [Landing Zone and Guardrails First](landing-zone-and-guardrails-first.md). | Budget settings; OU listing |
+| Should | Each team completes at least one hands-on lab from the lab list on this page in the sandbox before migrating real data. | Lab completion record |
+| Should | Time for learning is planned in the wave schedule (hours per person TBD) and tracked, not left to evenings. | Wave plan; manager review |
+| Should | Learning gaps found in a wave are fed back into this path, and the path is reviewed each quarter. | Lessons log; page change history |
 
 ## How it works
 

@@ -9,24 +9,36 @@ An AWS account is the strongest isolation boundary AWS offers for blast radius, 
 
 > **Tenet:** Accounts are cheap and blast radius is expensive. Default to one account per workload per environment, and let the platform vend them in minutes.
 
+## In 60 seconds
+
+- **Why it matters:** With production and staging in one account, a load test used up shared limits and a test script deleted production data. Separate accounts turn "be careful" into "cannot".
+- **What you do:**
+    1. Create accounts only through the account vending pipeline, never by hand.
+    2. Give each workload its own account per environment; production never shares.
+    3. Use single sign-on with multi-factor login; create no identity and access management (IAM) users.
+    4. Record owner team, cost center and data classification before the first deploy.
+    5. Let pipelines use short-lived federated roles, never stored keys.
+- **Where it fits:** Request the account first, at EWP design and build; it applies now to new AWS work, and a migrated workload needs a vended account before its first deploy (see [Azure to AWS Migration](../11-azure-to-aws-migration/_index.md)).
+- **Start with:** [Preventive Guardrails (SCPs and IAM)](preventive-guardrails.md): the rules attached to the accounts you just created.
+
 ## Why this matters
 
 A team runs production and staging in one account to save effort. A staging load test exhausts the regional Lambda concurrency quota and a Glue job role with `s3:*` is reused by a test script that deletes a production bucket prefix. Neither is malicious; both are inevitable when isolation is by convention. With separate accounts, the quota is separate, the role cannot see the bucket, and an SCP on the production OU would have blocked the delete of versioned data anyway. Account boundaries convert "be careful" into "cannot".
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AWS-001 | Must | All AWS accounts belong to the single Cubic AWS Organization and sit in an OU defined on this page. No standalone accounts. | AWS Config organization aggregator plus weekly Organizations inventory job comparing accounts to the account registry |
-| STD-AWS-002 | Must | Production and non-production workloads run in separate accounts. A workload never shares an account with another workload in production. | Account vending pipeline enforces one workload per account; quarterly registry audit |
-| STD-AWS-003 | Must | Accounts are created only through the account vending pipeline (Control Tower Account Factory for Terraform or equivalent) with baseline stacks applied. | SCP denying `organizations:CreateAccount` to all principals except the vending role |
-| STD-AWS-004 | Must | A dedicated Log Archive account holds immutable CloudTrail, Config and VPC Flow Log copies; no workload principal has write access beyond service delivery. | S3 bucket policy plus Object Lock in compliance mode; Config rule `s3-bucket-versioning-enabled` and Object Lock check in the Audit account |
-| STD-AWS-005 | Must | A dedicated Audit (Security Tooling) account is the delegated administrator for Security Hub, GuardDuty, Config aggregator, IAM Access Analyzer and Inspector. | Organizations delegated-administrator list checked in CI of the landing-zone repo |
-| STD-AWS-006 | Must | Humans sign in through IAM Identity Center with the corporate IdP and MFA. No IAM users with console passwords. | Config rule `iam-user-no-policies-check`, Security Hub control IAM.2 and a daily check that `iam:ListUsers` returns only approved break-glass users |
-| STD-AWS-007 | Must | Every account has a named owner team, a cost center and a data classification recorded in the account registry before first workload deploy. | Vending pipeline requires these inputs and writes them as account tags |
-| STD-AWS-008 | Must | Break-glass access exists for the management account and each OU, is stored offline, MFA-protected, tested quarterly, and every use pages Security. | EventBridge rule on break-glass role assumption plus quarterly test record |
-| STD-AWS-009 | Should | Each workload uses at most one account per environment plus a dedicated shared-services or data account when data is shared across workloads. | Architecture review gate (see [Well-Architected Reviews](well-architected-reviews.md)) |
-| STD-AWS-010 | Must | Closing an account moves it to the Suspended OU first, with a deny-all SCP, for 90 days before closure. | SCP on Suspended OU; vending pipeline decommission workflow |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | All AWS accounts belong to the single Cubic AWS Organization and sit in an OU defined on this page. No standalone accounts. | AWS Config organization aggregator plus weekly Organizations inventory job comparing accounts to the account registry |
+| Must | Production and non-production workloads run in separate accounts. A workload never shares an account with another workload in production. | Account vending pipeline enforces one workload per account; quarterly registry audit |
+| Must | Accounts are created only through the account vending pipeline (Control Tower Account Factory for Terraform or equivalent) with baseline stacks applied. | SCP denying `organizations:CreateAccount` to all principals except the vending role |
+| Must | A dedicated Log Archive account holds immutable CloudTrail, Config and VPC Flow Log copies; no workload principal has write access beyond service delivery. | S3 bucket policy plus Object Lock in compliance mode; Config rule `s3-bucket-versioning-enabled` and Object Lock check in the Audit account |
+| Must | A dedicated Audit (Security Tooling) account is the delegated administrator for Security Hub, GuardDuty, Config aggregator, IAM Access Analyzer and Inspector. | Organizations delegated-administrator list checked in CI of the landing-zone repo |
+| Must | Humans sign in through IAM Identity Center with the corporate IdP and MFA. No IAM users with console passwords. | Config rule `iam-user-no-policies-check`, Security Hub control IAM.2 and a daily check that `iam:ListUsers` returns only approved break-glass users |
+| Must | Every account has a named owner team, a cost center and a data classification recorded in the account registry before first workload deploy. | Vending pipeline requires these inputs and writes them as account tags |
+| Must | Break-glass access exists for the management account and each OU, is stored offline, MFA-protected, tested quarterly, and every use pages Security. | EventBridge rule on break-glass role assumption plus quarterly test record |
+| Should | Each workload uses at most one account per environment plus a dedicated shared-services or data account when data is shared across workloads. | Architecture review gate (see [Well-Architected Reviews](well-architected-reviews.md)) |
+| Must | Closing an account moves it to the Suspended OU first, with a deny-all SCP, for 90 days before closure. | SCP on Suspended OU; vending pipeline decommission workflow |
 
 ## How it works
 

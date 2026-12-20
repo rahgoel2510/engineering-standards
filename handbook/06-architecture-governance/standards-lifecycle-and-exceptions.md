@@ -3,9 +3,20 @@
 
 > **Status:** draft · **Owner:** TBD · **Labels:** governance, standards, exceptions
 
-Standards are mechanisms, not decoration. A standard that is never reviewed becomes obsolete; a standard with no way to deviate becomes ignored or circumvented. This page defines the lifecycle of a standard from proposal to retirement, who approves each step, the quarterly review, and the exception process that lets teams deviate openly, for a limited time, with eyes open about the risk. Cloud-specific exceptions follow the same principles with their own technical controls in [Cloud Exceptions Process](../04-aws-cloud-enforcement/exceptions-process.md).
+Standards are mechanisms, not decoration. A standard that is never reviewed becomes obsolete; a standard with no way to deviate becomes ignored or circumvented. This page defines the lifecycle of a standard from proposal to retirement, who approves each step, the quarterly review, and the exception process that lets teams deviate openly, for a limited time, with eyes open about the risk. Exceptions to the cloud Must statements in section 04 follow the same principles but use their own rule set (durations, approvers, technical controls) in [Cloud Exceptions Process](../04-aws-cloud-enforcement/exceptions-process.md).
 
 > **Tenet:** Every standard needs a way to be verified and a way to be challenged. A rule without a check is a wish; a rule without an exception path is a trap.
+
+## In 60 seconds
+
+- **Why it matters:** With no exception path, a team quietly switches a check off. Nobody sees the risk, and nobody plans the fix.
+- **What you do:**
+    1. Give every standard an owner, a level and a way to verify it.
+    2. Request exceptions in writing, with risk, controls and a remediation plan.
+    3. Limit each exception to 6 months at most (cloud exceptions use their own limits on the cloud page).
+    4. Get sign-off from the named authority; security cases also need the security owner.
+    5. Review standards yearly; the Architecture Committee (ARC) samples them each quarter.
+- **Start with:** [How to Propose a Change](../how-to-propose-a-change.md), to raise a new or changed standard.
 
 ## Why this matters
 
@@ -15,16 +26,16 @@ Conversely, a standard written three years ago for a technology no longer used s
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-GOV-060 | Must | Every standard has a unique ID, a level (Must, Should, May), a named owner, a verification mechanism and a status in the lifecycle below. | Standards register validation; publisher check on ID format |
-| STD-GOV-061 | Must | A new Must standard is approved by the ARC after a review of at least 10 business days and a consultation with affected teams. | ARC register; change record |
-| STD-GOV-062 | Must | Every Must and Should standard states how compliance is verified (CI rule, SCP, Config rule, review gate, dashboard). A standard with no verification is demoted to May or rewritten. | Quarterly standards review |
-| STD-GOV-063 | Must | Standards are reviewed at least annually, and the full catalog is sampled every quarter by the ARC. | Review log; staleness report |
-| STD-GOV-064 | Must | An exception is requested in writing using the required fields, approved by the named authority, time-boxed to a maximum of 6 months and recorded in the exception registry. | Registry; exception audit |
-| STD-GOV-065 | Must | No exception has an open-ended expiry; renewal requires a new request with evidence of progress and may be granted at most twice before escalating to engineering leadership (TBD). | Registry expiry report |
-| STD-GOV-066 | Should | The number of open exceptions per standard and per team is reported monthly; a standard with exceptions from more than 20 percent of teams is reviewed for fitness. | Standards adoption dashboard |
-| STD-GOV-067 | Must | Security-related exceptions require sign-off from the security owner (TBD) in addition to the standard owner. | Approver fields in the registry |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every standard has a unique ID, a level (Must, Should, May), a named owner, a verification mechanism and a status in the lifecycle below. | Standards register validation; publisher check on ID format |
+| Must | A new Must standard is approved by the ARC after a review of at least 10 business days and a consultation with affected teams. | ARC register; change record |
+| Must | Every Must and Should standard states how compliance is verified (CI rule, SCP, Config rule, review gate, dashboard). A standard with no verification is demoted to May or rewritten. | Quarterly standards review |
+| Must | Standards are reviewed at least annually, and the full catalog is sampled every quarter by the ARC. | Review log; staleness report |
+| Must | An exception is requested in writing using the required fields, approved by the named authority, time-boxed to a maximum of 6 months and recorded in the exception registry. | Registry; exception audit |
+| Must | No exception has an open-ended expiry; renewal requires a new request with evidence of progress and may be granted at most twice before escalating to engineering leadership (TBD). | Registry expiry report |
+| Should | The number of open exceptions per standard and per team is reported monthly; a standard with exceptions from more than 20 percent of teams is reviewed for fitness. | Standards adoption dashboard |
+| Must | Security-related exceptions require sign-off from the security owner (TBD) in addition to the standard owner. | Approver fields in the registry |
 
 ## How it works
 
@@ -97,8 +108,11 @@ New standards start at Should unless they address a security, safety, legal or s
 | Promote Should to Must | ARC | Teams with exceptions | 60 days |
 | Retire or deprecate | ARC | Affected teams | 30 days |
 | Exception (non-security, under 3 months) | Standard owner | Team lead | None |
-| Exception (security or over 3 months) | Standard owner and security owner; ARC chair informed | Risk owner, affected teams | None |
-| Exception (Tier 1 risk or customer-facing impact) | ARC | Executive risk owner | None |
+| Exception (non-security, 3 to 6 months) | Standard owner and engineering manager sponsor | Team lead, affected teams | None |
+| Exception (security-related, any duration) | Standard owner and security owner; ARC chair informed | Risk owner, affected teams | None |
+| Exception (service tier 1 system or customer-facing impact, any duration) | ARC | Executive risk owner | None |
+
+If more than one row applies, the stricter approver applies.
 
 ### Quarterly review
 
@@ -117,10 +131,12 @@ Output: a short decision log and updated catalog, owned by the ARC secretary.
 
 An exception is a time-boxed, owned acceptance of a risk, not a permanent carve-out.
 
+**Which page applies.** This page owns exceptions to standards in general. Exceptions to the cloud (AWS) Must statements in section 04 follow [Cloud Exceptions Process](../04-aws-cloud-enforcement/exceptions-process.md), which owns that rule set (its own durations, risk-based approvers and ID format `EXC-YYYY-NNN`). The examples on the two pages are separate. Whether both kinds share one registry is TBD.
+
 | Field | Description | Required |
 |-------|-------------|----------|
 | Exception ID | `EXC-NNNN` assigned by registry | Yes |
-| Standard ID(s) | For example STD-SEC-012 | Yes |
+| Standard(s) | The page title and the statement text | Yes |
 | Requestor and owning team | Named individual accountable | Yes |
 | System or scope | Service, account, repository, data class | Yes |
 | Reason | Why compliance is not possible now; link to the design or ticket | Yes |
@@ -142,6 +158,7 @@ An exception is a time-boxed, owned acceptance of a risk, not a permanent carve-
 | 3 to 6 months | Standard owner plus security (if relevant) plus engineering manager sponsor |
 | Renewal (first) | New request; must show progress against the plan |
 | Renewal (second) | ARC approves; leadership informed |
+| Longest total | 6 months plus two renewals of up to 6 months each is at most 18 months. |
 | Beyond second renewal | Not allowed. Fix it, change the standard, or escalate to engineering leadership (TBD) for a documented risk acceptance |
 
 The registry sends reminders to the owner and approvers at 30, 14 and 3 days before expiry. An expired exception becomes a finding: detective controls re-enable, and the owner reports to the ARC.
@@ -160,7 +177,7 @@ Example record:
 
 ```text
 id: EXC-0014 (EXAMPLE)
-standard: STD-SEC-012 (EXAMPLE)
+standard: <page title and statement> (EXAMPLE)
 scope: legacy-device-gateway, account TBD
 reason: Device firmware cannot negotiate TLS 1.2 until firmware release TBD
 risk: Eavesdropping on device telemetry; data class: low-sensitivity
@@ -197,10 +214,10 @@ review: midpoint
 
 ## Worked example
 
-Team Zeta (TBD) cannot meet STD-ORR-005 (EXAMPLE), a requirement for a multi-AZ deployment, for a legacy batch system because the licensed software supports only a single node.
+Team Zeta (TBD) cannot meet the multi-AZ deployment rule (EXAMPLE) for a legacy batch system because the licensed software supports only a single node.
 
 1. Zeta files EXC-0021 (EXAMPLE) with scope, risk (outage of up to 4 hours if the AZ fails; batch can be re-run), compensating controls (automated restore to another AZ from hourly snapshot, tested monthly with a recovery time under 45 minutes), remediation (replace with a clustered alternative; funded; due in 5 months) and a 6-month expiry.
-2. The standard owner approves; the security owner is not required (no security impact). The ARC chair is informed because the system supports a customer-visible report.
+2. The standard owner and the engineering manager sponsor approve (6 months, so the sponsor is needed; no security impact, so the security owner is not required). Because the system supports a customer-visible report, the ARC also approves, as the approvals table requires.
 3. At the midpoint review, the registry shows remediation 40 percent complete. The team presents a chart of the milestones; it continues.
 4. The replacement ships at month 5. The team files closure evidence; the exception is closed a month early and the detective rule is re-enabled.
 5. In the quarterly standards review, the ARC notes that three other teams filed similar exceptions for single-node licensed software, and proposes a Technology Radar Hold entry for that product category.

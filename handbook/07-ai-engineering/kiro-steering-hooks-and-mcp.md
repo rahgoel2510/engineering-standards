@@ -7,11 +7,17 @@ Specs say what to build. Steering, hooks and MCP say how Kiro should behave whil
 
 > **Tenet:** Write the standard once, in a file the tool reads. A rule that lives only in a wiki will not be followed by an AI.
 
-## In one minute
+## In 60 seconds
 
-- Steering files are markdown files that guide Kiro across a project: coding standards, architecture patterns, naming conventions.
-- Agent hooks run an agent task on an event, such as saving a file. They live in `.kiro/hooks/`.
-- MCP (Model Context Protocol, a way to connect tools to an AI) is allowed only through an approved list.
+- **Why it matters:** One team gave Kiro the logging rule and another did not. The second team's incident took three hours longer to solve.
+- **What you do:**
+    1. Put the org baseline rules in `.kiro/steering/` for each repo.
+    2. Write short, specific, testable rules.
+    3. Keep hooks narrow; they never deploy or write to production.
+    4. Use Model Context Protocol (MCP) servers only from the approved list, read-only first.
+    5. Keep secrets and customer data out of steering, specs and hooks.
+- **Try it:** Write three steering rules from one handbook page, each under 18 words. Run Kiro on a small task with and without them (verify against current Kiro docs).
+- **Start with:** [Kiro Spec-Driven Development](kiro-spec-driven-development.md), to pair these rules with an approved spec.
 
 ## Why this matters
 
@@ -21,14 +27,14 @@ Steering fixes this. The baseline is shared, reviewed and versioned. Every Kiro 
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AI-056 | Must | Each repo using Kiro has steering files under `.kiro/steering/` that encode the org baseline: coding, testing, security, logging and naming rules | Repo audit script; Team Scorecard |
-| STD-AI-057 | Must | The org steering baseline has one named owner (TBD) and changes by pull request with review from the owner and one security reviewer | CODEOWNERS entry for the baseline; PR history |
-| STD-AI-058 | Must | Steering, specs and hooks contain no secrets, credentials, customer data or personal data | Secret scanning on `.kiro/`; PR review |
-| STD-AI-059 | Must | Hooks are stored in `.kiro/hooks/`, reviewed like code, and never perform deploys, deletes outside the workspace, or production writes | Hook review checklist; CODEOWNERS on `.kiro/hooks/` |
-| STD-AI-060 | Must | MCP servers are used only from an approved allow-list; each entry records owner, data classes allowed, read or write scope and version | MCP allow-list register (owner TBD); [STD-AI-038](agent-and-tool-guardrails.md) review |
-| STD-AI-061 | Should | Steering changes are announced to teams and revisited each quarter; stale rules are removed | Quarterly review record; steering change log |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Each repo using Kiro has steering files under `.kiro/steering/` that encode the org baseline: coding, testing, security, logging and naming rules | Repo audit script; Team Scorecard |
+| Must | The org steering baseline has one named owner (TBD) and changes by pull request with review from the owner and one security reviewer | CODEOWNERS entry for the baseline; PR history |
+| Must | Steering, specs and hooks contain no secrets, credentials, customer data or personal data | Secret scanning on `.kiro/`; PR review |
+| Must | Hooks are stored in `.kiro/hooks/`, reviewed like code, and never perform deploys, deletes outside the workspace, or production writes | Hook review checklist; CODEOWNERS on `.kiro/hooks/` |
+| Must | MCP servers are used only from an approved allow-list; each entry records owner, data classes allowed, read or write scope and version | MCP allow-list register (owner TBD); [Agent and Tool Guardrails](agent-and-tool-guardrails.md) review |
+| Should | Steering changes are announced to teams and revisited each quarter; stale rules are removed | Quarterly review record; steering change log |
 
 ## Steering: turning the handbook into files
 
@@ -112,7 +118,7 @@ Rules for MCP:
 3. Record which data classes each server may see. If it can see customer data, it needs a security review first.
 4. Use per-person or per-agent credentials with least privilege. No shared admin tokens.
 5. Never point an MCP server at production data in development sessions.
-6. Treat tool output as untrusted text. It cannot give instructions to the agent ([STD-AI-036](agent-and-tool-guardrails.md)).
+6. Treat tool output as untrusted text. It cannot give instructions to the agent ([Agent and Tool Guardrails](agent-and-tool-guardrails.md)).
 
 Candidate servers (ticketing, docs, AWS read-only) are TBD until the allow-list owner reviews them.
 

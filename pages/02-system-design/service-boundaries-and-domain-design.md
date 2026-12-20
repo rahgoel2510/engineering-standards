@@ -9,19 +9,31 @@ Where you draw a boundary decides how often teams block each other, how many net
 
 > **Tenet:** A service boundary is a promise: one team, one purpose, one source of truth for its data. If two services must change together, they are one service with an expensive network in the middle.
 
+## In 60 seconds
+
+- **Why it matters:** One shared Customer service became everyone's bottleneck. Teams filed tickets, schema changes needed five approvals, and one slow report hurt checkout.
+- **What you do:**
+    1. Map each service to one bounded context (a business area with its own language) and one team.
+    2. Give each piece of data exactly one system of record.
+    3. Connect contexts through published APIs or events, never direct database access.
+    4. Keep each transaction inside one aggregate, a small group of records changed together.
+    5. Review boundaries when over 20 percent of changes touch more than one service.
+- **Start with:** [API Design](api-design.md), because every boundary needs a contract that can change safely.
+- **Where it fits:** Use it when you draw the "Data and interfaces" part of the design document for an EWP; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Why this matters
 
 Scenario: "Customer" is modeled once and shared. Billing needs credit status, Support needs contact notes, Marketing needs consent flags, Shipping needs addresses. A single Customer service becomes a bottleneck: every team files tickets against it, schema changes require five approvals, and one slow query in Marketing's report degrades checkout. The core mistake was assuming one meaning of Customer. In reality, each context has its own model, and a boundary per context would give each team autonomy.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-DES-020 | Must | Each service or module maps to one bounded context with a named owning team and a written purpose statement | Service catalog entry, design review |
-| STD-DES-021 | Must | Each datum has exactly one system of record; other contexts hold copies or references by ID, never shared tables | Data ownership table in design, review gate |
-| STD-DES-022 | Must | Cross-context integration happens through a published contract (API or event), never by direct database access | IAM and network policy, schema ownership check |
-| STD-DES-023 | Should | Transactions stay inside an aggregate; cross-aggregate and cross-service consistency uses events or sagas | Design review |
-| STD-DES-024 | Should | Boundaries are reviewed when change coupling exceeds 20 percent of changes touching more than one service | Quarterly architecture review, change-coupling report |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Each service or module maps to one bounded context with a named owning team and a written purpose statement | Service catalog entry, design review |
+| Must | Each datum has exactly one system of record; other contexts hold copies or references by ID, never shared tables | Data ownership table in design, review gate |
+| Must | Cross-context integration happens through a published contract (API or event), never by direct database access | IAM and network policy, schema ownership check |
+| Should | Transactions stay inside an aggregate; cross-aggregate and cross-service consistency uses events or sagas | Design review |
+| Should | Boundaries are reviewed when change coupling exceeds 20 percent of changes touching more than one service | Quarterly architecture review, change-coupling report |
 
 ## Core concepts
 

@@ -9,24 +9,35 @@ Migrations move live systems, data and customers from an old thing to a new thin
 
 > **Tenet:** A migration is not done until the old system is turned off. Dual-running forever is the most expensive way to fail.
 
+## In 60 seconds
+
+- **Why it matters:** A test on a small sample hides the real copy time. With no rollback path, the team can stay degraded for days.
+- **What you do:**
+    1. Get an approved migration proposal and review it as R1 or R2.
+    2. Write go and rollback criteria in numbers, with a named decider.
+    3. Verify data with counts, checksums and sampled comparison.
+    4. Rehearse rollback within 30 days before cutover.
+    5. Remove the old system within 90 days of cutover.
+- **Start with:** [Template: Migration Proposal](../09-templates/migration-proposal-template.md), to plan the five phases.
+
 ## Why this matters
 
 A team plans a weekend cutover of an order database to a new engine. The test migration used a 5 percent sample; the production copy takes 31 hours instead of 6, a long-running report holds a lock, and a downstream consumer relied on an implicit ordering the new engine does not preserve. The team has no rollback because writes to the new database began at hour 2. They spend four days in a degraded state. Every one of these was predictable: scale test, dependency inventory, rollback criteria and a reversible write path.
 
-Migrations are also governance events. Most are one-way doors during part of their lifetime, so they enter the ARC as Tier 1 or Tier 2 with the [Migration Proposal template](../09-templates/migration-proposal-template.md).
+Migrations are also governance events. Most are one-way doors during part of their lifetime, so they enter the ARC as R1 or R2 with the [Migration Proposal template](../09-templates/migration-proposal-template.md).
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-GOV-050 | Must | Every migration affecting customer-facing behavior, data stores, or more than one team has an approved migration proposal and is reviewed as Tier 1 or Tier 2. | Design-review register; project intake |
-| STD-GOV-051 | Must | Cutover plans define quantitative go and rollback criteria before the cutover begins, and a named owner with authority to roll back. | Migration proposal review; Bar Raiser check |
-| STD-GOV-052 | Must | Data migrations are verified by reconciliation (counts, checksums and sampled semantic comparison) with an agreed mismatch threshold before cutover. | Reconciliation report attached to the cutover record |
-| STD-GOV-053 | Must | Rollback is rehearsed at production scale or an approved equivalent, within 30 days before cutover. | Rehearsal log; ORR gate |
-| STD-GOV-054 | Should | Migrations proceed incrementally (per tenant, per percentage of traffic, per cell) and never as a single big-bang cutover unless justified in the proposal. | Proposal review |
-| STD-GOV-055 | Must | A decommission date is set in the proposal; the old system is removed within 90 days of cutover completion unless an exception is approved. | Decommission tracker; cost dashboard |
-| STD-GOV-056 | Should | Consumers are inventoried (including undocumented ones, via traffic analysis) before the plan is approved, and each is notified at least 30 days before any breaking change. | Consumer register; communication log |
-| STD-GOV-057 | Should | Dual-run cost and duration are budgeted in the proposal; extension beyond plan requires ARC notification. | Cost dashboard; ARC register |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every migration affecting customer-facing behavior, data stores, or more than one team has an approved migration proposal and is reviewed as R1 or R2. | Design-review register; project intake |
+| Must | Cutover plans define quantitative go and rollback criteria before the cutover begins, and a named owner with authority to roll back. | Migration proposal review; Bar Raiser check |
+| Must | Data migrations are verified by reconciliation (counts, checksums and sampled semantic comparison) with an agreed mismatch threshold before cutover. | Reconciliation report attached to the cutover record |
+| Must | Rollback is rehearsed at production scale or an approved equivalent, within 30 days before cutover. | Rehearsal log; ORR gate |
+| Should | Migrations proceed incrementally (per tenant, per percentage of traffic, per cell) and never as a single big-bang cutover unless justified in the proposal. | Proposal review |
+| Must | A decommission date is set in the proposal; the old system is removed within 90 days of cutover completion unless an exception is approved. | Decommission tracker; cost dashboard |
+| Should | Consumers are inventoried (including undocumented ones, via traffic analysis) before the plan is approved, and each is notified at least 30 days before any breaking change. | Consumer register; communication log |
+| Should | Dual-run cost and duration are budgeted in the proposal; extension beyond plan requires ARC notification. | Cost dashboard; ARC register |
 
 ## How it works
 

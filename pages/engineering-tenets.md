@@ -8,6 +8,16 @@ Tenets are the few principles we hold when everything else is in conflict. They 
 
 > **Tenet:** We run what we build, we measure what we claim, and we write down what we decide.
 
+## In 60 seconds
+
+- **Why it matters:** Without shared principles, design arguments turn into rank contests. Decisions stall, or the loudest voice wins, and customers pay for it.
+- **What you do:**
+    1. Read the 13 tenets once, so you know what we hold.
+    2. In a design review, name which tenet each choice serves or breaks.
+    3. When proposing a new standard, state the tenet it serves.
+    4. Under schedule pressure, change the scope or date, not the bar.
+- **Start with:** [How to Propose a Change](how-to-propose-a-change.md) to turn a tenet into a real standard.
+
 ## The tenets
 
 ### 1. Customer first, working backwards

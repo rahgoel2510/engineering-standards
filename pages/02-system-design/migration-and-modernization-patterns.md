@@ -5,9 +5,21 @@ status: draft
 owner: TBD
 ---
 
-Most engineering organizations spend more time changing existing systems than building new ones. This page is the design-time companion to the governance process in the [Migration Playbook](../06-architecture-governance/migration-playbook.md): it compares the main modernization strategies (rehost, replatform, refactor and re-architect, replace, retire), explains the strangler fig pattern, data migration and parallel run, and shows how to pick a path and size the risk. It comes up when a system is nearing end of support, when costs or reliability force a rethink, and when an acquisition or cloud move creates a deadline. Phases, cutover criteria, rollback rules and communication plans are defined in the playbook and are not repeated here.
+Most engineering organizations spend more time changing existing systems than building new ones. This page is the design-time companion to the governance process in the [Migration Playbook](../06-architecture-governance/migration-playbook.md): it compares eight modernization strategies (retire, rehost, replatform, repurchase, refactor, re-architect, rewrite, retain), explains the strangler fig pattern, data migration and parallel run, and shows how to pick a path and size the risk. It comes up when a system is nearing end of support, when costs or reliability force a rethink, and when an acquisition or cloud move creates a deadline. Phases, cutover criteria, rollback rules and communication plans are defined in the playbook and are not repeated here.
 
 > **Tenet:** Migrate in small, reversible steps behind a seam, prove parity with real traffic, and turn the old system off. A migration that never finishes is two systems to run forever.
+
+## In 60 seconds
+
+- **Why it matters:** A team rewrote a ten-year-old order system from scratch. At month 14 it covered 70 percent of behavior. Leadership could neither cancel nor launch.
+- **What you do:**
+    1. Name the strategy, the business driver and the deadline that sets the pace.
+    2. Move in small steps behind a seam, with a rollback at every step.
+    3. Plan data reconciliation and a tested reversal path before any production cutover.
+    4. Run high-risk changes in parallel and compare results on real traffic.
+    5. Set a decommission date and owner; the migration is not done until then.
+- **Start with:** [Migration Playbook](../06-architecture-governance/migration-playbook.md), for the proposal, go criteria and rollback rules.
+- **Where it fits:** Use it when you plan the cutover steps in the design document for an EWP, the plan that answers an EWR, and again before launch; see [Validation and Launch Readiness](../00-delivery-workflow/validation-and-launch-readiness.md).
 
 ## Why this matters
 
@@ -15,19 +27,19 @@ Scenario: a team decides to rewrite a ten-year-old order system from scratch. Th
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-DES-100 | Must | A modernization design states the chosen strategy (rehost, replatform, refactor, re-architect, replace, retire), the alternatives considered, the business driver and the deadline or trigger that sets the pace | Design review gate; migration proposal |
-| STD-DES-101 | Must | Migrations of live customer-facing systems proceed incrementally behind a seam (routing facade, feature flag, per-tenant or percentage-based traffic shift) with a defined rollback at every step | Migration proposal review; rehearsal log |
-| STD-DES-102 | Must | Every data migration has a reconciliation plan (counts, checksums, sampled semantic comparison), a mismatch threshold and a tested reversal or re-sync path before any production cutover | Reconciliation report; see STD-GOV-052 |
-| STD-DES-103 | Should | High-risk migrations run the new path in parallel (shadow or dual-run) and compare results on production traffic before the new path serves customers | Parallel-run comparison report |
-| STD-DES-104 | Must | The design defines the end state: which components and data are decommissioned, by when, and who owns the removal; the migration is not complete until that is done | Decommission tracker; STD-GOV-055 |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | A modernization design states the chosen strategy (one of the eight in the table below: retire, rehost, replatform, repurchase, refactor, re-architect, rewrite, retain), the alternatives considered, the business driver and the deadline or trigger that sets the pace | Design review gate; migration proposal |
+| Must | Migrations of live customer-facing systems proceed incrementally behind a seam (routing facade, feature flag, per-tenant or percentage-based traffic shift) with a defined rollback at every step | Migration proposal review; rehearsal log |
+| Must | Every data migration has a reconciliation plan (counts, checksums, sampled semantic comparison), a mismatch threshold and a tested reversal or re-sync path before any production cutover | Reconciliation report |
+| Should | High-risk migrations run the new path in parallel (shadow or dual-run) and compare results on production traffic before the new path serves customers | Parallel-run comparison report |
+| Must | The design defines the end state: which components and data are decommissioned, by when, and who owns the removal; the migration is not complete until that is done | Decommission tracker |
 
 Governance obligations (proposal, tiering, go and rollback criteria, decommission date) are owned by the [Migration Playbook](../06-architecture-governance/migration-playbook.md); this page defines the design patterns that satisfy them.
 
 ## Core concepts
 
-- **The 6 Rs.** Common modernization vocabulary: rehost, replatform, repurchase, refactor (or re-architect), retire, retain. Names vary between providers and consultancies; use the ideas, not the labels.
+- **The 6 Rs.** Common modernization vocabulary: rehost, replatform, repurchase, refactor (or re-architect), retire, retain. Names vary between providers and consultancies; use the ideas, not the labels. The table below uses eight strategies because it splits refactor from re-architect and adds rewrite, which the usual six do not list.
 - **Seam.** A place where you can redirect behavior without editing both sides: an API, a queue, a module boundary, a DNS or gateway route.
 - **Strangler fig.** Incrementally replace a system by routing more behavior to the new implementation until the old one can be removed.
 - **Parallel run.** Operating old and new simultaneously on the same inputs and comparing outputs.
@@ -36,7 +48,7 @@ Governance obligations (proposal, tiering, go and rollback criteria, decommissio
 - **Rollback.** The pre-agreed way back, with criteria and an owner.
 - **Data gravity.** Data is the hardest part to move; applications and data move at different speeds.
 
-## Strategy: which R
+## Strategy: which of the eight
 
 | Strategy | What changes | Effort | Benefit | Risk | Fits when |
 |----------|--------------|--------|---------|------|-----------|
@@ -108,7 +120,7 @@ Data is the long pole. Plan it before the code.
 Rules:
 
 - **Rehearse at production scale.** A 5 percent sample gives a misleading duration, as the playbook's scenario shows. Measure full copy time, replication lag at peak and rollback time.
-- **Reconcile, not trust.** Compare row counts, aggregate checksums and a sample of semantically compared records; define the acceptable mismatch rate before starting (STD-DES-102).
+- **Reconcile, not trust.** Compare row counts, aggregate checksums and a sample of semantically compared records; define the acceptable mismatch rate before starting.
 - **Know who owns the truth.** At every moment exactly one system is authoritative for each entity. Dual-authority windows are where data corruption lives.
 - **Plan for reversal.** Keep the old store writable or re-syncable until the soak ends; write the reverse replication path before cutover.
 - **Handle the nasty parts.** Time zones and encodings, null versus empty, identity sequences, large objects, soft-deleted rows, referential integrity gaps, data that the old application tolerated but the new engine rejects.
@@ -170,9 +182,9 @@ A retailer's 12-year-old order management monolith on self-managed VMs and a sel
 | Item | Value |
 |------|-------|
 | Contingency on estimates for legacy migration | At least 30 to 50 percent unless evidenced otherwise (owner: tech lead) |
-| Rehearsal | At production scale within 30 days before cutover (STD-GOV-053) |
-| Decommission | Within 90 days of cutover completion (STD-GOV-055) |
-| Consumer notice for breaking change | At least 30 days (STD-GOV-056) |
+| Rehearsal | At production scale within 30 days before cutover |
+| Decommission | Within 90 days of cutover completion |
+| Consumer notice for breaking change | At least 6 months external, 3 months internal (see API Design) |
 | Traffic ramp | 1, 10, 50, 100 percent with automated rollback is a common starting ladder |
 | Facade added latency | Target a few milliseconds; measure |
 | Database migration tool limits and supported engine pairs | Verify against current provider documentation |

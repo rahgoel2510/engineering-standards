@@ -2,7 +2,7 @@
 <!-- Edit pages/ only. handbook/ is generated: run `python tools/github_export.py`. -->
 
 ## Standard affected
-<!-- STD-<AREA>-NNN ids added, changed or retired -->
+<!-- Standards added, changed or retired: page title and statement -->
 
 ## Checklist
 - [ ] `python tools/publish.py validate` passes

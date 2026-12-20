@@ -11,6 +11,17 @@ Most metric programmes start with the data that is easy to get and end up with d
 
 > **Tenet:** No metric without a goal and a question. If you cannot say which decision a number will change, do not collect it.
 
+## In 60 seconds
+
+- **Why it matters:** A team tracked coverage because the tool offered it. The number rose, defects did not fall, and nobody knew what it was for.
+- **What you do:**
+    1. Write the goal in one line: purpose, issue, object, viewpoint, context.
+    2. List 3 to 5 questions, including one about quality or risk.
+    3. Choose the fewest metrics that answer them, each with a pair.
+    4. Take an 8 to 12 week baseline before setting any target.
+    5. Write a decision rule and a review date.
+- **Start with:** [DORA Metrics Explained](dora-metrics-explained.md), for ready-made delivery metrics to choose from.
+
 ## Why this matters
 
 A team adds a "code coverage" dashboard because the tool offers one. Coverage rises to 85 percent, escaped defects do not fall, and nobody can say what decision the number was supposed to drive. Another team is asked to "improve quality" and tracks 14 metrics. Each month the review argues about which of the 14 moved and why.
@@ -19,11 +30,11 @@ GQM fixes both. The goal tells you why you are measuring. The questions turn a v
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MET-079 | Must | Every new scorecard metric and every metric in a team or improvement proposal names its goal and the question it answers, using the GQM template on this page | Metric registry entry; proposal review |
-| STD-MET-080 | Should | Each goal records a decision rule: what we will do if the metric moves one way or the other, and a review date at which the metric is kept, changed or retired | Metric registry; WBR action log |
-| STD-MET-081 | Should | Goals are stated in terms of the team's outcomes (customers, reliability, flow, health), not in terms of a measure's own value | Proposal review; Bar Raiser check |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every new scorecard metric and every metric in a team or improvement proposal names its goal and the question it answers, using the GQM template on this page | Metric registry entry; proposal review |
+| Should | Each goal records a decision rule: what we will do if the metric moves one way or the other, and a review date at which the metric is kept, changed or retired | Metric registry; WBR action log |
+| Should | Goals are stated in terms of the team's outcomes (customers, reliability, flow, health), not in terms of a measure's own value | Proposal review; Bar Raiser check |
 
 ## How it works
 
@@ -61,7 +72,7 @@ Combined: "Improve the time for a fix to reach production, for the checkout deli
 ### Step by step
 
 1. **Name the stakeholder and the problem.** Who is asking, and what is hurting? Write one sentence. "On-call keeps getting paged for the same alert" is a problem. "We need more metrics" is not.
-2. **Write the goal** with the five-part template. Keep it about an outcome, not a number. Avoid a target in the goal; targets come after you have a baseline (STD-MET-037).
+2. **Write the goal** with the five-part template. Keep it about an outcome, not a number. Avoid a target in the goal; targets come after you have a baseline.
 3. **List 3 to 5 questions.** Ask what you would need to know to say whether the goal is met, and what would explain why not. Include a quality or risk question so you do not gain speed blindly.
 4. **Choose metrics for each question.** Prefer measures already computed from systems of record. For each, record the formula, the data source, the owner and a pair metric. Use [Metric Definitions](metric-definitions.md) if one exists.
 5. **Check the metric against three tests.**

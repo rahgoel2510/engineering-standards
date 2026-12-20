@@ -7,19 +7,30 @@ A metric is only useful if two people computing it get the same number. This pag
 
 > **Tenet:** Define it once, compute it by machine, and publish the pitfalls. A metric with an ambiguous definition is an argument waiting to happen.
 
+## In 60 seconds
+
+- **Why it matters:** Two teams both report "lead time" but count from different starts. Leadership wrongly decides one team is three times slower.
+- **What you do:**
+    1. Look up your metric here before you compute or quote it.
+    2. Compute it by automated job from a system of record, never by hand.
+    3. Report medians and the 90th percentile for durations, not means.
+    4. Log any definition change, restate history and tell the weekly review.
+    5. Map each service to exactly one team.
+- **Start with:** [Team Scorecard](team-scorecard.md), to see where these metrics are shown.
+
 ## Why this matters
 
 Two teams both report "lead time". One measures from first commit to production, the other from ticket creation to release. Leadership compares them and concludes one team is three times slower. The teams are equal; the definitions differ. The remedy is precise, shared definitions with a data source for each and a visible list of what the metric does not tell you.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MET-040 | Must | Every scorecard metric has an entry on this page with formula, source, frequency, owner and pitfalls | Doc review; scorecard lint |
-| STD-MET-041 | Must | Metrics are computed by automated jobs from systems of record, not hand-entered | Pipeline definition |
-| STD-MET-042 | Must | Definition changes are versioned, announced and back-filled | Change log below |
-| STD-MET-043 | Should | Each metric has a named owner (TBD until assigned) who answers data-quality questions within 2 business days | Owner field |
-| STD-MET-044 | Must | Service-to-team mapping comes from one catalog (for example a tag `team` and `service`) | Tag policy; catalog check |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every scorecard metric has an entry on this page with formula, source, frequency, owner and pitfalls | Doc review; scorecard lint |
+| Must | Metrics are computed by automated jobs from systems of record, not hand-entered | Pipeline definition |
+| Must | Definition changes are versioned, announced and back-filled | Change log below |
+| Should | Each metric has a named owner (TBD until assigned) who answers data-quality questions within 2 business days | Owner field |
+| Must | Service-to-team mapping comes from one catalog (for example a tag `team` and `service`) | Tag policy; catalog check |
 
 ## How it works
 
@@ -35,7 +46,7 @@ Two teams both report "lead time". One measures from first commit to production,
 | Metric | Formula | Numerator / denominator | Source | Frequency | Owner |
 |--------|---------|-------------------------|--------|-----------|-------|
 | Deployment frequency | Production deployments per service per week | Count of successful prod deployments / weeks in period | CI/CD (CodePipeline, GitHub Actions deploy events) | Daily, rolled weekly | TBD |
-| Lead time for changes | Median time from first commit of a change to running in production | Sum over changes of (deploy time minus first commit time), median | Git plus CI/CD deploy events | Daily | TBD |
+| Lead time for changes | Median time from first commit of a change to running in production (the DORA definition; this page owns it, other pages link here) | Sum over changes of (deploy time minus first commit time), median | Git plus CI/CD deploy events | Daily | TBD |
 | Change failure rate | Share of deployments causing a degradation needing remediation | Deployments linked to rollback, hotfix, or incident / total deployments | CI/CD plus incident tool | Weekly | TBD |
 | Time to restore service | Median time from impact start to service restored | Sum of (restored minus started) over incidents / incident count | PagerDuty, incident records | Per incident, rolled weekly | TBD |
 | Rework rate | Share of deployments that are unplanned fixes | Unplanned fix deployments / total deployments | CI/CD with change labels | Weekly | TBD |
@@ -96,9 +107,9 @@ project = ORD AND status in ("In Progress", "In Review")
 | Error budget burn | Budget consumed in the window | (1 minus SLI) / (1 minus SLO) | CloudWatch | Continuous | TBD |
 | Sev1 and Sev2 count | Incidents by severity | Count of incidents in period | PagerDuty | Weekly | TBD |
 | Incident minutes | Total customer-impact minutes | Sum of impact duration | PagerDuty, incident records | Weekly | TBD |
-| Pages per on-call shift | Pages received per primary shift (week) | Pages to the primary / shifts | PagerDuty | Weekly | TBD |
+| Pages per on-call shift | Pages received by the primary during one week-long on-call shift (definition owned by [On-Call and Incident Response](../01-engineering-practices/on-call-and-incident-response.md)) | Pages to the primary / shifts | PagerDuty | Weekly | TBD |
 | Out-of-hours pages | Pages between 20:00 and 08:00 local or on weekends | Count / shifts | PagerDuty | Weekly | TBD |
-| Actionable-page percent | Pages needing human action | Actionable pages / total pages (from responder tag) | PagerDuty | Weekly | TBD |
+| Actionable-page percent | Pages needing human action (target owned by [Observability and SLOs](../01-engineering-practices/observability-and-slos.md): at least 70 percent) | Actionable pages / total pages (from responder tag) | PagerDuty | Weekly | TBD |
 | Toil hours | Hours on manual, repetitive operational work | Sum of time-tagged toil tickets | Jira labels, survey | Monthly | TBD |
 
 Pitfalls: availability computed from health checks misses partial failures; use request-level SLIs. Page counts depend on alert hygiene, so a drop may mean broken alerts; pair with actionable percent and incident count. Merge duplicate pages from one incident when counting load.
@@ -202,7 +213,7 @@ Pitfalls: cost allocation tags take up to 24 hours to appear and must be activat
 
 ## Worked example
 
-EXAMPLE: Computing lead time for the Orders team. The query joins `change_events` (first commit time from the PR) to `deployments` (production success time). A squash-merge workflow had been recording the merge time as the first commit, producing a median of 3 hours. After fixing the extraction to use the PR's first commit, median lead time becomes 29 hours. The team owner logs the change in the table above, back-fills 13 weeks, and the WBR is told that the previous values were understated. The target band comparison moves from "elite" to "high", with a note on why.
+EXAMPLE: Computing lead time for the Orders team. The query joins `change_events` (first commit time from the PR) to `deployments` (production success time). A squash-merge workflow had been recording the merge time as the first commit, producing a median of 3 hours. After fixing the extraction to use the PR's first commit, median lead time becomes 29 hours. The team owner logs the change in the table above, back-fills 13 weeks, and the WBR is told that the previous values were understated. The comparison with the team's own baseline is restated, with a note on why (performance bands such as "elite" or "high" are not used as targets; see [DORA Metrics Explained](dora-metrics-explained.md)).
 
 ## Review questions a Bar Raiser will ask
 

@@ -9,6 +9,17 @@ DORA is the research programme behind the "four keys" that most engineering orga
 
 > **Tenet:** DORA metrics describe how well a delivery system works. They are a mirror for the team, not a league table for the organisation. Read speed and stability together or not at all.
 
+## In 60 seconds
+
+- **Why it matters:** Two teams count deployments differently. One looks seven times better, and nobody learns anything true.
+- **What you do:**
+    1. Count only successful production deployments, per service.
+    2. Measure lead time from first commit to production; report median and the 90th percentile.
+    3. Link every incident to the change that caused it.
+    4. Show the four keys as two pairs: speed beside stability.
+    5. Compare a team with its own trend, never with another team.
+- **Start with:** [Metric Definitions](metric-definitions.md), for the exact formulas behind each key.
+
 ## Why this matters
 
 A manager asks two teams for their "deployment frequency". Team A answers 40 a week because it counts every pipeline run, including re-runs and deploys to test environments. Team B answers 6 a week because it counts only production releases of its one service. The manager concludes that Team A is seven times better. It is not. Team A has no real definition and Team B has a good one.
@@ -17,12 +28,12 @@ DORA metrics are only useful when everyone counts the same way. They are also ea
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MET-070 | Must | Teams compute deployment frequency, lead time for changes, change failure rate and time to restore using the definitions on this page and in [Metric Definitions](metric-definitions.md), from systems of record | Scorecard generator; metric registry |
-| STD-MET-071 | Must | The four keys are always shown as two pairs: throughput (deployment frequency with lead time) beside stability (change failure rate with time to restore). No key is reported or targeted alone | Scorecard template; WBR review |
-| STD-MET-072 | Must | Every production deployment carries a service name, a commit SHA and a change identifier so a failure can be traced back to the change that caused it | Deploy pipeline template; deployment event schema check |
-| STD-MET-073 | Should | Performance bands are used only as a conversation starter and are checked against the current DORA report before they appear in any slide or target | WBR review; doc review |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Teams compute deployment frequency, lead time for changes, change failure rate and time to restore using the definitions on this page and in [Metric Definitions](metric-definitions.md), from systems of record | Scorecard generator; metric registry |
+| Must | The four keys are always shown as two pairs: throughput (deployment frequency with lead time) beside stability (change failure rate with time to restore). No key is reported or targeted alone | Scorecard template; WBR review |
+| Must | Every production deployment carries a service name, a commit SHA and a change identifier so a failure can be traced back to the change that caused it | Deploy pipeline template; deployment event schema check |
+| Should | Performance bands are used only as a conversation starter and are checked against the current DORA report before they appear in any slide or target | WBR review; doc review |
 
 ## How it works
 
@@ -160,7 +171,7 @@ DORA reports have grouped teams into performance levels (historically labelled e
 - Verify against the current DORA report before you put any band label or threshold in a slide, a target or a performance conversation. We do not copy benchmark numbers into this handbook.
 - Your own trend over 8 to 12 weeks tells you more than a band. A team that moves from a weekly to a daily release rhythm with a stable failure rate has improved, whatever band it is in.
 
-If you need illustrative targets for a first conversation, use "illustrative, set your own" values agreed with the team after you have a baseline, as [Team Scorecard](team-scorecard.md) requires (STD-MET-037).
+If you need illustrative targets for a first conversation, use "illustrative, set your own" values agreed with the team after you have a baseline, as [Team Scorecard](team-scorecard.md) requires.
 
 ### How the four keys feed the Team Scorecard
 
@@ -186,7 +197,7 @@ On the scorecard the delivery section shows the four keys, plus rework, each wit
 2. Emit it from the deploy job in GitHub Actions or Azure Pipelines, or from your GitOps controller, into one store (for example a table queried by Athena or a warehouse).
 3. Join to Git data on `commit_sha` to get first commit time and PR number.
 4. Join to the incident tool on `change_id` to get failures and recovery times.
-5. Run one scheduled job that produces the scorecard rows. Review the definitions when the job changes, and log the change as [Metric Definitions](metric-definitions.md) requires (STD-MET-042).
+5. Run one scheduled job that produces the scorecard rows. Review the definitions when the job changes, and log the change as [Metric Definitions](metric-definitions.md) requires.
 
 ## Trade-offs and decisions
 
@@ -208,7 +219,7 @@ On the scorecard the delivery section shows the four keys, plus rework, each wit
 
 > **Anti-pattern:** Treating the DORA band as a grade. Bands come from a survey population, and they change between reports.
 
-> **Anti-pattern:** Using individual commit counts or per-person deployment counts as a DORA proxy. DORA measures a delivery system, and per-person cuts are prohibited by STD-MET-031.
+> **Anti-pattern:** Using individual commit counts or per-person deployment counts as a DORA proxy. DORA measures a delivery system, and per-person cuts are prohibited by our team scorecard standard.
 
 ## Worked example
 

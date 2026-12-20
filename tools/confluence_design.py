@@ -56,7 +56,7 @@ CALLOUTS = {  # keyword -> (macro, title)
     "anti-pattern": ("warning", "Anti-pattern"), "antipattern": ("warning", "Anti-pattern"),
     "risk": ("warning", "Risk"),
 }
-STD_ROW = re.compile(r"^\|\s*(STD-[A-Z]+-\d+)\s*\|\s*(Must|Should|May)\s*\|", re.M)
+STD_ROW = re.compile(r"^\|\s*(STD-[A-Z]+-\d+\s*\|\s*)?(Must|Should|May)\s*\|", re.M)
 
 
 # --------------------------------------------------------------------------- primitives

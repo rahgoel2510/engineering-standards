@@ -11,11 +11,15 @@ All company facts are placeholders. The number of workloads, the dates, the budg
 
 > **Tenet:** A migration is not done until Azure is switched off for that workload. Moving is the easy half. Finishing is the hard half.
 
-## In one minute
+## In 60 seconds
 
-- The move is a one-way door programme. We decide carefully, in writing, and we review early.
-- AWS accounts, landing zone and guardrails come first. No workload moves into a bare account.
-- Every workload moves in a wave. Each wave has entry and exit checks, a rollback plan and a decommission date.
+- **Why it matters:** Large moves usually stall at about 60 percent. Two clouds then run side by side, with two bills and nobody owning the end date.
+- **What you do:**
+    1. Give every workload a disposition and a wave before anyone codes.
+    2. Build the AWS landing zone and guardrails first.
+    3. Move in waves with entry checks, exit checks and a rollback plan.
+    4. Count a workload done only when Azure is switched off for it.
+- **Start with:** [Migration Strategy and Waves](migration-strategy-and-waves.md) - it decides what moves and when.
 
 ## Why this matters
 
@@ -127,7 +131,7 @@ These are intentionally blank. The programme office owns this table and keeps it
 
 ## Standards in this section
 
-Standard IDs in this section use the prefix STD-MIG. Each page lists its own table. Levels follow the handbook: Must is required, Should needs a reason to skip, May is optional. Where a Must here repeats a rule from another page, the other page owns the rule and this page only links to it.
+Each page lists its own rules. Levels follow the handbook: Must is required, Should needs a reason to skip, May is optional. Where a Must here repeats a rule from another page, the other page owns the rule and this page only links to it.
 
 ## Anti-patterns
 

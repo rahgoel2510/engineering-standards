@@ -9,6 +9,19 @@ A file upload pipeline accepts files of unpredictable size and trustworthiness f
 
 > **Tenet:** Application servers never carry file bytes, and no uploaded file is trusted or served until it has been scanned and validated.
 
+## In 60 seconds
+
+- **Design question it answers:** How do we accept large, untrusted files safely without slowing the application servers?
+- **Why it matters:** Proxying file bytes through servers ties capacity to file size. Serving an unscanned file also puts every other user at risk.
+- **What you do:**
+    1. Let clients upload straight to object storage with short-lived pre-signed URLs.
+    2. Use multipart upload above about 100 MB so an interrupted upload can resume.
+    3. Keep unscanned files in a staging area; serve nothing before a clean scan verdict.
+    4. Process files asynchronously with queues, retries and idempotent steps.
+    5. Never use the client's filename or file type as trusted input.
+- **Start with:** [Security Engineering](../01-engineering-practices/security-engineering.md), for the scanning and hardening rules behind the trust zones.
+- **Where it fits:** Use it as a benchmark while writing the design document for an EWP, the plan that answers an EWR; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Problem and customer
 
 Press release: Today we launched Uploads, which lets customers send documents, photos and videos up to 5 GB from any device, even on a flaky mobile connection. An interrupted upload resumes where it stopped, a file is checked for malware before anyone can open it, and thumbnails or previews are ready within seconds for images and minutes for video. Teams integrating Uploads write about ten lines of code instead of building storage, scanning and processing themselves.
@@ -25,7 +38,7 @@ Non-functional:
 
 | Attribute | Target |
 |---|---|
-| Max object size | 5 GB (S3 single PUT limit is 5 GB; multipart up to 5 TB) |
+| Max object size | 5 GB per upload. S3 allows a single PUT up to 5 GB and multipart objects far larger, but this system uses multipart above about 100 MB so uploads can resume (verify limits against current AWS documentation) |
 | Upload success on retry | Resume without restarting from byte 0 |
 | Durability | 11 nines of object durability; no accepted upload lost |
 | Scan latency | p99 < 30 s for files under 100 MB |
@@ -41,7 +54,7 @@ Non-functional:
 - Ingress bandwidth: 63.5 TB/day = 63.5 x 10^12 / 86,400 = about 735 MB/s average, 7 GB/s peak. Clients write to S3 directly, so none of this touches our compute; if proxied through app servers it would need roughly 60-80 instances just to carry bytes.
 - Storage: 63.5 TB/day x 365 = 23 PB/year raw before derivatives and lifecycle (+30% for derivatives). Lifecycle policy moves objects to Infrequent Access after 30 days and Glacier after 180 days, cutting storage cost by 40-70% for cold data.
 - Processing: 5M scans/day = 58/s; if an average scan takes 2 s of CPU, concurrency needed = 58 x 2 = 116 workers average, 1,160 at peak without queueing; buffering through a queue lets us run about 300 workers and absorb bursts within a few minutes.
-- Multipart: a 200 MB video in 16 MB parts = 13 parts; 5 GB = 313 parts (S3 limit 10,000 parts, min 5 MB per part except the last).
+- Multipart: a 200 MB video in 16 MB parts = 13 parts; 5 GB (5,120 MiB) = 320 parts of 16 MiB (S3 limit 10,000 parts; part size 5 MiB to 5 GiB, the last part may be smaller).
 
 ## API design
 
@@ -90,7 +103,7 @@ band: 3. Client GET status / download via CloudFront signed URL or cookie (clean
 
 Pre-signed URLs let the client write to S3 under our authority without holding AWS credentials. Rules:
 - Expiry short (15 min for initiation; part URLs issued on demand), bound to exact key, method, content type and `content-length-range`.
-- Single PUT up to about 100 MB (below that, one request is simpler and fast enough); multipart above. Part size 8-16 MB balances request count and retry cost; use at least 5 MB, and increase part size so a 5 GB file stays well under 10,000 parts.
+- Single PUT up to about 100 MB by our choice (below that, one request is simpler and fast enough; S3 itself allows a single PUT up to 5 GB, verify against current AWS documentation); multipart above, which is how the 5 GB requirement is met. Part size 8-16 MB balances request count and retry cost; use at least 5 MB, and increase part size so a 5 GB file stays well under 10,000 parts.
 - Resume: the client lists uploaded parts (our API wraps `ListParts`) and sends only missing ones. Parallelism 4-8 parts for throughput; each part retried independently with exponential backoff.
 - Integrity: client sends SHA-256 (S3 checksum headers); server verifies on completion.
 - Cleanup: an S3 lifecycle rule aborts incomplete multipart uploads after 1 day (`AbortIncompleteMultipartUpload`). Without it, orphaned parts accrue silent cost forever.

@@ -5,7 +5,18 @@ status: draft
 owner: TBD
 ---
 
-This section holds the day-to-day practices that decide whether a team ships safely and keeps shipping. Each page states a small set of standards with IDs, explains the mechanism behind them, and names how compliance is verified. The standards are deliberately mechanism-first: a practice that depends on people remembering to do it will fail on the worst day, so each page pushes the practice into a pipeline, a gate, an alarm or a review.
+This section holds the day-to-day practices that decide whether a team ships safely and keeps shipping. Each page states a small set of rules, explains the mechanism behind them, and names how compliance is verified. The standards are deliberately mechanism-first: a practice that depends on people remembering to do it will fail on the worst day, so each page pushes the practice into a pipeline, a gate, an alarm or a review.
+
+## In 60 seconds
+
+- **Why it matters:** Teams that skip these practices ship slower and break more. Customers feel every outage that a pipeline, gate or alarm would have caught.
+- **What you do:**
+    1. Start here if you build or run a service, new or senior.
+    2. Read the three pages below in order, one sitting each.
+    3. Check each page's "The standard" table for what you must do.
+    4. Use the review questions to test your own team before a review.
+- **Reading order:** [Code Quality and Review](code-quality-and-review.md), then [Testing Strategy](testing-strategy.md), then [CI/CD and Deployment Safety](ci-cd-and-deployment-safety.md).
+- **Start with:** [Code Quality and Review](code-quality-and-review.md), because every change begins with a pull request.
 
 ## How the pages fit together
 

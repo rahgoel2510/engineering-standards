@@ -7,6 +7,17 @@ Most engineering decisions are cheap to reverse and should be made quickly by th
 
 > **Tenet:** Decide reversible things fast and irreversible things carefully. The cost of being wrong, not the size of the change, sets the depth of review.
 
+## In 60 seconds
+
+- **Why it matters:** One process for every choice fails both ways. Heavy review slows easy choices, and light review lets a hard-to-undo choice slip through.
+- **What you do:**
+    1. Write the door type and a reversal cost estimate in your document header.
+    2. Count engineer-weeks, including work other teams must do.
+    3. Decide two-way doors yourself within 2 business days.
+    4. Send one-way doors to the Architecture Committee (ARC) as R1, with a revisit trigger.
+    5. After the decision, commit fully and record any dissent in the ADR.
+- **Start with:** [Design Review Process](design-review-process.md), to see what happens after you classify.
+
 ## Why this matters
 
 A team picks a proprietary managed database because it demos well and ships in a week. Eighteen months later the data model, the query layer, the backup tooling and three downstream teams all depend on its semantics. Leaving would take roughly two quarters of a 12-person effort. Nobody classified the decision as a one-way door, so it was approved in a hallway conversation.
@@ -17,15 +28,15 @@ Classification is the mechanism that prevents both. It is a short, explicit step
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-GOV-001 | Must | Every design document and ADR states a door classification (one-way, two-way, or two-way with a one-way component) in its header, with the author's reversibility cost estimate. | Design-review gate checks the header field; the ADR template has a required field |
-| STD-GOV-002 | Must | Any decision touching a one-way criterion in the rubric below is reviewed by the Architecture Committee (ARC) as Tier 1. | ARC intake checklist; reviewer rejects unclassified submissions |
-| STD-GOV-003 | Must | Reversibility cost is estimated in engineer-weeks and calendar time, and includes data migration and dependent-team work, not only the owning team's work. | Bar Raiser rubric score on "evolvability" requires the estimate |
-| STD-GOV-004 | Should | Two-way door decisions are made by the owning team lead within 2 business days of the question being raised, with the reasoning captured in the design doc or a lightweight ADR. | Quarterly sample of ADR log; decision-latency dashboard |
-| STD-GOV-005 | Should | A decision classified as two-way is reclassified as one-way if its reversal cost estimate exceeds 8 engineer-weeks or requires coordinated change in more than two other teams. | Reviewer challenge at design review; ARC retrospective |
-| STD-GOV-006 | Must | Once a decision is made, all participants commit to it in public, including those who disagreed, and record dissent in the ADR. | ADR "Dissent recorded" field; Bar Raiser checks during review |
-| STD-GOV-007 | Should | One-way door decisions carry a defined "revisit trigger" (a metric, date or event) so the decision is re-examined on evidence, not on preference. | ADR template field; quarterly ADR sweep |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every design document and ADR states a door classification (one-way, two-way, or two-way with a one-way component) in its header, with the author's reversibility cost estimate. | Design-review gate checks the header field; the ADR template has a required field |
+| Must | Any decision touching a one-way criterion in the rubric below is reviewed by the Architecture Committee (ARC) as R1 (review level 1, defined in [Design Review Process](design-review-process.md); not a service tier). | ARC intake checklist; reviewer rejects unclassified submissions |
+| Must | Reversibility cost is estimated in engineer-weeks and calendar time, and includes data migration and dependent-team work, not only the owning team's work. | Bar Raiser rubric score on "evolvability" requires the estimate |
+| Should | Two-way door decisions are made by the owning team lead within 2 business days of the question being raised, with the reasoning captured in the design doc or a lightweight ADR. | Quarterly sample of ADR log; decision-latency dashboard |
+| Should | A decision classified as two-way is reclassified as one-way if its reversal cost estimate exceeds 8 engineer-weeks or requires coordinated change in more than two other teams. | Reviewer challenge at design review; ARC retrospective |
+| Must | Once a decision is made, all participants commit to it in public, including those who disagreed, and record dissent in the ADR. | ADR "Dissent recorded" field; Bar Raiser checks during review |
+| Should | One-way door decisions carry a defined "revisit trigger" (a metric, date or event) so the decision is re-examined on evidence, not on preference. | ADR template field; quarterly ADR sweep |
 
 ## How it works
 
@@ -39,7 +50,7 @@ Most real decisions are mixed. Choosing a message broker is a two-way door at th
 
 ### Classification rubric
 
-Score each criterion. Any single "one-way" answer in the first five rows makes the whole decision a one-way door (Tier 1). Two or more "leaning" answers escalate it to Tier 2.
+Score each criterion. Any single "one-way" answer in the first five rows makes the whole decision a one-way door (R1). Two or more "leaning" answers escalate it to R2.
 
 | Criterion | Two-way | Leaning one-way | One-way |
 |-----------|---------|-----------------|---------|
@@ -92,7 +103,7 @@ Reversal cost = Engineering work
               + Opportunity cost (what the team does not build)
 ```
 
-Record the result as a range, for example "6 to 10 engineer-weeks, 3 months elapsed, TBD dual-run cost". Ranges are honest; point estimates invite false confidence. If the range straddles the 8-engineer-week threshold in STD-GOV-005, classify as one-way.
+Record the result as a range, for example "6 to 10 engineer-weeks, 3 months elapsed, TBD dual-run cost". Ranges are honest; point estimates invite false confidence. If the range straddles the 8-engineer-week threshold stated in the reclassification rule on this page, classify as one-way.
 
 ### Disagree and commit
 
@@ -140,7 +151,7 @@ Disagree and commit does not apply when a Bar Raiser or security reviewer identi
 | Blast radius | 4 consumer teams: one-way |
 | Lock-in | Uses vendor-specific transactions: leaning |
 
-**Outcome:** One-way door, Tier 1. The author adds an event stream so a second store can be hydrated, stores the partition-key rationale with a hot-key load test (the largest customer is 9 percent of traffic and would overload a single partition), and picks a composite key. The ARC approves with one dissent, recorded: a reviewer preferred a relational store. The revisit trigger is "write throttling above 1 percent of requests for 7 days, or storage above 10 TB".
+**Outcome:** One-way door, R1. The author adds an event stream so a second store can be hydrated, stores the partition-key rationale with a hot-key load test (the largest customer is 9 percent of traffic and would overload a single partition), and picks a composite key. The ARC approves with one dissent, recorded: a reviewer preferred a relational store. The revisit trigger is "write throttling above 1 percent of requests for 7 days, or storage above 10 TB".
 
 In the same review, the choice of serialization library for the consumer SDK is classified two-way and delegated to the team lead without ARC time.
 

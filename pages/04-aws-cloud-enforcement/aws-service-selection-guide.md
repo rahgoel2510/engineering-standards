@@ -9,24 +9,36 @@ AWS offers several services for every job. Teams that choose by familiarity or h
 
 > **Tenet:** Choose boring, managed, and the least operational burden that meets the requirement. Spend innovation budget on the product, not on running databases.
 
+## In 60 seconds
+
+- **Why it matters:** A team chose Kafka for 50 messages per second and now runs brokers that a queue service would handle for a few dollars with no operations.
+- **What you do:**
+    1. Name your compute, data store, messaging and edge services in the design document.
+    2. Use the default for the category; write a rationale to deviate.
+    3. Pick the most managed option: serverless, then containers, then instances.
+    4. Default relational data to Aurora or RDS; use DynamoDB for known key-based access.
+    5. Write an architecture decision record (ADR) and review for one-way-door choices.
+- **Where it fits:** Apply it at EWP design, when you choose services; it applies now to new AWS work, and migrated workloads pick their AWS targets with this guide before build (see [Azure to AWS Migration](../11-azure-to-aws-migration/_index.md)).
+- **Start with:** [ADR Template](../09-templates/adr-template.md): record one-way-door choices in this format.
+
 ## Why this matters
 
 A team picks MSK for a workload that publishes 50 messages per second because "Kafka scales". They now operate broker upgrades, partition rebalancing, ACLs and a three-broker minimum bill of several thousand dollars a month, to do what SQS plus SNS would do for a few dollars with no operations. Another team picks DynamoDB for a reporting workload needing ad hoc joins and spends a year building secondary indexes and exports to answer questions a relational database answers in a query. Both teams made reasonable local choices and expensive global ones. Defaults capture the experience of the platform so each team does not rediscover it.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AWS-111 | Must | Design documents state the chosen service for compute, data store, messaging and edge, citing this guide's default or giving the rationale for deviation. | Design review checklist (see [Design Review Process](../06-architecture-governance/design-review-process.md)) |
-| STD-AWS-112 | Must | Choose the most managed option that meets requirements (serverless before containers before instances); self-managed software on EC2 needs a documented reason. | Config inventory report of EC2 hosting databases, queues or caches; architecture review |
-| STD-AWS-113 | Must | Only services on the Approved Services list (TBD, maintained by the platform team) are enabled in Prod OUs; others sit in Sandbox until reviewed. | SCP allow-list per OU where adopted, or Service Catalog; quarterly service usage report from Cost Explorer |
-| STD-AWS-114 | Must | Relational data defaults to Aurora (PostgreSQL-compatible) or RDS; DynamoDB is chosen when access patterns are known, key-based and need single-digit-millisecond latency at scale. | Design review; Config rules on engine and Multi-AZ |
-| STD-AWS-115 | Must | Every production data store runs Multi-AZ with automated backups per the baselines in [Security and Network Baselines](security-and-network-baselines.md). | Config `rds-multi-az-support`, `dynamodb-pitr-enabled`; Security Hub RDS.5 |
-| STD-AWS-116 | Should | Prefer Graviton (arm64) instance families and Fargate or Lambda on arm64 for new workloads unless a dependency blocks it. | Compute Optimizer and cost report; CI build matrix |
-| STD-AWS-117 | Must | One-way-door choices (primary data store, messaging backbone, container orchestrator, identity model) receive a design review and an ADR. | ADR log entry linked in the design document; see [ADR Log](../06-architecture-governance/adr-log.md) |
-| STD-AWS-118 | Should | Event buses and queues have a documented schema and versioning approach; messaging choices state delivery semantics (at-least-once vs exactly-once) and ordering needs. | Design review; schema registry or EventBridge schema discovery |
-| STD-AWS-119 | Must | Public HTTP APIs use API Gateway or an ALB with WAF; direct instance exposure is not allowed. | Config and Security Hub controls from the network baseline |
-| STD-AWS-120 | Should | Re-evaluate service choices at each Well-Architected Review; if scale or access patterns changed by 10x, revisit. | WAR record; see [Well-Architected Reviews](well-architected-reviews.md) |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Design documents state the chosen service for compute, data store, messaging and edge, citing this guide's default or giving the rationale for deviation. | Design review checklist (see [Design Review Process](../06-architecture-governance/design-review-process.md)) |
+| Must | Choose the most managed option that meets requirements (serverless before containers before instances); self-managed software on EC2 needs a documented reason. | Config inventory report of EC2 hosting databases, queues or caches; architecture review |
+| Must | Only services on the Approved Services list (TBD, maintained by the platform team) are enabled in Prod OUs; others sit in Sandbox until reviewed. | SCP allow-list per OU where adopted, or Service Catalog; quarterly service usage report from Cost Explorer |
+| Must | Relational data defaults to Aurora (PostgreSQL-compatible) or RDS; DynamoDB is chosen when access patterns are known, key-based and need single-digit-millisecond latency at scale. | Design review; Config rules on engine and Multi-AZ |
+| Must | Every production data store runs Multi-AZ with automated backups per the baselines in [Security and Network Baselines](security-and-network-baselines.md). | Config `rds-multi-az-support`, `dynamodb-pitr-enabled`; Security Hub RDS.5 |
+| Should | Prefer Graviton (arm64) instance families and Fargate or Lambda on arm64 for new workloads unless a dependency blocks it. | Compute Optimizer and cost report; CI build matrix |
+| Must | One-way-door choices (primary data store, messaging backbone, container orchestrator, identity model) receive a design review and an ADR. | ADR log entry linked in the design document; see [ADR Log](../06-architecture-governance/adr-log.md) |
+| Should | Event buses and queues have a documented schema and versioning approach; messaging choices state delivery semantics (at-least-once vs exactly-once) and ordering needs. | Design review; schema registry or EventBridge schema discovery |
+| Must | Public HTTP APIs use API Gateway or an ALB with WAF; direct instance exposure is not allowed. | Config and Security Hub controls from the network baseline |
+| Should | Re-evaluate service choices at each Well-Architected Review; if scale or access patterns changed by 10x, revisit. | WAR record; see [Well-Architected Reviews](well-architected-reviews.md) |
 
 ## How it works
 
@@ -61,7 +73,7 @@ Numbers to remember: Lambda max 15 minutes, 10 GB memory, 10 GB container image,
 | ElastiCache (Redis OSS, Valkey) / MemoryDB | Caching, rate limiting, leaderboards, sub-ms reads; MemoryDB when Redis is the durable store | As the system of record (ElastiCache) | Default cache | Cache invalidation and stampede design required, see [Caching](../03-scaling-and-reliability/caching.md) |
 | OpenSearch Service | Full-text search, log analytics, vector search | Primary transactional store; low-volume simple lookups | Search and log analytics | Needs shard sizing and index lifecycle; three-node minimum for HA |
 | Redshift / Athena | Analytics warehouse and query-in-place on S3 | OLTP | Analytics | Athena for ad hoc and infrequent; Redshift for steady BI |
-| Timestream, Neptune, Keyspaces, DocumentDB | Specific time-series, graph, Cassandra or Mongo compatibility needs | Anything a default covers | By exception | One-way door; ADR required |
+| Timestream for InfluxDB, Neptune, Keyspaces, DocumentDB | Specific time-series, graph, Cassandra or Mongo compatibility needs. Timestream for LiveAnalytics has been closed to new customers since 20 June 2025; use Timestream for InfluxDB for new time-series work (verify against current AWS documentation) | Anything a default covers | By exception | One-way door; ADR required |
 
 Data store choices are among the hardest to reverse; follow [Data Storage and Modeling](../02-system-design/data-storage-and-modeling.md) and write an ADR.
 

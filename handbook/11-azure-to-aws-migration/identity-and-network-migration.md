@@ -9,11 +9,16 @@ Product behaviour changes. Verify each service and feature against current AWS a
 
 > **Tenet:** Coexistence is a planned state with a start and an end. Every bridge we build between the clouds has an owner and a removal date.
 
-## In one minute
+## In 60 seconds
 
-- People sign in to AWS through IAM Identity Center, federated to the corporate identity provider. Workloads use IAM roles, not keys.
-- During coexistence, a private network link joins Azure and AWS. It is tested, monitored and temporary.
-- Traffic moves by changing DNS or routing in small steps, with a low TTL set early and a way back.
+- **Why it matters:** A call to an unplanned Azure service gets opened to the internet "for a day" and stays open. Long-lived keys leak into logs.
+- **What you do:**
+    1. Sign people in through IAM Identity Center, federated to the corporate identity provider.
+    2. Give workloads IAM roles; create no long-lived access keys.
+    3. Join the clouds only by private links or encrypted tunnels.
+    4. List every bridge in a register with an owner and a removal date.
+    5. Lower the DNS TTL (cache time) early, then shift traffic in steps.
+- **Start with:** [Application Refactoring and CI/CD Port](application-refactoring-and-cicd-port.md) - how code and pipelines change for the move.
 
 ## Why this matters
 
@@ -23,16 +28,16 @@ Or a team creates long-lived AWS access keys for a pipeline because Entra ID app
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MIG-041 | Must | Human access to AWS is through IAM Identity Center federated to the corporate identity provider, with group-based assignments. No IAM users for people. | IAM user report (expected zero for humans); [STD-AWS-006](../04-aws-cloud-enforcement/account-strategy-and-landing-zone.md) |
-| STD-MIG-042 | Must | Workloads on AWS use IAM roles with short-lived credentials. Long-lived access keys are not created for migrated workloads. | IAM credential report; Config rule on access keys |
-| STD-MIG-043 | Must | Each Entra ID group, app registration and role assignment used by a workload is listed and mapped to an AWS role or permission set, with least privilege reviewed. Permissions are not copied one to one. | Access mapping table in the design; Security review |
-| STD-MIG-044 | Must | Coexistence connectivity between Azure and AWS uses private links or encrypted tunnels only. No service is opened to the public internet to bridge the clouds. | Network review; [Security and Network Baselines](../04-aws-cloud-enforcement/security-and-network-baselines.md) checks |
-| STD-MIG-045 | Must | Address ranges for AWS networks are planned with no overlap with Azure ranges in use, before the first VPC is created. The plan is recorded. | IP address plan in the programme records |
-| STD-MIG-046 | Must | Every coexistence bridge (link, tunnel, trust or shared secret) is listed in a register with an owner and a removal date, and is removed at wave exit. | Bridge register; wave exit checklist |
-| STD-MIG-047 | Must | Traffic cutover uses a pre-agreed method (DNS, weighted routing, or load balancer change), with TTL lowered at least one TTL period before the change and a tested way back. | Cutover runbook; DNS change log |
-| STD-MIG-048 | Should | Secrets and certificates are issued fresh on AWS, not exported from Azure. | Secrets Manager and ACM records; review |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Human access to AWS is through IAM Identity Center federated to the corporate identity provider, with group-based assignments. No IAM users for people. | IAM user report (expected zero for humans); [Account Strategy and Landing Zone](../04-aws-cloud-enforcement/account-strategy-and-landing-zone.md) |
+| Must | Workloads on AWS use IAM roles with short-lived credentials. Long-lived access keys are not created for migrated workloads. | IAM credential report; Config rule on access keys |
+| Must | Each Entra ID group, app registration and role assignment used by a workload is listed and mapped to an AWS role or permission set, with least privilege reviewed. Permissions are not copied one to one. | Access mapping table in the design; Security review |
+| Must | Coexistence connectivity between Azure and AWS uses private links or encrypted tunnels only. No service is opened to the public internet to bridge the clouds. | Network review; [Security and Network Baselines](../04-aws-cloud-enforcement/security-and-network-baselines.md) checks |
+| Must | Address ranges for AWS networks are planned with no overlap with Azure ranges in use, before the first VPC is created. The plan is recorded. | IP address plan in the programme records |
+| Must | Every coexistence bridge (link, tunnel, trust or shared secret) is listed in a register with an owner and a removal date, and is removed at wave exit. | Bridge register; wave exit checklist |
+| Must | Traffic cutover uses a pre-agreed method (DNS, weighted routing, or load balancer change), with TTL lowered at least one TTL period before the change and a tested way back. | Cutover runbook; DNS change log |
+| Should | Secrets and certificates are issued fresh on AWS, not exported from Azure. | Secrets Manager and ACM records; review |
 
 ## How it works
 

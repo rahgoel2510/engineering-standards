@@ -9,21 +9,33 @@ Scaling is the ability to serve more load by adding resources without a rewrite 
 
 > **Tenet:** Scale out stateless compute freely; scale state deliberately. The hard part of scaling is never the web tier, it is the data and the hot key.
 
+## In 60 seconds
+
+- **Why it matters:** Scaling the web tier hid the real limit. One big customer hit one database partition, writes throttled, and extra web servers pushed even harder.
+- **What you do:**
+    1. Keep app tiers stateless so any instance can be replaced at any time.
+    2. Autoscale with target tracking on the metric tied to the real bottleneck.
+    3. Set minimum capacity to survive losing one Availability Zone; scale in slowly.
+    4. Document each partition key, its cardinality, expected skew and hot-key plan.
+    5. Alarm at 70 percent of every quota and capacity limit.
+- **Where it fits:** Settle partition keys and limits at EWP design, then prove them at validate with a skewed-load test.
+- **Start with:** [Caching](caching.md): fastest relief for hot reads before you shard.
+
 ## Why this matters
 
 Scenario: a retail service doubles traffic for a seasonal event. Compute autoscaled fine, but all orders for one very large customer hash to a single DynamoDB partition key and one Postgres shard. The shard hits its IOPS ceiling, writes throttle, and the stateless tier dutifully scales out to 4x capacity, which hammers the database harder. Scaling the easy tier masked the real limit. The design needed a partition key with enough cardinality, a hot-key plan, and a load test that included skew.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-SCALE-010 | Must | Application tiers are stateless: no local session state, no local disk as source of truth, instance replaceable at any time | Design review, chaos test terminating random instances |
-| STD-SCALE-011 | Must | Autoscaling uses target tracking on a utilization or concurrency metric tied to the real bottleneck, with minimum capacity that survives loss of one AZ | CloudFormation/Terraform policy check, ORR |
-| STD-SCALE-012 | Must | Scale-in is slower than scale-out; instances warming up are excluded from metrics; scale-in protection is set for long jobs | Config review, load test |
-| STD-SCALE-013 | Must | Every partitioned store documents its partition key, cardinality, expected skew and hot-key mitigation | Design review gate |
-| STD-SCALE-014 | Should | Read-heavy workloads use replicas or caches, and every read from a replica states its staleness tolerance | Design review |
-| STD-SCALE-015 | Should | Services with more than 5 percent of company revenue or very high blast radius use cell-based isolation | Architecture review |
-| STD-SCALE-016 | Must | Capacity limits (per-instance, per-shard, account quotas) are known, documented and alarmed at 70 percent | Dashboard, Service Quotas alarms |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Application tiers are stateless: no local session state, no local disk as source of truth, instance replaceable at any time | Design review, chaos test terminating random instances |
+| Must | Autoscaling uses target tracking on a utilization or concurrency metric tied to the real bottleneck, with minimum capacity that survives loss of one AZ | CloudFormation/Terraform policy check, ORR |
+| Must | Scale-in is slower than scale-out; instances warming up are excluded from metrics; scale-in protection is set for long jobs | Config review, load test |
+| Must | Every partitioned store documents its partition key, cardinality, expected skew and hot-key mitigation | Design review gate |
+| Should | Read-heavy workloads use replicas or caches, and every read from a replica states its staleness tolerance | Design review |
+| Should | Services with more than 5 percent of company revenue or very high blast radius use cell-based isolation | Architecture review |
+| Must | Capacity limits (per-instance, per-shard, account quotas) are known, documented and alarmed at 70 percent | Dashboard, Service Quotas alarms |
 
 ## Core concepts
 

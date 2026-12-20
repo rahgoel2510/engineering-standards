@@ -9,19 +9,31 @@ Compute is where your code actually runs, and the model you pick (virtual machin
 
 > **Tenet:** Run the least infrastructure that meets the numbers. Every layer you operate yourself (hypervisor, OS, orchestrator) is a layer you patch, scale, secure and get paged for.
 
+## In 60 seconds
+
+- **Why it matters:** An eight-person team ran its own Kubernetes cluster for three small services. A node upgrade caused a four-hour outage, and two engineers became full-time operators.
+- **What you do:**
+    1. Name the compute model and the workload facts that drove the choice.
+    2. Default to a managed compute service; self-run clusters need an approved exception.
+    3. Set resource limits, a scaling signal and a maximum instance count.
+    4. Measure cold-start p99 for functions on the customer path.
+    5. Re-check cost against real utilization at least once a year.
+- **Start with:** [Multi-Tenancy and Isolation](multi-tenancy-and-isolation.md), to decide how customers share the compute you picked.
+- **Where it fits:** Use it when you fill in the "Cloud target" part of the design document for an EWP, the plan that answers an EWR; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Why this matters
 
 Scenario: a team of eight adopts a self-managed Kubernetes cluster for three internal services that each peak at 20 requests per second. They spend a quarter on ingress, autoscaling, node upgrades and a service mesh. Two engineers become the de facto cluster operators, and one node-pool upgrade causes a four-hour outage. A neighbouring team runs an event-processing workload on functions, sees a bill of a few hundred dollars a month, and gets paged twice a year. A third team runs a steady 4 000 requests per second API on functions and pays several times what the same load would cost on containers, while chasing cold-start tails on the checkout path. Each team picked a model by fashion, not by workload shape.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-DES-040 | Must | Design documents state the compute model (VM, container on managed service, Kubernetes, function), the alternatives considered, and the workload facts that drove the choice (request rate, duration, statefulness, latency target) | Design review gate |
-| STD-DES-041 | Must | Workloads run on a managed compute service by default; self-managed orchestrators or hand-built VM fleets need an approved exception with a named operating team | Architecture review; cloud inventory scan |
-| STD-DES-042 | Must | Every compute workload declares resource requests and limits (CPU, memory, concurrency or max instances) and a scaling signal; unbounded scaling is not allowed | IaC policy check; load test report |
-| STD-DES-043 | Should | Functions on the synchronous customer path have a measured cold-start p99 and a stated mitigation (provisioned capacity, smaller package, or move to containers) | Load test report; design review |
-| STD-DES-044 | Should | Compute choices are re-evaluated against measured utilization and cost at least once a year, with the crossover point recorded in the design | Cost dashboard review; ADR log |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Design documents state the compute model (VM, container on managed service, Kubernetes, function), the alternatives considered, and the workload facts that drove the choice (request rate, duration, statefulness, latency target) | Design review gate |
+| Must | Workloads run on a managed compute service by default; self-managed orchestrators or hand-built VM fleets need an approved exception with a named operating team | Architecture review; cloud inventory scan |
+| Must | Every compute workload declares resource requests and limits (CPU, memory, concurrency or max instances) and a scaling signal; unbounded scaling is not allowed | IaC policy check; load test report |
+| Should | Functions on the synchronous customer path have a measured cold-start p99 and a stated mitigation (provisioned capacity, smaller package, or move to containers) | Load test report; design review |
+| Should | Compute choices are re-evaluated against measured utilization and cost at least once a year, with the crossover point recorded in the design | Cost dashboard review; ADR log |
 
 ## Core concepts
 

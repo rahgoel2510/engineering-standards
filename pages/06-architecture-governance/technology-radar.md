@@ -9,21 +9,31 @@ The Technology Radar is the Architecture Committee's shared, living opinion on w
 
 > **Tenet:** Standardize the undifferentiated, experiment on purpose. Every new technology must earn its place by paying for its operational and cognitive cost.
 
+## In 60 seconds
+
+- **Why it matters:** Unchecked tool choices pile up. On-call engineers cannot cover each other's systems, and patching one niche component waits for one person.
+- **What you do:**
+    1. Pick technologies from the Adopt or Trial rings for new production systems.
+    2. For Assess, Hold or unlisted tools, file an ADR (Architecture Decision Record) and get approval from the Architecture Committee (ARC).
+    3. Give each Trial entry an exit criterion and a time box of 2 quarters at most.
+    4. Name a steward for every entry.
+- **Start with:** [ADR Log](adr-log.md), because off-radar choices need an ADR.
+
 ## Why this matters
 
 A 300-engineer organization ends up running five message brokers, four languages for services, and three observability agents, because each choice was locally sensible. On-call engineers cannot cover each other's systems, security patching takes quarters, and a single vulnerability in a niche component sits unpatched because only one person understands it. The radar prevents this sprawl without freezing innovation, by defining how technologies enter, graduate and leave.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-GOV-040 | Must | New production systems choose technologies in the Adopt or Trial rings. Choosing Assess or Hold, or an unlisted technology, requires an ADR and ARC approval (Tier 1). | Design review gate; dependency scan against radar list |
-| STD-GOV-041 | Must | Each radar entry has a named steward, a ring, a rationale, a date of last review and a link to its ADR or evaluation. | Radar data validation; quarterly sweep |
-| STD-GOV-042 | Must | The radar is reviewed by the ARC every quarter; entries older than 12 months without review are flagged. | ARC agenda; staleness report |
-| STD-GOV-043 | Should | Trial entries carry a written exit criterion and a time box of at most 2 quarters before promotion, extension with reasons, or move to Hold. | Radar record fields |
-| STD-GOV-044 | Should | Hold entries have a migration target or a policy stating existing usage is tolerated until a named date. | Radar record; migration tracker |
-| STD-GOV-045 | Must | Any engineer may propose a radar change through the process in [How to Propose a Change](../how-to-propose-a-change.md); the ARC decides within 2 meeting cycles. | ARC register |
-| STD-GOV-046 | Should | Dependency and container inventories are compared monthly against the radar to measure drift. | Software composition analysis report (TBD) |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | New production systems choose technologies in the Adopt or Trial rings. Choosing Assess or Hold, or an unlisted technology, requires an ADR and ARC approval (R1). | Design review gate; dependency scan against radar list |
+| Must | Each radar entry has a named steward, a ring, a rationale, a date of last review and a link to its ADR or evaluation. | Radar data validation; quarterly sweep |
+| Must | The radar is reviewed by the ARC every quarter; entries older than 12 months without review are flagged. | ARC agenda; staleness report |
+| Should | Trial entries carry a written exit criterion and a time box of at most 2 quarters before promotion, extension with reasons, or move to Hold. | Radar record fields |
+| Should | Hold entries have a migration target or a policy stating existing usage is tolerated until a named date. | Radar record; migration tracker |
+| Must | Any engineer may propose a radar change through the process in [How to Propose a Change](../how-to-propose-a-change.md); the ARC decides within 2 meeting cycles. | ARC register |
+| Should | Dependency and container inventories are compared monthly against the radar to measure drift. | Software composition analysis report (TBD) |
 
 ## How it works
 

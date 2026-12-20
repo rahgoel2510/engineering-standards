@@ -9,6 +9,17 @@ The same four delivery numbers do not mean the same thing for a payments product
 
 > **Tenet:** Same definitions everywhere, different emphasis by team type. Compare a team with its own trend and with its own mission, never with a team that does different work.
 
+## In 60 seconds
+
+- **Why it matters:** Judge a platform team by a checkout team's numbers and it will deploy too often or hide its real value.
+- **What you do:**
+    1. Name your team type and your customer.
+    2. Write one goal for the half in Goal-Question-Metric form.
+    3. Pick 4 to 6 metrics for your type, covering at least three SPACE dimensions.
+    4. Keep the common core on your scorecard; types add to it.
+    5. Baseline for 8 to 12 weeks; never compare against a different type.
+- **Start with:** [Goal-Question-Metric](goal-question-metric.md), to turn your goal into questions and metrics.
+
 ## Why this matters
 
 A platform team is asked why its "deployment frequency" is lower than the checkout team's. The platform team runs the shared Kubernetes layer; each change is risky and gated, and the real question is whether its customers (other engineers) are happy and unblocked. If it is judged on the checkout team's metrics, it will deploy more often than is safe, or hide its real value. Choosing metrics to fit the work keeps the numbers honest and keeps the right conversation going.
@@ -17,11 +28,11 @@ All teams still keep the common core on the scorecard. The sets on this page are
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MET-086 | Must | Each team declares its team type and picks its 4 to 6 emphasised metrics from this page (or records a reason for a different set) at the start of each half | Scorecard header; metric registry |
-| STD-MET-087 | Must | Team-type sets add to, and never replace, the common scorecard core (delivery pairs, reliability, health) | Scorecard template check |
-| STD-MET-088 | Should | Teams do not compare their emphasised metrics against teams of a different type; cross-team views group by type | WBR template; dashboard configuration |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Each team declares its team type and picks its 4 to 6 emphasised metrics from this page (or records a reason for a different set) at the start of each half | Scorecard header; metric registry |
+| Must | Team-type sets add to, and never replace, the common scorecard core (delivery pairs, reliability, health) | Scorecard template check |
+| Should | Teams do not compare their emphasised metrics against teams of a different type; cross-team views group by type | WBR template; dashboard configuration |
 
 ## How it works
 

@@ -1,6 +1,7 @@
 ---
 title: Landing Zone and Guardrails First
 labels: migration, landing-zone, guardrails, readiness
+order: 4
 status: draft
 owner: TBD
 ---
@@ -11,11 +12,16 @@ The detailed rules are already in the AWS section. This page does not repeat the
 
 > **Tenet:** Build the ground before you move in. A workload that lands in an unprepared account becomes the next exception.
 
-## In one minute
+## In 60 seconds
 
-- No workload moves to AWS until the landing zone readiness checklist is signed.
-- The checklist links to existing standards. It adds no new technical rules.
-- Readiness is re-checked at each wave, because the zone changes as the programme learns.
+- **Why it matters:** A team that builds an account by hand skips logging and misses a public bucket. Later it must rebuild and migrate the data again.
+- **What you do:**
+    1. Create target accounts only through the account vending process.
+    2. Turn on baseline guardrails in the target OUs (account groups) before workloads arrive.
+    3. Send logs from target accounts to the audit accounts before the first deploy.
+    4. Complete and sign the readiness checklist, with evidence for each row.
+    5. Re-check readiness at the start of each wave.
+- **Start with:** [Identity and Network Migration](identity-and-network-migration.md) - the identity and Azure-link rows of the checklist.
 
 ## Why this matters
 
@@ -25,16 +31,16 @@ Building the zone first costs a few weeks once. Skipping it costs a second migra
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MIG-021 | Must | The landing zone readiness checklist on this page is completed and signed by the Platform lead and Security before the first workload data or traffic moves to AWS. | Signed checklist attached to the wave 1 plan; ARC review |
-| STD-MIG-022 | Must | All migration target accounts are created through the account vending process in [Account Strategy and Landing Zone](../04-aws-cloud-enforcement/account-strategy-and-landing-zone.md) (STD-AWS-003). No hand-made accounts. | Organization account list compared with vending records |
-| STD-MIG-023 | Must | The baseline preventive and detective guardrails are active in the target OUs before workloads arrive, as defined in [Preventive Guardrails](../04-aws-cloud-enforcement/preventive-guardrails.md) and [Detective Guardrails](../04-aws-cloud-enforcement/detective-guardrails.md). | Guardrail conformance report on the target OUs |
-| STD-MIG-024 | Must | Every migrated workload is deployed from IaC into the target account per [Infrastructure as Code](../04-aws-cloud-enforcement/infrastructure-as-code.md). Manual console changes in production are not permitted during or after migration. | Pipeline records; console write alert (STD-AWS-042) |
-| STD-MIG-025 | Must | Mandatory tags are applied to every migrated resource from the first deploy, per [Tagging and Cost Governance](../04-aws-cloud-enforcement/tagging-and-cost-governance.md). | Tag compliance report for the target accounts |
-| STD-MIG-026 | Must | Logging, audit and security tooling accounts receive data from the target accounts before the first workload deploy. | Log Archive and Audit account dashboards show the target accounts |
-| STD-MIG-027 | Should | Readiness is re-verified at the start of each wave and after any change to guardrails or network design. | Wave entry checklist |
-| STD-MIG-028 | Should | A "sandbox" OU exists for team learning during the programme, with spend limits and no connection to production data or networks. | OU listing and budget settings |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | The landing zone readiness checklist on this page is completed and signed by the Platform lead and Security before the first workload data or traffic moves to AWS. | Signed checklist attached to the wave 1 plan; ARC review |
+| Must | All migration target accounts are created through the account vending process in [Account Strategy and Landing Zone](../04-aws-cloud-enforcement/account-strategy-and-landing-zone.md). No hand-made accounts. | Organization account list compared with vending records |
+| Must | The baseline preventive and detective guardrails are active in the target OUs before workloads arrive, as defined in [Preventive Guardrails](../04-aws-cloud-enforcement/preventive-guardrails.md) and [Detective Guardrails](../04-aws-cloud-enforcement/detective-guardrails.md). | Guardrail conformance report on the target OUs |
+| Must | Every migrated workload is deployed from IaC into the target account per [Infrastructure as Code](../04-aws-cloud-enforcement/infrastructure-as-code.md). Manual console changes in production are not permitted during or after migration. | Pipeline records; console write alert |
+| Must | Mandatory tags are applied to every migrated resource from the first deploy, per [Tagging and Cost Governance](../04-aws-cloud-enforcement/tagging-and-cost-governance.md). | Tag compliance report for the target accounts |
+| Must | Logging, audit and security tooling accounts receive data from the target accounts before the first workload deploy. | Log Archive and Audit account dashboards show the target accounts |
+| Should | Readiness is re-verified at the start of each wave and after any change to guardrails or network design. | Wave entry checklist |
+| Should | A "sandbox" OU exists for team learning during the programme, with spend limits and no connection to production data or networks. | OU listing and budget settings |
 
 ## How it works
 
@@ -57,8 +63,8 @@ Each row names the standard that owns the rule. The checklist only checks that t
 | Area | Check | Owning page |
 |------|-------|-------------|
 | Accounts | Organization exists. OUs follow the model. Production and non-production are separate accounts. Vending pipeline works. | [Account Strategy and Landing Zone](../04-aws-cloud-enforcement/account-strategy-and-landing-zone.md) |
-| Ownership | Each target account has an owner team, cost centre and data class recorded. | Same page, STD-AWS-007 |
-| Identity | Humans sign in through IAM Identity Center. Workloads use roles. Break-glass access is tested. | Same page, STD-AWS-006 and STD-AWS-008 |
+| Ownership | Each target account has an owner team, cost centre and data class recorded. | Same page |
+| Identity | Humans sign in through IAM Identity Center. Workloads use roles. Break-glass access is tested. | Same page |
 | Preventive guardrails | Baseline service control policies are attached. Approved Regions list (TBD) is set. | [Preventive Guardrails](../04-aws-cloud-enforcement/preventive-guardrails.md) |
 | Detective guardrails | Config rules, findings aggregation and alerts are live in the Audit account. | [Detective Guardrails](../04-aws-cloud-enforcement/detective-guardrails.md) |
 | Security and network | Encryption defaults, network baseline and endpoint patterns are in the paved road. | [Security and Network Baselines](../04-aws-cloud-enforcement/security-and-network-baselines.md) |

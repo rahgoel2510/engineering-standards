@@ -9,6 +9,19 @@ A notification system takes an event ("your order shipped", "your train is delay
 
 > **Tenet:** Every notification is an at-least-once delivery attempt with an idempotent, deduplicated effect. Users forgive a late message; they do not forgive ten copies or a message after opting out.
 
+## In 60 seconds
+
+- **Design question it answers:** How do we deliver the right message on the right channel, once, even when providers fail and volume spikes?
+- **Why it matters:** Users forgive a late message. They do not forgive ten copies, or a message after they opted out.
+- **What you do:**
+    1. Return 202 only after the request is safely queued, never after delivery.
+    2. Use separate queues and workers for urgent and bulk traffic.
+    3. Block duplicates at three points: the API, the orchestrator and the worker.
+    4. Check user preferences again at send time for messages delayed over 5 minutes.
+    5. Fail over between providers with backoff, circuit breakers and a warm standby.
+- **Start with:** [Asynchronous Messaging and Streaming](../03-scaling-and-reliability/async-messaging.md), for queue sizing, retries and dead-letter rules.
+- **Where it fits:** Use it as a benchmark while writing the design document for an EWP, the plan that answers an EWR; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Problem and customer
 
 Press release: Today we launched the Notification Service, a single way for any product team to tell a customer something important. Teams send one event with a template and recipient; customers receive it on the channel they chose within seconds, never twice, and never after they opted out. Product teams no longer integrate with email, SMS and push vendors one at a time.
@@ -28,7 +41,7 @@ Non-functional:
 | Transactional latency | p99 < 5 s from API accept to provider hand-off |
 | Bulk throughput | 10M messages delivered within 30 min for a campaign |
 | Availability of send API | 99.95% |
-| Delivery semantics | At-least-once to provider, deduplicated to at-most-once per (recipient, event, channel) within 24 h |
+| Delivery semantics | At-least-once delivery attempts to the provider; duplicates are suppressed per (recipient, event, channel) within 24 h, so the user sees one message with a measured duplicate rate below 0.01% |
 | Durability | An accepted request is never lost |
 | Priority isolation | A bulk campaign never delays transactional traffic by more than 1 s |
 
@@ -160,7 +173,7 @@ True exactly-once delivery to a human is impossible; the design target is at-lea
 | Fan-out and buffering | SNS and SQS (FIFO only where ordering required) | Managed, DLQ, per-queue scaling |
 | Orchestrator and workers | ECS Fargate or Lambda with SQS triggers | Scale on queue depth |
 | Email | Amazon SES | Reputation controls, bounce and complaint events |
-| Push | SNS mobile push or Pinpoint-style integration, FCM/APNs | Token handling |
+| Push | SNS mobile push, or AWS End User Messaging push, with FCM/APNs; Amazon Pinpoint is not for new designs: AWS ended support on 30 October 2026 and recommends AWS End User Messaging or Amazon Connect for engagement features (verify against current AWS documentation) | Token handling |
 | SMS | Amazon SNS SMS or an external vendor plus secondary | Cost and coverage, with failover |
 | Scheduling | EventBridge Scheduler | Delayed and quiet-hours sends |
 | State | DynamoDB, S3 | Key lookup, TTL, archive |

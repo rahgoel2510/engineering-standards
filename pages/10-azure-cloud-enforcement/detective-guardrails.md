@@ -9,29 +9,40 @@ Preventive controls cannot cover everything: some configurations are legitimate 
 
 > **Tenet:** A finding without an owner and a deadline is noise. Every finding routes to a team, carries a severity SLA, and is measured as a number leadership reviews weekly.
 
+## In 60 seconds
+
+- **Why it matters:** Thousands of open findings with no owner hide the five that matter. An auditor can read the backlog age as negligence. Temporary or permanent: to confirm, because this page does not say. See [Azure to AWS Migration](../11-azure-to-aws-migration/_index.md).
+- **What you do:**
+    1. Enable Defender for Cloud with CSPM (continuous checks of your settings) on every subscription.
+    2. Send the Activity Log and resource logs to the central workspace.
+    3. Route every finding to an owner team with a deadline by severity.
+    4. Page a human within 5 minutes for Critical and High alerts.
+    5. Test the alert route monthly with a synthetic alert.
+- **Start with:** [Azure Preventive Guardrails](preventive-guardrails.md) - the rules that stop problems before they appear.
+
 ## Why this matters
 
 A Defender for Cloud dashboard with thousands of open recommendations is a liability, not a control. Nobody knows which five matter, and an auditor can read the backlog age as evidence of negligence. The fix is mechanical: collect signals in one place, route each finding by the owner tag on the subscription or resource, set an SLA per severity, auto-remediate the high-volume boring classes, and escalate on breach. Azure adds a wrinkle: signals live in several products with overlapping names (Defender for Cloud recommendations, Policy compliance states, Defender plan alerts, Sentinel incidents, Azure Monitor alerts). If you do not decide which is the system of record for which question, teams will argue about which dashboard is right.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AZ-026 | Must | Defender for Cloud is enabled on every subscription with the foundational CSPM capability, and with the Defender plans listed in the baseline table below for the resource types the subscription uses. | Policy `DeployIfNotExists` for Defender plans; Defender for Cloud environment settings exported and compared with the repo |
-| STD-AZ-027 | Must | Every subscription exports the Activity Log, and every resource that supports diagnostic settings sends logs and metrics to the central Log Analytics workspace, via Policy. | Policy compliance on the diagnostic settings initiative; coverage target 98 percent, reported weekly |
-| STD-AZ-028 | Must | The Microsoft cloud security benchmark initiative is assigned at the Cubic root, and compliance state is reviewed per team weekly. | Policy compliance export in Log Analytics; weekly findings report |
-| STD-AZ-029 | Must | Microsoft Sentinel is enabled on the central workspace with the connectors for Entra ID, Azure Activity, Defender for Cloud and Microsoft 365 Defender (where licensed) and a maintained analytic rule set held as code. | Sentinel repositories sync from Git; connector health query; monthly rule review |
-| STD-AZ-030 | Must | Findings are remediated within the SLAs in [STD-AWS-030](../04-aws-cloud-enforcement/detective-guardrails.md) measured from first detection; Azure severities map to those SLAs per the mapping below. | Weekly findings-age report; SLA breach pages the subscription owner and the director |
-| STD-AZ-031 | Must | Every alert and finding carries an owner derived from the subscription registry; unowned subscriptions alert the platform on-call. | Alert processing rules and action groups built from the registry; weekly count of unrouted alerts (expected zero) |
-| STD-AZ-032 | Must | Critical and High alerts reach a human through the on-call tool within 5 minutes. Medium and Low go to a ticket queue or digest. | Action group to paging integration tested monthly with a synthetic alert; delivery latency recorded |
-| STD-AZ-033 | Must | Security-relevant Activity Log events trigger alerts: Policy assignment or exemption changes, role assignment writes outside the pipeline, diagnostic setting deletion, Key Vault policy or network changes, network security rule changes with source any, and subscription creation. | Alert rules in IaC; quarterly test by performing each action in a canary subscription |
-| STD-AZ-034 | Must | Activity Log and security logs are retained in an immutable store for the period set by Security and Legal (TBD), separate from the working Log Analytics retention. | Storage account with immutability policy on the Management subscription; Policy check of the setting |
-| STD-AZ-035 | Should | Low-risk, high-volume findings are auto-remediated using Policy remediation tasks or Logic Apps and Automation runbooks, with owner notification on every fix. | Remediation tasks listed in the Policy repo; weekly remediation count by type |
-| STD-AZ-036 | Must | Break-glass sign-ins and permanent privileged role assignments raise high-severity alerts. | Sentinel analytic rules in the repo; tested at each break-glass test |
-| STD-AZ-037 | Should | Each team has a Log Analytics workbook or dashboard showing its open findings by severity, count past SLA, median age and auto-remediation rate. | Workbooks as code; links in the team scorecard |
-| STD-AZ-038 | Must | Log Analytics workspace access follows least privilege: resource-context access for teams to their own logs, workspace-wide access only for security and platform roles. | Workspace access control mode in IaC; RBAC audit |
-| STD-AZ-039 | Should | Detection rules have a documented false-positive rate and an owner; rules that exceed a noise threshold (TBD) are tuned or removed within one month. | Sentinel rule metadata; monthly review |
-| STD-AZ-040 | Must | Cost of ingestion is monitored: daily ingestion per workspace is budgeted and alerts on growth. | Log Analytics usage queries and an alert; see [Azure Tagging and Cost Governance](tagging-and-cost-governance.md) |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Defender for Cloud is enabled on every subscription with the foundational CSPM capability, and with the Defender plans described under Baseline Defender plans below for the resource types the subscription uses. | Policy `DeployIfNotExists` for Defender plans; Defender for Cloud environment settings exported and compared with the repo |
+| Must | Every subscription exports the Activity Log, and every resource that supports diagnostic settings sends logs and metrics to the central Log Analytics workspace, via Policy. | Policy compliance on the diagnostic settings initiative; coverage target 98 percent, reported weekly |
+| Must | The Microsoft cloud security benchmark initiative is assigned at the Cubic root, and compliance state is reviewed per team weekly. | Policy compliance export in Log Analytics; weekly findings report |
+| Must | Microsoft Sentinel is enabled on the central workspace with the connectors for Entra ID, Azure Activity, Defender for Cloud and Microsoft 365 Defender (where licensed) and a maintained analytic rule set held as code. | Sentinel repositories sync from Git; connector health query; monthly rule review |
+| Must | Findings are remediated within the SLAs in [Detective Guardrails and Findings SLAs](../04-aws-cloud-enforcement/detective-guardrails.md) measured from first detection; Azure severities map to those SLAs per the mapping below. | Weekly findings-age report; SLA breach pages the subscription owner and the director |
+| Must | Every alert and finding carries an owner derived from the subscription registry; unowned subscriptions alert the platform on-call. | Alert processing rules and action groups built from the registry; weekly count of unrouted alerts (expected zero) |
+| Must | Critical and High alerts reach a human through the on-call tool within 5 minutes. Medium and Low go to a ticket queue or digest. | Action group to paging integration tested monthly with a synthetic alert; delivery latency recorded |
+| Must | Security-relevant Activity Log events trigger alerts: Policy assignment or exemption changes, role assignment writes outside the pipeline, diagnostic setting deletion, Key Vault policy or network changes, network security rule changes with source any, and subscription creation. | Alert rules in IaC; quarterly test by performing each action in a canary subscription |
+| Must | Activity Log and security logs are retained in an immutable store for the period set by Security and Legal (TBD), separate from the working Log Analytics retention. | Storage account with immutability policy on the Management subscription; Policy check of the setting |
+| Should | Low-risk, high-volume findings are auto-remediated using Policy remediation tasks or Logic Apps and Automation runbooks, with owner notification on every fix. | Remediation tasks listed in the Policy repo; weekly remediation count by type |
+| Must | Break-glass sign-ins and permanent privileged role assignments raise high-severity alerts. | Sentinel analytic rules in the repo; tested at each break-glass test |
+| Should | Each team has a Log Analytics workbook or dashboard showing its open findings by severity, count past SLA, median age and auto-remediation rate. | Workbooks as code; links in the team scorecard |
+| Must | Log Analytics workspace access follows least privilege: resource-context access for teams to their own logs, workspace-wide access only for security and platform roles. | Workspace access control mode in IaC; RBAC audit |
+| Should | Detection rules have a documented false-positive rate and an owner; rules that exceed a noise threshold (TBD) are tuned or removed within one month. | Sentinel rule metadata; monthly review |
+| Must | Cost of ingestion is monitored: daily ingestion per workspace is budgeted and alerts on growth. | Log Analytics usage queries and an alert; see [Azure Tagging and Cost Governance](tagging-and-cost-governance.md) |
 
 ## How it works
 
@@ -143,7 +154,7 @@ Auto-remediate when the fix is safe, idempotent and reversible: re-enable a diag
 
 ## Worked example
 
-A developer in `partner-integration-nonprod` creates a storage account with shared key access enabled. Policy audit flags it in Corp as non-compliant within the evaluation cycle and Defender for Cloud raises a recommendation. The alert processing rule routes it to the owning team's action group using the subscription registry, a Medium finding is created with a 30 day SLA (see STD-AWS-030), and the weekly report shows it by team. Two days later, a Sentinel rule detects a sign-in to that storage account from an unfamiliar location. That correlates with the existing finding and the incident is raised as High, paged to on-call within five minutes, and the key is rotated and shared key access disabled. Both the finding and the incident are closed in the same retrospective.
+A developer in `partner-integration-nonprod` creates a storage account with shared key access enabled. Policy audit flags it in Corp as non-compliant within the evaluation cycle and Defender for Cloud raises a recommendation. The alert processing rule routes it to the owning team's action group using the subscription registry, a Medium finding is created with a 30 day SLA, and the weekly report shows it by team. Two days later, a Sentinel rule detects a sign-in to that storage account from an unfamiliar location. That correlates with the existing finding and the incident is raised as High, paged to on-call within five minutes, and the key is rotated and shared key access disabled. Both the finding and the incident are closed in the same retrospective.
 
 ## Review questions a Bar Raiser will ask
 

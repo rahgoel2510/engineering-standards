@@ -7,6 +7,17 @@ owner: TBD
 
 Use this template to record a single architecture decision. An ADR is short (one to two pages), written at decision time, and immutable once accepted. Numbering, storage and lifecycle are defined in the [ADR Log](../06-architecture-governance/adr-log.md). Copy the block below to `adr/ADR-NNNN-short-title.md`.
 
+## In 60 seconds
+
+- **Why it matters:** Without a written decision record, teams reopen old debates. New engineers cannot tell why a choice was made or what it cost.
+- **What you do:**
+    1. Copy the template when the decision is made, not later.
+    2. Record one decision, with at least two options plus "do nothing".
+    3. List negative consequences, the reversal cost and any dissent.
+    4. Set the door, the review level and a revisit trigger.
+    5. Add a row to the ADR (architecture decision record) log within 5 business days.
+- **Start with:** [ADR Log](../06-architecture-governance/adr-log.md) to see how records are numbered and filed.
+
 ## How to use this template
 
 - One decision per ADR. If you find two, write two and link them.
@@ -27,7 +38,7 @@ deciders: TBD           # names or roles who make the decision
 consulted: TBD
 informed: TBD
 door: one-way           # one-way | two-way | two-way with one-way component
-tier: 1                 # 1 | 2 | 3
+review_level: R1        # R1 | R2 | R3 (see Design Review Process)
 supersedes:             # ADR-NNNN, if any
 superseded-by:
 tags: TBD
@@ -87,7 +98,7 @@ Design document, RFC, benchmarks, prior ADRs, vendor documentation, incident rep
 ```markdown
 id: ADR-0099 (EXAMPLE)
 title: Use an event stream for order history
-status: Accepted     door: one-way     tier: 1
+status: Accepted     door: one-way     review_level: R1
 Context: Order history queries scan a transactional table; p99 is 2.4 s at
   peak against a 300 ms target. Four teams consume order data.
 Options: A. Add read replicas. B. Event stream with a materialized view.
@@ -108,7 +119,7 @@ Revisit trigger: stream lag above 10 s for 3 days, or cost above TBD per month.
 | One decision | Single, clearly stated choice |
 | Real alternatives | At least two options plus "do nothing" |
 | Honest consequences | Negative consequences listed |
-| Door and tier set | Fields completed |
+| Door and review level set | Fields completed |
 | Reversal cost | Estimated as a range |
 | Trigger | Revisit trigger named |
 | Indexed | Row added to the [ADR Log](../06-architecture-governance/adr-log.md) within 5 business days |

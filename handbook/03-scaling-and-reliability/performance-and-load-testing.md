@@ -7,19 +7,31 @@ Performance work has two halves: knowing what your system does under load (measu
 
 > **Tenet:** If you have not tested it at the load and failure conditions you claim to support, you do not support them. Measure percentiles from the customer's side, and test failure together with load.
 
+## In 60 seconds
+
+- **Why it matters:** A test showed an 80 ms average and passed. Real traffic then saw a p99 (slowest 1 percent) of 4 seconds, because the test hid the tail.
+- **What you do:**
+    1. Load test at 2x forecast peak before launching Tier 0 or Tier 1 services.
+    2. Report p50, p99 and p99.9 latency, never averages alone.
+    3. Send requests at a fixed arrival rate, with production-shaped data and request mix.
+    4. Correct for coordinated omission, where a stalled test hides slow requests.
+    5. Run failure-under-load game days twice a year.
+- **Where it fits:** Run it at validate, before launch, and again before any change that alters the capacity model.
+- **Start with:** [Capacity Planning and Cost](capacity-planning-and-cost.md): turn measured capacity into a sizing model.
+
 ## Why this matters
 
 Scenario: a load test shows an average latency of 80 ms at 2 000 rps and the team signs off. In production at 1 800 rps, p99 is 4 seconds and customers abandon. The test client waited for each response before sending the next request (closed model), so when the server slowed, the client slowed too and hid the queue; averages hid the tail; and the data set fit in cache, unlike production. Three methodological errors turned a passed test into a false assurance.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-CAP-010 | Must | Tier 0/1 services run a load test before launch and before any change that alters the capacity model, at 2x forecast peak, with results in the ORR | ORR evidence, test report in repo |
-| STD-CAP-011 | Must | Latency goals and results are expressed in percentiles (p50, p99, p99.9), never averages alone, measured at the client or load balancer | Dashboard, test report |
-| STD-CAP-012 | Must | Load tests use open-model (arrival-rate) workloads with production-shaped data, key skew and request mix; tests correct for coordinated omission | Test review |
-| STD-CAP-013 | Should | A soak test of at least 4 hours (24 hours for stateful services) runs before launch to find leaks and slow degradations | Test report |
-| STD-CAP-014 | Must | Failure-under-load tests (AZ loss, dependency latency, cache flush) are run at least twice a year for Tier 0/1 as game days | Game day record |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Tier 0/1 services run a load test before launch and before any change that alters the capacity model, at 2x forecast peak, with results in the ORR | ORR evidence, test report in repo |
+| Must | Latency goals and results are expressed in percentiles (p50, p99, p99.9), never averages alone, measured at the client or load balancer | Dashboard, test report |
+| Must | Load tests use open-model (arrival-rate) workloads with production-shaped data, key skew and request mix; tests correct for coordinated omission | Test review |
+| Should | A soak test of at least 4 hours (24 hours for stateful services) runs before launch to find leaks and slow degradations | Test report |
+| Must | Failure-under-load tests (AZ loss, dependency latency, cache flush) are run at least twice a year for Tier 0/1 as game days | Game day record |
 
 ## Core concepts
 

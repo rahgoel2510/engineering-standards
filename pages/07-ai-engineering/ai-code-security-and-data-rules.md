@@ -9,11 +9,17 @@ AI tools read what we give them. They also write code we will run. Both sides ne
 
 > **Tenet:** Treat every prompt as a message leaving the building, and every output as code from a stranger.
 
-## In one minute
+## In 60 seconds
 
-- Never give AI tools secrets, customer personal data or regulated data. Source code is allowed only in approved tools.
-- Generated code gets the same review and scans as any code, and more care in risky areas.
-- When AI causes an incident, we fix the system, record the lesson and update steering.
+- **Why it matters:** A pasted log with customer emails and a session token cannot be taken back. The team must rotate the token and report an event.
+- **What you do:**
+    1. Never give AI tools secrets, keys or customer personal data.
+    2. Share source code only with tools approved for that data class.
+    3. Use synthetic or masked data for debugging.
+    4. Run the full pipeline on generated code; risky areas get a second reviewer.
+    5. Report AI incidents and near misses within one working day.
+- **Try it:** Run your secret scanner over one repo's `.kiro/` folder and its steering files (verify against current Kiro docs).
+- **Start with:** [AI Adoption Policy](ai-adoption-policy.md), for the working agreements behind these rules.
 
 ## Why this matters
 
@@ -23,15 +29,15 @@ Separately, an assistant suggests a quick fix: disable certificate checks "for t
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AI-077 | Must | No secrets, keys, tokens, passwords or connection strings are given to an AI tool, written into specs, steering or hooks, or placed in prompts | Secret scanning on repos and `.kiro/`; training record; PI template check |
-| STD-AI-078 | Must | Customer personal data and regulated data are not given to AI tools; use synthetic or masked data for debugging and tests | Data classification policy; log masking checks; review |
-| STD-AI-079 | Must | Source code and design material are shared only with approved tools, at or below the data class the tool is approved for | Approved tool list ([STD-AI-010](ai-adoption-policy.md)); tool configuration review |
-| STD-AI-080 | Must | Third-party and customer-owned code or documents are not given to AI tools unless the contract allows it; licence checks apply to generated code | Contract review; SCA and similarity scan ([STD-AI-015](ai-adoption-policy.md)) |
-| STD-AI-081 | Must | Generated code passes the full pipeline: static analysis, secret scan, dependency scan and tests; high-risk areas get a second reviewer | CI results; CODEOWNERS; [STD-AI-013](ai-adoption-policy.md) |
-| STD-AI-082 | Must | Model choice, hosting and region for each approved tool are recorded and approved by security (decisions TBD) | Tool register; security review record |
-| STD-AI-083 | Must | An AI-caused incident or near miss is reported within one working day, handled like any incident, and ends with a COE and a rule or steering update | Incident ticket label "AI"; COE record |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | No secrets, keys, tokens, passwords or connection strings are given to an AI tool, written into specs, steering or hooks, or placed in prompts | Secret scanning on repos and `.kiro/`; training record; PI template check |
+| Must | Customer personal data and regulated data are not given to AI tools; use synthetic or masked data for debugging and tests | Data classification policy; log masking checks; review |
+| Must | Source code and design material are shared only with approved tools, at or below the data class the tool is approved for | Approved tool list ([AI Adoption Policy](ai-adoption-policy.md)); tool configuration review |
+| Must | Third-party and customer-owned code or documents are not given to AI tools unless the contract allows it; licence checks apply to generated code | Contract review; SCA and similarity scan ([AI Adoption Policy](ai-adoption-policy.md)) |
+| Must | Generated code passes the full pipeline: static analysis, secret scan, dependency scan and tests; high-risk areas get a second reviewer | CI results; CODEOWNERS; [AI Adoption Policy](ai-adoption-policy.md) |
+| Must | Model choice, hosting and region for each approved tool are recorded and approved by security (decisions TBD) | Tool register; security review record |
+| Must | An AI-caused incident or near miss is reported within one working day, handled like any incident, and ends with a COE and a rule or steering update | Incident ticket label "AI"; COE record |
 
 ## What may go to AI tools
 
@@ -89,7 +95,7 @@ Review habits:
 2. Look for extra files, extra permissions and extra dependencies the task did not need.
 3. Run the code and the tests yourself.
 4. Keep pull requests small. A large generated diff hides problems.
-5. Do not let AI suppress scanner findings. Suppressions need an owner and an expiry ([STD-AI-018](ai-adoption-policy.md)).
+5. Do not let AI suppress scanner findings. Suppressions need an owner and an expiry ([AI Adoption Policy](ai-adoption-policy.md)).
 
 For AI-built infrastructure and the AWS migration, also follow the [AWS Cloud Enforcement](../04-aws-cloud-enforcement/_index.md) guardrails and [Security Engineering](../01-engineering-practices/security-engineering.md).
 
@@ -101,7 +107,7 @@ These decisions belong to security and procurement. Until they are made, write T
 |----------|--------|
 | Which models may each tool use? | TBD |
 | Where are prompts processed and stored (region)? | TBD |
-| Is our data used for training by the vendor? | TBD, record from the agreement ([STD-AI-017](ai-adoption-policy.md)) |
+| Is our data used for training by the vendor? | TBD, record from the agreement ([AI Adoption Policy](ai-adoption-policy.md)) |
 | Data retention period at the vendor | TBD |
 | Allowed regions for regulated workloads | TBD |
 | Who approves a model change? | TBD |

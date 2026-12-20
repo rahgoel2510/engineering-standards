@@ -9,35 +9,49 @@ The AWS Well-Architected Framework organizes architecture quality into six pilla
 
 > **Tenet:** A review that produces no tracked actions was a meeting. Every high-risk item gets an owner, a Jira ticket and a due date, or an approved exception.
 
+## In 60 seconds
+
+- **Why it matters:** A service can pass every automatic check and still have one database in one Availability Zone and no tested restore. A review finds design risks no scanner can see.
+- **What you do:**
+    1. Complete a review before launching any new Tier 0, 1 or 2 workload (tiers are defined in the Availability and Disaster Recovery page).
+    2. Repeat it every 12 months, or every 6 months for Tier 0 and 1.
+    3. Answer with evidence, such as a dashboard or test result, not intent.
+    4. Open a ticket with owner and due date for each high-risk issue.
+    5. Fix high-risk issues in 90 days, or 30 for Security, or file an exception.
+- **Where it fits:** Run it before launch, after the design is drafted, and again on its cadence; it applies now to new AWS work, and the migration plan keeps a review path ready for migrating designs (see [Azure to AWS Migration](../11-azure-to-aws-migration/_index.md)).
+- **Start with:** [Cloud Exceptions Process](exceptions-process.md): what to file when a fix will miss its date.
+
 ## Why this matters
 
 A team ships a service that passes every Config rule and Security Hub control, yet it has a single-AZ database, no load shedding, no tested restore and an on-call rotation of one person. Nothing is "misconfigured", so no guardrail fires; the first AZ impairment becomes a customer-visible outage. WARs surface exactly these gaps while they are cheap to fix. Doing them consistently also builds a shared language across teams and a portfolio view of risk that leadership can act on.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AWS-091 | Must | A WAR is completed before launch of any new Tier-1 or Tier-2 workload, and again at least every 12 months (6 months for Tier 1). | AWS Well-Architected Tool workload record with milestone dates; quarterly report of workloads past due |
-| STD-AWS-092 | Must | A WAR is triggered by defined events: new workload, a one-way-door architecture change, Region or data-store change, a Sev1 incident with architectural root cause, or a new data classification of Confidential or higher. | Design review checklist and COE template field "WAR trigger?"; see [Design Review Process](../06-architecture-governance/design-review-process.md) |
-| STD-AWS-093 | Must | Each workload is recorded in the Well-Architected Tool (account-registry linked) with all six pillars answered; custom lenses used where defined (TBD for Serverless, SaaS, Data Analytics as applicable). | Tool API export compared to the workload inventory |
-| STD-AWS-094 | Must | The review is facilitated by someone outside the owning team (an architect or Bar Raiser), and the output includes a written summary of risks in narrative form. | Review record in the tool plus link to the summary document |
-| STD-AWS-095 | Must | Every High Risk Issue produces a Jira issue of type Risk or Task in the owning team's project with the label `war-hri`, an owner and a due date within the SLA below. | Jira JQL dashboard; automated sync from the tool's improvement plan |
-| STD-AWS-096 | Must | HRIs are remediated within 90 days (30 days for Security pillar HRIs and for any HRI on a Tier-1 data store); otherwise a time-boxed exception is filed. | Weekly open-HRI age report; breach escalates per the exceptions process |
-| STD-AWS-097 | Should | Medium Risk Issues (MRIs) are triaged within the review week and scheduled or accepted within 180 days. | Jira label `war-mri` aging report |
-| STD-AWS-098 | Must | Workloads without a completed WAR within their cadence are listed on the monthly operating review and cannot start new customer-facing feature work beyond TBD days without a plan. | Monthly review artifact; engineering director sign-off |
-| STD-AWS-099 | Should | Teams run a 60-minute lightweight self-assessment of the Security and Reliability pillars quarterly between full reviews. | Tool milestone entries |
-| STD-AWS-100 | Should | Review findings feed the architecture backlog and the standards process: any pattern appearing in 3 or more workloads becomes a candidate standard or shared module. | Quarterly roll-up reviewed by the architecture committee |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | A WAR is completed before launch of any new Tier 0, 1 or 2 workload, and again at least every 12 months (6 months for Tier 0 and 1). Tiers are the service tiers defined in [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md#service-tiers-default-targets). | AWS Well-Architected Tool workload record with milestone dates; quarterly report of workloads past due |
+| Must | A WAR is triggered by defined events: new workload, a one-way-door architecture change, Region or data-store change, a Sev1 incident with architectural root cause, or a new data classification of Confidential or higher. | Design review checklist and COE template field "WAR trigger?"; see [Design Review Process](../06-architecture-governance/design-review-process.md) |
+| Must | Each workload is recorded in the Well-Architected Tool (account-registry linked) with all six pillars answered; custom lenses used where defined (TBD for Serverless, SaaS, Data Analytics as applicable). | Tool API export compared to the workload inventory |
+| Must | The review is facilitated by someone outside the owning team (an architect or Bar Raiser), and the output includes a written summary of risks in narrative form. | Review record in the tool plus link to the summary document |
+| Must | Every High Risk Issue produces a Jira issue of type Risk or Task in the owning team's project with the label `war-hri`, an owner and a due date within the SLA below. | Jira JQL dashboard; automated sync from the tool's improvement plan |
+| Must | HRIs are remediated within 90 days (30 days for Security pillar HRIs and for any HRI on a Tier 0 or 1 data store); otherwise a time-boxed exception is filed. | Weekly open-HRI age report; breach escalates per the exceptions process |
+| Should | Medium Risk Issues (MRIs) are triaged within the review week and scheduled or accepted within 180 days. | Jira label `war-mri` aging report |
+| Must | Workloads without a completed WAR within their cadence are listed on the monthly operating review and cannot start new customer-facing feature work beyond TBD days without a plan. | Monthly review artifact; engineering director sign-off |
+| Should | Teams run a 60-minute lightweight self-assessment of the Security and Reliability pillars quarterly between full reviews. | Tool milestone entries |
+| Should | Review findings feed the architecture backlog and the standards process: any pattern appearing in 3 or more workloads becomes a candidate standard or shared module. | Quarterly roll-up reviewed by the architecture committee |
 
 ## How it works
 
 ### Which workloads, how often
 
-| Tier | Definition (TBD calibrate) | WAR depth | Cadence |
-|------|----------------------------|-----------|---------|
-| Tier 1 | Customer-facing, revenue or safety critical, availability target 99.95 percent or higher | Full six pillars, all questions, external facilitator | Pre-launch, then every 6 months |
+The service tier is the one defined in [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md#service-tiers-default-targets) (Tier 0 to 3, by availability SLO). This table only says how deep a review goes for each tier; it does not define a second tier scale.
+
+| Service tier | Typical workload (TBD calibrate) | Review depth | Cadence |
+|--------------|----------------------------------|--------------|---------|
+| Tier 0 and Tier 1 | Customer-facing, revenue or safety critical, availability target 99.95 percent or higher | Full six pillars, all questions, external facilitator | Pre-launch, then every 6 months |
 | Tier 2 | Customer-facing or internal critical, 99.9 percent | Full six pillars, may skip sustainability deep dive | Pre-launch, then every 12 months |
-| Tier 3 | Internal, rebuildable, no customer data | Security and Cost pillars; lightweight | Every 18 to 24 months or on trigger |
-| Tier 4 | Sandbox, prototypes | None; guardrails only | n/a |
+| Tier 3 | Internal, rebuildable, no customer data, 99 percent | Security and Cost pillars; lightweight | Every 18 to 24 months or on trigger |
+| Not tiered | Sandbox, prototypes | None; guardrails only | n/a |
 
 ### The six pillars and what a review probes
 
@@ -66,12 +80,12 @@ The tool reports counts of HRIs and MRIs per pillar; Cubic adds a simple health 
 | Score | Rule | Meaning | Required action |
 |-------|------|---------|-----------------|
 | Green | 0 HRI; at most 3 MRI; all Security questions answered | Healthy | Maintain cadence |
-| Amber | 1 to 2 HRIs, none in Security or on Tier-1 data stores | Plan required | Tickets with 90-day SLA; director visibility |
-| Red | 3 or more HRIs, or any Security HRI, or any HRI on a Tier-1 data store with no backup restore evidence | Launch gate or remediation sprint | 30-day SLA; launch blocked for new workloads; weekly status |
+| Amber | 1 to 2 HRIs, none in Security or on Tier 0 or 1 data stores | Plan required | Tickets with 90-day SLA; director visibility |
+| Red | 3 or more HRIs, or any Security HRI, or any HRI on a Tier 0 or 1 data store with no backup restore evidence | Launch gate or remediation sprint | 30-day SLA; launch blocked for new workloads; weekly status |
 
 Starting thresholds are TBD for calibration against the first 10 reviews; revise through the standards lifecycle.
 
-HRI examples that default to High: single point of failure for a Tier-1 dependency; no tested restore; AdministratorAccess on workload runtime roles; no alarm on the primary SLI; secrets in source; unbounded fan-out with no backpressure; no capacity or quota review for a launch with a known peak.
+HRI examples that default to High: single point of failure for a Tier 0 or 1 dependency; no tested restore; AdministratorAccess on workload runtime roles; no alarm on the primary SLI; secrets in source; unbounded fan-out with no backpressure; no capacity or quota review for a launch with a known peak.
 
 ### Remediation tracking in Jira
 
@@ -83,7 +97,7 @@ Issue type:  Risk (or Task)
 Summary:     [WAR][REL][REL-9] No tested restore for ledger-db
 Labels:      war-hri, pillar-reliability, workload-payments-ledger
 Priority:    High
-Due date:    review date + SLA (90 d; 30 d for Security / Tier-1 data)
+Due date:    review date + SLA (90 d; 30 d for Security / Tier 0 or 1 data)
 Fields:      Workload (TBD custom field), WAR milestone ID, Risk owner, Exception ID (if any)
 ```
 
@@ -95,7 +109,7 @@ A saved Jira filter per director (`labels = war-hri AND resolution = Unresolved`
 |---------|--------|
 | Review lead time from request to facilitated session | 10 business days or less |
 | Time from session to Jira tickets created | 2 business days |
-| Share of Tier-1 and Tier-2 workloads with a current review | 100 percent (report below 90 percent to the director) |
+| Share of Tier 0, 1 and 2 workloads with a current review | 100 percent (report below 90 percent to the director) |
 | Median HRI age | Under 45 days |
 | HRIs past SLA | Zero without an approved exception |
 | Evidence-backed answers (versus asserted) | Above 80 percent of answered questions |
@@ -106,8 +120,8 @@ Reviewers record the reviewed architecture version (Git SHA or ADR number), so a
 
 | Decision | Option | Use when | Avoid when | Cost |
 |----------|--------|----------|-----------|------|
-| Review depth | Full six-pillar | Tier 1 and 2, launches | Small internal tools | 2 to 3 sessions plus prep per workload |
-| Review depth | Lightweight (Security, Reliability) | Quarterly refresh, Tier 3 | First review of a Tier 1 workload | About 60 to 90 minutes |
+| Review depth | Full six-pillar | Tier 0, 1 and 2, launches | Small internal tools | 2 to 3 sessions plus prep per workload |
+| Review depth | Lightweight (Security, Reliability) | Quarterly refresh, Tier 3 | First review of a Tier 0 or 1 workload | About 60 to 90 minutes |
 | Facilitator | Internal architect or Bar Raiser | Default; builds knowledge | Conflict of interest | Architect time |
 | Facilitator | AWS Solutions Architect or partner | New to the framework, complex migrations | Routine reviews | Free via account team or paid partner |
 | Lens | Custom lenses | Recurrent domain patterns (serverless, data) | One-off workloads | Authoring cost |
@@ -127,7 +141,7 @@ A Well-Architected Review is a two-way door: it advises. Treat its HRIs as bindi
 
 ## Worked example
 
-A Tier-1 notification service is nine months old. Its first WAR flagged: no tested restore for its DynamoDB table (REL), publish path with unbounded retries (REL), and a Lambda role with wildcard S3 access (SEC). Score: Red. Jira shows three tickets labeled `war-hri`; the Security one is due in 30 days, the others in 90. By day 21 the team grants least-privilege access (Access Analyzer policy generation), by day 45 they run a point-in-time restore game day and record a 38-minute recovery against a 60-minute RTO, and by day 80 they add retry budgets and a DLQ with an alarm. The facilitator confirms evidence, closes the tickets, the score becomes Green, and the architecture committee notes that the retry-budget pattern appeared in 3 workloads, becoming a candidate shared construct.
+A Tier 1 notification service went live without a review and is now nine months old; the monthly past-due report forced its first WAR, which flagged: no tested restore for its DynamoDB table (REL), publish path with unbounded retries (REL), and a Lambda role with wildcard S3 access (SEC). Score: Red. Jira shows three tickets labeled `war-hri`; the Security one is due in 30 days, the others in 90. By day 21 the team grants least-privilege access (Access Analyzer policy generation), by day 45 they run a point-in-time restore game day and record a 38-minute recovery against a 60-minute RTO, and by day 80 they add retry budgets and a DLQ with an alarm. The facilitator confirms evidence, closes the tickets, the score becomes Green, and the architecture committee notes that the retry-budget pattern appeared in 3 workloads, becoming a candidate shared construct.
 
 ## Review questions a Bar Raiser will ask
 

@@ -7,11 +7,17 @@ Becoming AI-first with Kiro is a change in how teams plan, build and validate. I
 
 > **Tenet:** Move at the pace evidence allows. Each phase ends with a decision based on results, not on enthusiasm.
 
-## In one minute
+## In 60 seconds
 
-- Four phases: pilot teams, steering baseline, scaling, review. Each ends with a go or no-go.
-- Progress is measured by outcomes (defects, lead time, review load), not by AI usage.
-- Leadership removes blockers and protects time. Teams run the practice and report honestly.
+- **Why it matters:** A "use it everywhere" mandate with no baseline gives high usage and no change in defects. Leaders then wrongly decide the tool does not work.
+- **What you do:**
+    1. Run four phases: pilot teams, steering baseline, scaling, review.
+    2. End each phase with a recorded go or no-go decision.
+    3. Take a baseline first: lead time, validation defects, review time.
+    4. Record each team's maturity stage, M1 to M3, every quarter.
+    5. Measure outcomes, and never rank individuals by AI usage.
+- **Try it:** Write your team's maturity stage for planning, build and validation. Then record one baseline number (no tool needed).
+- **Start with:** [AI Pilots and Innovation Process](ai-pilots-and-innovation.md), for how Phase 1 pilots are proposed.
 
 ## Why this matters
 
@@ -21,13 +27,13 @@ A roadmap prevents that. It states what must be true before each step.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AI-072 | Must | AI-first adoption proceeds in phases; each phase has entry criteria, exit criteria and a recorded go or no-go decision | Roadmap decision log (owner TBD); Architecture Committee notes |
-| STD-AI-073 | Must | Phase 1 uses named pilot teams under an approved pilot proposal with a baseline and an exit review | Pilot proposal and exit decision per [STD-AI-040 to STD-AI-046](ai-pilots-and-innovation.md) |
-| STD-AI-074 | Must | Each team records its maturity level (L1 to L3) per workflow and reviews it each quarter | Team Scorecard AI adoption section |
-| STD-AI-075 | Should | Adoption is measured by outcome measures (defect escape, lead time, review time, validation findings) alongside usage, and no individual is ranked by AI usage | Scorecard; quarterly review |
-| STD-AI-076 | Must | Moving any workflow to L3 (agentic) requires a security review and an Architecture Committee decision | Committee record; [Agent and Tool Guardrails](agent-and-tool-guardrails.md) checklist |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | AI-first adoption proceeds in phases; each phase has entry criteria, exit criteria and a recorded go or no-go decision | Roadmap decision log (owner TBD); Architecture Committee notes |
+| Must | Phase 1 uses named pilot teams under an approved pilot proposal with a baseline and an exit review | Pilot proposal and exit decision per [7 rules](ai-pilots-and-innovation.md) |
+| Must | Each team records its maturity stage (M1 to M3) per workflow and reviews it each quarter | Team Scorecard AI adoption section |
+| Should | Adoption is measured by outcome measures (defect escape, lead time, review time, validation findings) alongside usage, and no individual is ranked by AI usage | Scorecard; quarterly review |
+| Must | Moving any workflow to M3 (agentic) requires a security review and an Architecture Committee decision | Committee record; [Agent and Tool Guardrails](agent-and-tool-guardrails.md) checklist |
 
 ## The four phases
 
@@ -57,9 +63,9 @@ flowchart TB
   N1 ~~~ N5
   subgraph R4[" "]
     direction LR
-    N6["<b>L1 Assisted</b>"]
-    N7["<b>L2 Integrated</b>"]
-    N8["<b>L3 Agentic, only after security review</b>"]
+    N6["<b>M1 Assisted</b>"]
+    N7["<b>M2 Integrated</b>"]
+    N8["<b>M3 Agentic, only after security review</b>"]
   end
   style R4 fill:none,stroke:none
   style N6 fill:#F4F5F7,stroke:#B3BAC5
@@ -97,7 +103,7 @@ Goal: spread in waves with support.
 - Each wave gets a short onboarding: the spec flow, steering, review rules and data rules. See [AI Code Security and Data Rules](ai-code-security-and-data-rules.md).
 - Each wave names a champion. A champion answers questions and collects friction points.
 - Add hooks gradually, reviewed like code.
-- Exit: the wave's teams reach L2 for at least one workflow, and their scorecard shows stable or better outcomes.
+- Exit: the wave's teams reach M2 for at least one workflow, and their scorecard shows stable or better outcomes.
 
 ### Phase 4: review
 
@@ -106,19 +112,19 @@ Goal: keep the practice healthy.
 - Each quarter: review measures, steering changes, incidents involving AI, licence use and the tool list.
 - Retire rules and hooks that no longer earn their place.
 - Re-check the model and region decisions (TBD) against vendor changes.
-- Decide whether any workflow is ready to consider L3.
+- Decide whether any workflow is ready to consider M3.
 
-## Maturity levels
+## Maturity stages
 
-We use the levels from [AI-SDLC](ai-sdlc.md): L1 Assisted, L2 Integrated, L3 Agentic.
+We use the maturity stages from [AI-SDLC](ai-sdlc.md), which owns the scale: M1 Assisted, M2 Integrated, M3 Agentic.
 
 | Level | What it looks like with Kiro | Move up when |
 |-------|------------------------------|--------------|
-| L1 | Individuals use Kiro or Copilot for chat and drafting. No shared practice | Usage is steady and the team shares tips and pitfalls |
-| L2 | Specs are the normal path for EWP work. Steering and hooks are in the repo. AI pre-review runs in CI | Defect escape and review load are steady or better for two quarters |
-| L3 | Scoped agents run multi-step tasks in a sandbox and open PRs for human merge | Security review and Architecture Committee decision; never by default |
+| M1 | Individuals use Kiro or Copilot for chat and drafting. No shared practice | Usage is steady and the team shares tips and pitfalls |
+| M2 | Specs are the normal path for EWP work. Steering and hooks are in the repo. AI pre-review runs in CI | Defect escape and review load are steady or better for two quarters |
+| M3 | Scoped agents run multi-step tasks in a sandbox and open PRs for human merge | Security review and Architecture Committee decision; never by default |
 
-The aim for most teams in the first year is L2 for planned feature work. L3 is optional and earned.
+The aim for most teams in the first year is M2 for planned feature work. M3 is optional and earned.
 
 ## Success measures
 
@@ -151,7 +157,7 @@ Warning measures: lines generated, suggestions accepted, prompts per day. These 
 | Risk | What it looks like | Response |
 |------|--------------------|----------|
 | Review overload | PR volume rises; reviewers rubber-stamp | Cap diff size; spec review before code review; track review time |
-| Quality drift | Generated tests mirror generated code | [STD-AI-003](ai-sdlc.md): human-verified test per requirement |
+| Quality drift | Generated tests mirror generated code | [AI-SDLC](ai-sdlc.md): human-verified test per requirement |
 | Data leak | Secrets or customer data in prompts or specs | Data rules; secret scanning; training |
 | Tool lock-in | All rules and habits tied to one tool | One source of rules; keep specs as plain markdown |
 | Skills fade | Engineers stop learning the fundamentals | Pair review; learning goals in the scorecard |
@@ -164,14 +170,14 @@ EXAMPLE: CY26 Q4 to CY27 Q3.
 
 1. CY26 Q4: two pilot teams run six weeks. They record baselines. Exit review says go, with changes.
 2. CY27 Q1: the baseline owner publishes steering rules. Templates get AI-use lines. The MCP allow-list has three read-only servers.
-3. CY27 Q2: wave one adds four teams, chosen in PI planning. Each names a champion. Two reach L2 for feature work.
-4. CY27 Q3: quarterly review. Review time rose in one team. They add a diff-size cap. One AI-related incident leads to a steering change. No workflow is proposed for L3 yet.
+3. CY27 Q2: wave one adds four teams, chosen in PI planning. Each names a champion. Two reach M2 for feature work.
+4. CY27 Q3: quarterly review. Review time rose in one team. They add a diff-size cap. One AI-related incident leads to a steering change. No workflow is proposed for M3 yet.
 
 All dates and counts above are illustrative. Real plans use the actual PI calendar and are TBD.
 
 ## Try it
 
-1. Write your team's current maturity level for three workflows: planning, build, validation.
+1. Write your team's current maturity stage for three workflows: planning, build, validation.
 2. Take a baseline for one measure from the table.
 3. Choose the one blocker leadership could remove. Write it as a request with an owner.
 
@@ -183,7 +189,7 @@ All dates and counts above are illustrative. Real plans use the actual PI calend
 - Skipping the pilot because the tool is "obviously good".
 - Measuring individuals by AI usage.
 - Waiting for a perfect baseline before starting. A rough one is enough.
-- Moving to L3 because a demo looked impressive.
+- Moving to M3 because a demo looked impressive.
 
 ## Review questions
 

@@ -7,34 +7,45 @@ This page sets the baseline every Azure workload inherits: how networks are shap
 
 > **Tenet:** Private by default, identity over secrets, encrypted everywhere. A team should have to write a justification to expose something, not to protect it.
 
+## In 60 seconds
+
+- **Why it matters:** Most serious incidents trace to an open data service, a stored credential, an open management port or an over-broad role. Temporary or permanent: to confirm, because this page does not say. See [Azure to AWS Migration](../11-azure-to-aws-migration/README.md).
+- **What you do:**
+    1. Put an NSG (network security group, a port filter) on every subnet, deny inbound.
+    2. Never allow SSH, RDP or WinRM from Any or the internet.
+    3. Reach data services through private endpoints; disable public access in Corp.
+    4. Send outbound traffic through the hub firewall using UDRs (custom routing rules).
+    5. Keep secrets in Key Vault and use managed identities.
+- **Start with:** [Azure Preventive Guardrails](preventive-guardrails.md) - Policy that enforces these baselines automatically.
+
 ## Why this matters
 
 Most Azure incidents with a customer-visible blast radius share a short list of causes: a data service reachable from the internet, a credential in a config file, a management port open to any source, an over-broad role. A baseline removes the entire list for every team at once. It also makes design review short: reviewers stop asking "is this storage account public?" and start asking whether this workload needs an exception to the answer.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AZ-056 | Must | Networks use one of two approved topologies: hub-spoke with a shared connectivity subscription, or Virtual WAN. Workload VNets peer to the hub; no workload VNet peers directly to another workload VNet without an ADR. | Resource Graph query of VNet peerings; Policy audit on peering; topology diagram checked into the landing-zone repo |
-| STD-AZ-057 | Must | Address space is allocated from a central plan (IPAM) with no overlaps between VNets or with on-premises ranges. | IPAM record compared with Resource Graph VNet inventory in CI; vending pipeline allocates ranges |
-| STD-AZ-058 | Must | Data services (Storage, SQL, Cosmos DB, Key Vault, Service Bus, Event Hubs, Container Registry, and others on the list owned by Security) are reached through private endpoints in Corp landing zones, with public network access disabled. | Policy deny on `publicNetworkAccess` (see [Azure Preventive Guardrails](preventive-guardrails.md)); Defender for Cloud recommendations |
-| STD-AZ-059 | Must | Private endpoint DNS uses the central private DNS zones linked to the hub, created by Policy `DeployIfNotExists`, and not per-workload private zones. | Policy compliance on private DNS zone group deployment; DNS resolution test in the pipeline |
-| STD-AZ-060 | Must | Every subnet has a network security group, and the default for inbound is deny. No NSG rule allows management ports (SSH, RDP, WinRM) from Any or from the Internet. | Policy `Deny` on NSG rules matching those conditions; Defender for Cloud recommendation; Activity Log alert on NSG changes |
-| STD-AZ-061 | Must | Management access to virtual machines uses Azure Bastion or just-in-time access, not public IPs. | Policy deny on public IP on network interfaces in Corp; Defender for Servers JIT status |
-| STD-AZ-062 | Must | Outbound internet traffic from workload subnets is routed through Azure Firewall (or an approved network virtual appliance) in the hub with user-defined routes; default outbound access for new subnets is disabled where the platform supports it. | Policy audit on route tables; UDR in IaC; firewall logs in the central workspace. Verify default outbound behaviour against current Azure documentation. |
-| STD-AZ-063 | Must | Firewall rules are managed as code through Azure Firewall Policy, with application rules by FQDN or FQDN tag for egress, and each rule has an owner and a reason. | Firewall Policy in Git; weekly report of rules without owner metadata |
-| STD-AZ-064 | Must | Internet-facing HTTP workloads sit behind Azure Front Door (or Application Gateway where Front Door does not fit) with a WAF policy in Prevention mode using the current managed rule set. | Policy requiring a WAF policy association; WAF logs in Log Analytics; quarterly rule review |
-| STD-AZ-065 | Must | TLS 1.2 or higher is required for all endpoints; certificates are managed (Key Vault integration, Front Door managed certificates) with automatic renewal. | Policy for minimum TLS version per service; Key Vault certificate expiry alert at 30 days |
-| STD-AZ-066 | Must | DDoS protection is enabled for public IPs in production according to the platform decision (DDoS Network Protection or IP Protection, verify current options and pricing). | Policy audit on VNets with public IPs; Defender for Cloud recommendation |
-| STD-AZ-067 | Must | Secrets, keys and certificates live in Azure Key Vault with the Azure RBAC permission model, soft delete and purge protection enabled, public access disabled and diagnostic logs on. | Policy definitions for Key Vault settings; Defender for Key Vault alerts |
-| STD-AZ-068 | Must | Workloads authenticate to Azure services with managed identities. User-assigned identities are used where several resources share an identity or a lifecycle matters; system-assigned otherwise. | Policy audit on resources with connection string or key use; code scan; STD-AZ-016 |
-| STD-AZ-069 | Must | Data at rest is encrypted. Platform-managed keys are the default; customer-managed keys in Key Vault or Managed HSM are required for Confidential and Restricted data classifications. | Policy requiring CMK on data services tagged with those classifications; Defender for Cloud recommendations |
-| STD-AZ-070 | Must | Virtual machine disks use encryption at host or platform-managed disk encryption as chosen by the platform, never unencrypted disks. | Policy audit on disk encryption; Defender for Servers |
-| STD-AZ-071 | Must | Production data stores have backups configured with a retention period matching the tier, stored in a separate vault or account with soft delete, tested by restore at least once a year. | Azure Backup or native backup Policy; restore test record. Retention values owned by [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md). |
-| STD-AZ-072 | Should | Flow logs (VNet flow logs, as the successor to NSG flow logs) are enabled for production networks with traffic analytics where the cost is justified. Verify current retirement dates for NSG flow logs. | Policy `DeployIfNotExists` for flow logs; cost review |
-| STD-AZ-073 | Must | Workloads are zone-redundant where the service supports it, in line with the workload tier. | Policy audit on zone redundancy for tiered services; architecture review |
-| STD-AZ-074 | Should | Container images come from the approved Azure Container Registry with vulnerability scanning and image signing enabled where supported. | Registry Policy; Defender for Containers findings |
-| STD-AZ-075 | Must | Service endpoints are not used as the primary private connectivity mechanism for new designs; private endpoints are. Exceptions are an ADR. | Policy audit on service endpoint configuration |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Networks use one of two approved topologies: hub-spoke with a shared connectivity subscription, or Virtual WAN. Workload VNets peer to the hub; no workload VNet peers directly to another workload VNet without an ADR. | Resource Graph query of VNet peerings; Policy audit on peering; topology diagram checked into the landing-zone repo |
+| Must | Address space is allocated from a central plan (IPAM) with no overlaps between VNets or with on-premises ranges. | IPAM record compared with Resource Graph VNet inventory in CI; vending pipeline allocates ranges |
+| Must | Data services (Storage, SQL, Cosmos DB, Key Vault, Service Bus, Event Hubs, Container Registry, and others on the list owned by Security) are reached through private endpoints in Corp landing zones, with public network access disabled. | Policy deny on `publicNetworkAccess` (see [Azure Preventive Guardrails](preventive-guardrails.md)); Defender for Cloud recommendations |
+| Must | Private endpoint DNS uses the central private DNS zones linked to the hub, created by Policy `DeployIfNotExists`, and not per-workload private zones. | Policy compliance on private DNS zone group deployment; DNS resolution test in the pipeline |
+| Must | Every subnet has a network security group, and the default for inbound is deny. No NSG rule allows management ports (SSH, RDP, WinRM) from Any or from the Internet. | Policy `Deny` on NSG rules matching those conditions; Defender for Cloud recommendation; Activity Log alert on NSG changes |
+| Must | Management access to virtual machines uses Azure Bastion or just-in-time access, not public IPs. | Policy deny on public IP on network interfaces in Corp; Defender for Servers JIT status |
+| Must | Outbound internet traffic from workload subnets is routed through Azure Firewall (or an approved network virtual appliance) in the hub with user-defined routes; default outbound access for new subnets is disabled where the platform supports it. | Policy audit on route tables; UDR in IaC; firewall logs in the central workspace. Verify default outbound behaviour against current Azure documentation. |
+| Must | Firewall rules are managed as code through Azure Firewall Policy, with application rules by FQDN or FQDN tag for egress, and each rule has an owner and a reason. | Firewall Policy in Git; weekly report of rules without owner metadata |
+| Must | Internet-facing HTTP workloads sit behind Azure Front Door (or Application Gateway where Front Door does not fit) with a WAF policy in Prevention mode using the current managed rule set. | Policy requiring a WAF policy association; WAF logs in Log Analytics; quarterly rule review |
+| Must | TLS 1.2 or higher is required for all endpoints; certificates are managed (Key Vault integration, Front Door managed certificates) with automatic renewal. | Policy for minimum TLS version per service; Key Vault certificate expiry alert at 30 days |
+| Must | DDoS protection is enabled for public IPs in production according to the platform decision (DDoS Network Protection or IP Protection, verify current options and pricing). | Policy audit on VNets with public IPs; Defender for Cloud recommendation |
+| Must | Secrets, keys and certificates live in Azure Key Vault with the Azure RBAC permission model, soft delete and purge protection enabled, public access disabled and diagnostic logs on. | Policy definitions for Key Vault settings; Defender for Key Vault alerts |
+| Must | Workloads authenticate to Azure services with managed identities. User-assigned identities are used where several resources share an identity or a lifecycle matters; system-assigned otherwise. | Policy audit on resources with connection string or key use; code scan |
+| Must | Data at rest is encrypted. Platform-managed keys are the default; customer-managed keys in Key Vault or Managed HSM are required for Confidential and Restricted data classifications. | Policy requiring CMK on data services tagged with those classifications; Defender for Cloud recommendations |
+| Must | Virtual machine disks use encryption at host or platform-managed disk encryption as chosen by the platform, never unencrypted disks. | Policy audit on disk encryption; Defender for Servers |
+| Must | Production data stores have backups configured with a retention period matching the tier, stored in a separate vault or account with soft delete, tested by restore at least once a year. | Azure Backup or native backup Policy; restore test record. Retention values owned by [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md). |
+| Should | Flow logs (VNet flow logs, as the successor to NSG flow logs) are enabled for production networks with traffic analytics where the cost is justified. Verify current retirement dates for NSG flow logs. | Policy `DeployIfNotExists` for flow logs; cost review |
+| Must | Workloads are zone-redundant where the service supports it, in line with the workload tier. | Policy audit on zone redundancy for tiered services; architecture review |
+| Should | Container images come from the approved Azure Container Registry with vulnerability scanning and image signing enabled where supported. | Registry Policy; Defender for Containers findings |
+| Must | Service endpoints are not used as the primary private connectivity mechanism for new designs; private endpoints are. Exceptions are an ADR. | Policy audit on service endpoint configuration |
 
 ## How it works
 
@@ -168,7 +179,7 @@ The GUID is a placeholder. Look up the built-in role definition ID in current do
 
 | Layer | Default | Stronger option | When required |
 |-------|---------|-----------------|---------------|
-| At rest, platform | Platform-managed keys on Azure storage and database services | Customer-managed keys in Key Vault or Managed HSM | Confidential and Restricted data (STD-AZ-069) |
+| At rest, platform | Platform-managed keys on Azure storage and database services | Customer-managed keys in Key Vault or Managed HSM | Confidential and Restricted data |
 | At rest, VM disks | Server-side encryption with platform-managed keys, encryption at host | Customer-managed keys | Same |
 | In transit | TLS 1.2 or higher | Mutual TLS at the edge for partner APIs | Partner contracts |
 | Application-level | None | Client-side or field-level encryption | Restricted data with a specific design requirement |

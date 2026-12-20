@@ -9,20 +9,31 @@ The Bi-weekly Project Update is a written update on a single project, published 
 
 > **Tenet:** Report progress against the commitment, not against activity. State the commitment, the current forecast, the confidence and what would change it.
 
+## In 60 seconds
+
+- **Why it matters:** Projects rarely fail suddenly. Small unreported slips pile up until recovery is expensive.
+- **What you do:**
+    1. Publish an update every two weeks if the project runs over 4 weeks or spans 2 or more teams.
+    2. State the commitment, current forecast, confidence and change since last update.
+    3. Forecast from the last 4 to 6 weeks of throughput, as a range.
+    4. Log every scope, date or budget change with who decided it.
+    5. List each risk with an owner, a mitigation and a trigger date.
+- **Start with:** [Weekly Status Report](weekly-status-report.md), the team-level companion that feeds this update.
+
 ## Why this matters
 
 Projects that run for quarters rarely fail suddenly. They fail by small, unreported slips: a dependency waits a week, scope grows by a feature, a risk is known by two engineers. A fortnightly written update with a forecast line and a change log makes drift visible while recovery options are still cheap, and it gives stakeholders a stable place to find the current truth instead of reconstructing it from chat.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MET-020 | Must | Every project over 4 weeks or involving 2 or more teams publishes a bi-weekly update | Project register; update archive |
-| STD-MET-021 | Must | The update states the commitment (scope and date), current forecast, confidence and the delta from last update | Template fields |
-| STD-MET-022 | Must | Scope, date and budget changes are recorded in the change log with the decider | Change log section |
-| STD-MET-023 | Must | Risks have owner, mitigation and trigger date; open decisions have decider and due date | Template; review |
-| STD-MET-024 | Should | Updates link to the design document, ADRs and the delivery dashboard | Link check |
-| STD-MET-025 | Should | The sponsor is named and acknowledges the update when status is Amber or Red | Sponsor reply |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every project over 4 weeks or involving 2 or more teams publishes a bi-weekly update | Project register; update archive |
+| Must | The update states the commitment (scope and date), current forecast, confidence and the delta from last update | Template fields |
+| Must | Scope, date and budget changes are recorded in the change log with the decider | Change log section |
+| Must | Risks have owner, mitigation and trigger date; open decisions have decider and due date | Template; review |
+| Should | Updates link to the design document, ADRs and the delivery dashboard | Link check |
+| Should | The sponsor is named and acknowledges the update when status is Amber or Red | Sponsor reply |
 
 ## How it works
 

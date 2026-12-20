@@ -7,11 +7,16 @@ An EWP is an engineering work plan. Each accepted EWR is broken down into one. T
 
 > **Tenet:** Plan until the next step is obvious, then stop planning and start building.
 
-## In one minute
+## In 60 seconds
 
-- An EWP turns one EWR into a design, an estimate, a list of capability work and a list of risks.
-- SAs and SEs decompose the requirement. They own the design document and the rough estimate.
-- A plan review checks the EWP before work items are created.
+- **Why it matters:** Without a plan, you find hidden dependencies in week four. Engineers wait on another team and the quarter's commitment fails.
+- **What you do:**
+    1. Restate the EWR outcome in your own words.
+    2. Split the work into parts a team can build in a quarter.
+    3. Link the design document and the ROM estimate; do not copy them.
+    4. List each dependency with a named person who confirmed it in writing.
+    5. Hold and record a plan review before creating work items.
+- **Start with:** [Design Documents and ROM Estimates](design-documents-and-rom-estimates.md) to write the design and estimate your plan links to.
 
 ## Why this matters
 
@@ -21,15 +26,15 @@ An EWP would have listed that dependency on day one. The Program team could have
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-WF-020 | Must | Every accepted EWR has exactly one EWP, linked both ways, before any work item is created for it. | Link field on EWR and EWP; tracker rule that blocks work items without an EWP (tool TBD) |
-| STD-WF-021 | Must | The EWP contains the sections listed in this page: scope, decomposition, design link, ROM link, dependencies, risks, capability mapping and plan review record. | EWP template with required sections |
-| STD-WF-022 | Must | An SA is named as plan owner and an SE as co-owner. Their names appear on the EWP. | Owner fields on the EWP |
-| STD-WF-023 | Must | Each dependency in the EWP names the other team, what is needed, by when and who confirmed it. | Dependency table; confirmation recorded |
-| STD-WF-024 | Must | Each risk has a likelihood, an impact, an owner and a next action. | Risk table; checked at plan review |
-| STD-WF-025 | Must | A plan review is held and recorded before the EWP is marked ready for build. | Plan review record on the EWP; sign-off field |
-| STD-WF-026 | Should | If the design changes in a way that alters scope or the estimate, the EWP is updated within 3 working days. The 3-day figure is an illustrative default. | EWP last-updated date compared with design change date; sampled quarterly |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every accepted EWR has exactly one EWP, linked both ways, before any work item is created for it. | Link field on EWR and EWP; tracker rule that blocks work items without an EWP (tool TBD) |
+| Must | The EWP contains the sections listed in this page: scope, decomposition, design link, ROM link, dependencies, risks, capability mapping and plan review record. | EWP template with required sections |
+| Must | An SA is named as plan owner and an SE as co-owner. Their names appear on the EWP. | Owner fields on the EWP |
+| Must | Each dependency in the EWP names the other team, what is needed, by when and who confirmed it. | Dependency table; confirmation recorded |
+| Must | Each risk has a likelihood, an impact, an owner and a next action. | Risk table; checked at plan review |
+| Must | A plan review is held and recorded before the EWP is marked ready for build. | Plan review record on the EWP; sign-off field |
+| Should | If the design changes in a way that alters scope or the estimate, the EWP is updated within 3 working days. The 3-day figure is an illustrative default. | EWP last-updated date compared with design change date; sampled quarterly |
 
 ## What an EWP contains
 
@@ -138,7 +143,7 @@ If any piece is a one-way door, it goes on to the design review described in [De
 
 ## Worked example
 
-An EWR asks for daily fare totals by route. The SA splits it into three parts: a data extraction job, a summary table and an export file. The SE checks that the extraction job can read the source without extra access. The SE finds that access requires a ticket to another team with a five-day turnaround. That goes into dependencies. The ROM range is two to four weeks of engineering time, Medium confidence. The risk table lists the access ticket and one unknown: the source schema may change. The plan review approves with one action: confirm the ticket. Work items are then created under the capability the team uses. The numbers here are illustrative.
+An EWR asks for daily fare totals by route. The SA splits it into three parts: a data extraction job, a summary table and an export file. The SE checks that the extraction job can read the source without extra access. The SE finds that access requires a ticket to another team with a five-day turnaround. That goes into dependencies. The ROM range is 3 to 11 engineer-weeks (expected 5.5), Medium confidence, using the same sample table as [Design Documents and ROM Estimates](design-documents-and-rom-estimates.md), which owns the range. The risk table lists the access ticket and one unknown: the source schema may change. The plan review approves with one action: confirm the ticket. Work items are then created under the capability the team uses. The numbers here are illustrative.
 
 ## Try it
 

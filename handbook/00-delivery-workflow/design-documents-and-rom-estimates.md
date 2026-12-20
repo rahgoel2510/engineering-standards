@@ -7,11 +7,16 @@ Every EWP needs a design document and an estimate. This page sets the minimum fo
 
 > **Tenet:** An estimate is a range with reasons. A single number hides what we do not know.
 
-## In one minute
+## In 60 seconds
 
-- Write a short design document before building. Use the template. Two to six pages is normal.
-- Give the estimate as a range, with assumptions, a confidence level and a list of what would change it.
-- Ask for a Bar Raiser or ARC review when a one-way door or a large cost is involved.
+- **Why it matters:** A single date hides what you do not know. When an assumption breaks, the team is late and nobody can say why.
+- **What you do:**
+    1. Write a short design document from the template before building.
+    2. Size each part as low, expected and high.
+    3. Write your assumptions and pick a confidence level.
+    4. List at least three re-estimate triggers.
+    5. Send any one-way door to the Architecture Committee (ARC) first.
+- **Start with:** [Design Document Template](../09-templates/design-document-template.md) to get the minimum sections ready to fill.
 
 ## Why this matters
 
@@ -21,16 +26,16 @@ A range with assumptions would have told leadership what to watch. It would also
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-WF-027 | Must | Every EWP links a design document that has the minimum sections in this page. | Design document template; EWP plan review checks the link |
-| STD-WF-028 | Must | The design document states its door classification and the cost of reversing the decision. | Header field in the [design document template](../09-templates/design-document-template.md) |
-| STD-WF-029 | Must | Every ROM estimate is a range with low, expected and high values. A single number is not accepted. | ROM template fields; plan review |
-| STD-WF-030 | Must | Every ROM estimate lists its assumptions and a confidence level of High, Medium or Low. | ROM template fields |
-| STD-WF-031 | Must | Every ROM estimate lists its re-estimate triggers. | ROM template field; checked at plan review |
-| STD-WF-032 | Must | A design with a one-way door goes to ARC as a Tier 1 review before build starts. | ARC intake record; see [Design Review Process](../06-architecture-governance/design-review-process.md) |
-| STD-WF-033 | Should | A Bar Raiser reviews any design that meets a trigger listed below. | Bar Raiser assignment on the review record |
-| STD-WF-034 | Should | The estimate is revisited after the design is approved and after any trigger fires. The new range is saved next to the old one. | ROM history log in the estimate document |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every EWP links a design document that has the minimum sections in this page. | Design document template; EWP plan review checks the link |
+| Must | The design document states its door classification and the cost of reversing the decision. | Header field in the [design document template](../09-templates/design-document-template.md) |
+| Must | Every ROM estimate is a range with low, expected and high values. A single number is not accepted. | ROM template fields; plan review |
+| Must | Every ROM estimate lists its assumptions and a confidence level of High, Medium or Low. | ROM template fields |
+| Must | Every ROM estimate lists its re-estimate triggers. | ROM template field; checked at plan review |
+| Must | A design with a one-way door goes to ARC as an R1 review before build starts. | ARC intake record; see [Design Review Process](../06-architecture-governance/design-review-process.md) |
+| Should | A Bar Raiser reviews any design that meets a trigger listed below. | Bar Raiser assignment on the review record |
+| Should | The estimate is revisited after the design is approved and after any trigger fires. The new range is saved next to the old one. | ROM history log in the estimate document |
 
 ## The minimum design document
 
@@ -54,7 +59,7 @@ Write in full sentences. Use short diagrams. Aim for a document that a new engin
 
 ## A simple ROM method
 
-ROM stands for rough order of magnitude. It is meant to be quick. Use these steps.
+ROM means a ballpark estimate (the letters stand for rough order of magnitude). It is meant to be quick. Use these steps.
 
 **How to build a ROM estimate**
 
@@ -137,7 +142,7 @@ The width of the range is the message. Three to eleven weeks is honest.
 
 | Situation | Review |
 |-----------|--------|
-| The design has a one-way door | ARC Tier 1 review |
+| The design has a one-way door | ARC R1 review |
 | A new technology or a new AWS service for the team | Bar Raiser |
 | Cost, risk or customer impact is large. The size cut-off is TBD. | Bar Raiser, and ARC if advised |
 | Work touches shared data contracts or other teams' APIs | Bar Raiser |
@@ -152,7 +157,7 @@ AWS Kiro and GitHub Copilot can draft design sections, suggest alternatives and 
 
 ## Worked example
 
-An SA drafts a design for the fare totals export. The classification is two-way with one one-way part: the format of the export file, which other teams will start reading. The SA asks a Bar Raiser to review only that part. The Bar Raiser asks for a version field in the file. The design is updated. The ROM is 3 to 11 weeks, Medium confidence. After the design review, the extraction part is clearer, so the SE re-estimates it down from 4 to 3 weeks at the high end. Both versions are kept in the history log. The TPM sees the change in the next update.
+An SA drafts a design for the fare totals export. The classification is two-way with one one-way part: the format of the export file, which other teams will start reading. The SA asks a Bar Raiser to review only that part. The Bar Raiser asks for a version field in the file. The design is updated. The first ROM is 3 to 11 weeks (the sample table above), Medium confidence. After the design review, the extraction part is clearer, so the SE re-estimates its high value down from 4 to 3 weeks. The total high becomes 10, so the range is 3 to 10 weeks. Both versions are kept in the history log. The TPM sees the change in the next update.
 
 ## Try it
 

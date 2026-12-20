@@ -7,11 +7,15 @@ This glossary explains every term used in the delivery workflow in plain words. 
 
 > **Tenet:** If two people use one word for two things, the process has a hole. Define the word once, here.
 
-## In one minute
+## In 60 seconds
 
-- Short names such as EWR, EWP, SA, SE and UMB are used as given. Their expansions are listed as TBD unless confirmed.
-- Each term has a plain meaning and a link to the page where it is used.
-- The "To confirm" list shows what the Program team and leads still need to settle.
+- **Why it matters:** A new engineer hears EWR, EWP, ROM, UMB and PI in one meeting. Without a glossary, they spend a month guessing.
+- **What you do:**
+    1. Scan the terms table once, before reading other workflow pages.
+    2. Check any short name you meet against the table.
+    3. Write short names as they appear; never add your own expansion.
+    4. Check the "To confirm" list for open questions.
+- **Start with:** [Delivery Workflow: From PI to Production](README.md) to see the whole flow these terms describe.
 
 ## Why this matters
 
@@ -21,11 +25,11 @@ It also protects the process. When "ready" means one thing to the Program team a
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-WF-068 | Must | Pages, templates and work items in the delivery flow use the terms in this glossary with the meanings given here. | Reviewer check on pull requests that change pages in this section |
-| STD-WF-069 | Must | A short name whose long form is not confirmed is written as the short name only. Nobody adds an expansion without a confirmed source. | Review check; the "To confirm" list in this page |
-| STD-WF-070 | Should | New hires are pointed to this page in their first week. | Onboarding checklist item (owner TBD) |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Pages, templates and work items in the delivery flow use the terms in this glossary with the meanings given here. | Reviewer check on pull requests that change pages in this section |
+| Must | A short name whose long form is not confirmed is written as the short name only. Nobody adds an expansion without a confirmed source. | Review check; the "To confirm" list in this page |
+| Should | New hires are pointed to this page in their first week. | Onboarding checklist item (owner TBD) |
 
 ## Terms
 
@@ -41,7 +45,7 @@ It also protects the process. When "ready" means one thing to the Program team a
 | SE | A role that works with the SA on decomposition, design and estimates. | [EWP: Engineering Work Plan](ewp-engineering-work-plan.md) |
 | Design document | A short written plan of what will be built and why. | [Design Documents and ROM Estimates](design-documents-and-rom-estimates.md) |
 | Boilerplate estimate | A quick, standard-shaped estimate. The exact format is TBD. | [Design Documents and ROM Estimates](design-documents-and-rom-estimates.md) |
-| ROM estimate | Rough order of magnitude. A range of effort, with assumptions and a confidence level. | [Design Documents and ROM Estimates](design-documents-and-rom-estimates.md) |
+| ROM estimate | A ballpark estimate (rough order of magnitude): a range of effort, with assumptions and a confidence level. | [Design Documents and ROM Estimates](design-documents-and-rom-estimates.md) |
 | Capability | A home for related engineering work. UMB is one. | [Capabilities and Work Items](capabilities-and-work-items.md) |
 | UMB | A capability under which engineering work can start. | [Capabilities and Work Items](capabilities-and-work-items.md) |
 | Work item | A piece of work with a visible result, inside a capability. | [Capabilities and Work Items](capabilities-and-work-items.md) |

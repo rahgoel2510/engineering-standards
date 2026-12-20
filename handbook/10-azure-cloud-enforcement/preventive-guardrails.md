@@ -7,6 +7,17 @@ Preventive guardrails make a class of mistake impossible rather than merely disc
 
 > **Tenet:** A deny policy at a management group is a one-way door for every team beneath it. Write it narrowly, test it in audit mode, then in a canary scope, and never let an engineer discover it in production at 2 a.m.
 
+## In 60 seconds
+
+- **Why it matters:** A stolen owner-level role could open storage to the internet or switch off logging. Policy makes those moves impossible or loud. Temporary or permanent: to confirm, because this page does not say. See [Azure to AWS Migration](../11-azure-to-aws-migration/README.md).
+- **What you do:**
+    1. Assign the baseline Azure Policy at the Cubic root, managed as code.
+    2. Allow resources only in approved Regions.
+    3. Deny public blob access and require HTTPS on storage accounts.
+    4. Test a new deny in audit mode, then a canary scope, then everywhere.
+    5. Keep standing human access at Reader; make Owner eligible in PIM (time-limited admin rights).
+- **Start with:** [Azure Detective Guardrails](detective-guardrails.md) - it catches what prevention cannot stop.
+
 ## Why this matters
 
 A realistic worst case in Azure is a compromised owner-level role on a workload subscription. The attacker's first moves are to create resources in a Region you do not watch, open a storage account to the internet, add a role assignment that survives the cleanup, and turn off the diagnostics that would show it. Policy can make the first three impossible or loud, and PIM shrinks how often anyone holds the rights to try. Preventive controls are also cheap to operate: a deny that works produces no findings and no tickets. The cost is paid at design time, in the pipeline, which is where we want it.
@@ -15,23 +26,23 @@ One Azure-specific point: Azure Policy is not an identity control. A deny effect
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AZ-011 | Must | The baseline Policy initiatives below are assigned at the Cubic root management group (or each non-Sandbox child) and managed as code through a pipeline. | CI job that compares live assignments (Resource Graph `policyresources`, or the Policy REST API) with the Git repo; drift alert |
-| STD-AZ-012 | Must | Resources can be created only in approved Regions (list TBD, plus a paired DR Region TBD), with documented exceptions for global resources. | Policy `Allowed locations` assigned with `Deny`; Resource Graph weekly query for resources outside approved Regions, expected zero |
-| STD-AZ-013 | Must | Storage accounts deny public blob access, require secure transfer (HTTPS) and a minimum TLS version, and deny shared key access unless an exception is recorded. | Built-in Policy definitions for those settings in the baseline initiative, effect Deny; Defender for Cloud recommendations |
-| STD-AZ-014 | Must | Data services (SQL, Cosmos DB, Key Vault, Storage, Service Bus, Event Hubs and others in the data-plane list TBD) deny public network access in Corp subscriptions and require private endpoints. | Policy assignments with Deny or `DeployIfNotExists`; Defender for Cloud network recommendations |
-| STD-AZ-015 | Must | Security tooling (diagnostic settings to the central workspace, Defender for Cloud plans, Activity Log export) is deployed by Policy and cannot be removed by workload principals. | `DeployIfNotExists` and `DenyAction` assignments; custom RBAC role without `Microsoft.Insights/diagnosticSettings/delete` for workload principals; alert on denied attempts |
-| STD-AZ-016 | Must | Resources that support it require managed identities rather than stored credentials: no connection strings with keys in app settings where an identity-based connection exists. | Policy audit (Deny for new resources once the exception count is zero); code scan in CI |
-| STD-AZ-017 | Should | Virtual machine and managed disk SKUs are restricted to an approved list in Prod and NonProd landing zones; GPU or very large SKUs require an exception. | Policy `Allowed virtual machine size SKUs` (Deny); Cost Management anomaly review |
-| STD-AZ-018 | Must | Policy changes follow the change procedure on this page: audit mode first, canary scope, soak period, two Platform Security reviewers. | Pull request template and required reviewers on the Policy repo; `enforcementMode` recorded in assignment history |
-| STD-AZ-019 | Must | Standing human role assignments at subscription scope or above are limited to Reader. Contributor, Owner and User Access Administrator are Eligible in PIM only. | PIM role settings exported to Git; Entra ID access review; Sentinel rule for permanent assignments of privileged roles |
-| STD-AZ-020 | Must | PIM activation for privileged roles requires justification, multifactor authentication and a maximum activation duration of 4 hours (1 hour for Owner and User Access Administrator); Owner activations require approval. | PIM role settings in Git; exported audit history |
-| STD-AZ-021 | Must | Role assignments are made to Entra ID groups, not to individual users, except for break-glass accounts. | Resource Graph or Azure Authorization query for user principals with role assignments; weekly report |
-| STD-AZ-022 | Must | Custom roles and role assignments that include `Microsoft.Authorization/roleAssignments/write` are limited to the vending pipeline and the platform team; teams that need to grant access use the delegated-assignment pattern below. | Custom role definitions in Git; Policy audit of role assignment conditions; Activity Log alert on role assignment writes outside the pipeline |
-| STD-AZ-023 | Must | Resources tagged `exception-id` have a matching exemption record with an expiry date; untracked exemptions are removed. | Daily job compares Policy exemptions to the registry; see [Azure Exceptions Process](exceptions-process.md) |
-| STD-AZ-024 | Should | Policy `modify` and `append` effects are used for defaults (tags, diagnostic settings); Deny is used for conditions that are never legitimate. | Initiative review at the quarterly governance meeting |
-| STD-AZ-025 | Must | Service principals and app registrations used by workloads have no client secrets or certificates with expiry beyond TBD days; federated credentials or managed identities are preferred. | Entra ID app credential report in Sentinel or a scheduled Graph query; Defender for Cloud identity recommendations |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | The baseline Policy initiatives below are assigned at the Cubic root management group (or each non-Sandbox child) and managed as code through a pipeline. | CI job that compares live assignments (Resource Graph `policyresources`, or the Policy REST API) with the Git repo; drift alert |
+| Must | Resources can be created only in approved Regions (list TBD, plus a paired DR Region TBD), with documented exceptions for global resources. | Policy `Allowed locations` assigned with `Deny`; Resource Graph weekly query for resources outside approved Regions, expected zero |
+| Must | Storage accounts deny public blob access, require secure transfer (HTTPS) and a minimum TLS version, and deny shared key access unless an exception is recorded. | Built-in Policy definitions for those settings in the baseline initiative, effect Deny; Defender for Cloud recommendations |
+| Must | Data services (SQL, Cosmos DB, Key Vault, Storage, Service Bus, Event Hubs and others in the data-plane list TBD) deny public network access in Corp subscriptions and require private endpoints. | Policy assignments with Deny or `DeployIfNotExists`; Defender for Cloud network recommendations |
+| Must | Security tooling (diagnostic settings to the central workspace, Defender for Cloud plans, Activity Log export) is deployed by Policy and cannot be removed by workload principals. | `DeployIfNotExists` and `DenyAction` assignments; custom RBAC role without `Microsoft.Insights/diagnosticSettings/delete` for workload principals; alert on denied attempts |
+| Must | Resources that support it require managed identities rather than stored credentials: no connection strings with keys in app settings where an identity-based connection exists. | Policy audit (Deny for new resources once the exception count is zero); code scan in CI |
+| Should | Virtual machine and managed disk SKUs are restricted to an approved list in Prod and NonProd landing zones; GPU or very large SKUs require an exception. | Policy `Allowed virtual machine size SKUs` (Deny); Cost Management anomaly review |
+| Must | Policy changes follow the change procedure on this page: audit mode first, canary scope, soak period, two Platform Security reviewers. | Pull request template and required reviewers on the Policy repo; `enforcementMode` recorded in assignment history |
+| Must | Standing human role assignments at subscription scope or above are limited to Reader. Contributor, Owner and User Access Administrator are Eligible in PIM only. | PIM role settings exported to Git; Entra ID access review; Sentinel rule for permanent assignments of privileged roles |
+| Must | PIM activation for privileged roles requires justification, multifactor authentication and a maximum activation duration of 4 hours (1 hour for Owner and User Access Administrator); Owner activations require approval. | PIM role settings in Git; exported audit history |
+| Must | Role assignments are made to Entra ID groups, not to individual users, except for break-glass accounts. | Resource Graph or Azure Authorization query for user principals with role assignments; weekly report |
+| Must | Custom roles and role assignments that include `Microsoft.Authorization/roleAssignments/write` are limited to the vending pipeline and the platform team; teams that need to grant access use the delegated-assignment pattern below. | Custom role definitions in Git; Policy audit of role assignment conditions; Activity Log alert on role assignment writes outside the pipeline |
+| Must | Resources tagged `exception-id` have a matching exemption record with an expiry date; untracked exemptions are removed. | Daily job compares Policy exemptions to the registry; see [Azure Exceptions Process](exceptions-process.md) |
+| Should | Policy `modify` and `append` effects are used for defaults (tags, diagnostic settings); Deny is used for conditions that are never legitimate. | Initiative review at the quarterly governance meeting |
+| Must | Service principals and app registrations used by workloads have no client secrets or certificates with expiry beyond TBD days; federated credentials or managed identities are preferred. | Entra ID app credential report in Sentinel or a scheduled Graph query; Defender for Cloud identity recommendations |
 
 ## How it works
 
@@ -126,9 +137,9 @@ Use the least privileged role that can write tags rather than Contributor, where
 
 | Topic | Standard | Mechanism |
 |-------|----------|-----------|
-| Human access | Entra ID groups mapped to roles at the narrowest scope; no direct user assignments | Resource Graph query; STD-AZ-021 |
-| Privileged access | Eligible through PIM, activated with justification and MFA | PIM settings in Git; STD-AZ-019, STD-AZ-020 |
-| Machine access | Managed identities or federated credentials; no secrets in pipelines | STD-AZ-025; see [Azure Infrastructure as Code](infrastructure-as-code.md) |
+| Human access | Entra ID groups mapped to roles at the narrowest scope; no direct user assignments | Resource Graph query |
+| Privileged access | Eligible through PIM, activated with justification and MFA | PIM settings in Git |
+| Machine access | Managed identities or federated credentials; no secrets in pipelines | See [Azure Infrastructure as Code](infrastructure-as-code.md) |
 | Least privilege | Built-in roles first; custom roles only when no built-in fits, held in Git | Custom role repo; quarterly access review |
 | Delegated assignment | Team leads may assign a named list of roles within their own subscription, using a role-assignment condition that limits which roles and principal types may be assigned | Role assignment condition (ABAC for delegation) in the vending stack; verify current syntax in Azure documentation |
 | Deny assignments | Prefer Policy `DenyAction` and deployment stack deny settings; do not rely on hand-made deny assignments | Deployment stack deny settings, covered in the IaC page |

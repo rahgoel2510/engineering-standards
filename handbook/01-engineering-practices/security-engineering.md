@@ -7,24 +7,35 @@ Security is a property of how software is designed, built and operated, not a re
 
 > **Tenet:** Security is a shared responsibility with a single accountable owner per service; we prevent by default, detect everything else, and fix on a clock.
 
+## In 60 seconds
+
+- **Why it matters:** One committed access key with broad permissions can expose a customer data bucket. Layered controls mean one mistake is not enough.
+- **What you do:**
+    1. Threat model every new service before you build it.
+    2. Use IAM roles and single sign-on (SSO); keep no long-lived keys in code.
+    3. Store secrets in a managed store and rotate them every 90 days or less.
+    4. Grant least privilege: no wildcard action on a wildcard resource.
+    5. Fix critical vulnerabilities within 7 days and high ones within 30.
+- **Start with:** [Preventive Guardrails (SCPs and IAM)](../04-aws-cloud-enforcement/preventive-guardrails.md), which enforces these rules in the cloud account.
+
 ## Why this matters
 
 A developer commits an access key to a private repository "just for testing". A bot finds it within minutes of the repo being mirrored to a less-protected system; the key has broad S3 permissions and is used to read a customer export bucket. The root causes are layered: a long-lived credential existed at all, it had far more permission than its use required, and no scanner blocked the commit. Each layer is a control we require so that one human mistake is not enough.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|---|---|---|---|
-| STD-SEC-001 | Must | Every new service or material change to trust boundaries has a threat model (STRIDE or equivalent) reviewed before build. | Design review gate; threat model linked in design doc |
-| STD-SEC-002 | Must | No long-lived credentials in code, config or CI. Workloads use IAM roles; CI uses OIDC federation; humans use SSO with MFA. | Secret scanning in CI and pre-receive; IAM Access Analyzer; AWS Config rule for IAM user access keys |
-| STD-SEC-003 | Must | Secrets are stored in a managed secret store (AWS Secrets Manager or SSM Parameter Store SecureString), rotated at 90 days or less, and never logged. | Config rule on rotation; log redaction tests; secret scan |
-| STD-SEC-004 | Must | IAM policies follow least privilege: no wildcard action on wildcard resource, no `iam:PassRole` on `*`. Policies are reviewed by a qualified reviewer. | IAM Access Analyzer policy validation in CI; SCP deny rules |
-| STD-SEC-005 | Must | Data is encrypted in transit (TLS 1.2 or higher) and at rest with customer-managed or AWS-managed KMS keys; data classification determines the key policy. | Config rules for S3, EBS, RDS encryption; TLS policy checks on load balancers |
-| STD-SEC-006 | Must | Dependencies are scanned on every build; critical and high vulnerabilities are remediated within the SLA below. | SCA tool gate in CI; vulnerability dashboard |
-| STD-SEC-007 | Should | Builds produce a software bill of materials (SBOM) and signed artifacts; production accepts only signed images from the trusted registry. | Pipeline output; admission policy or ECS/EKS image policy |
-| STD-SEC-008 | Must | All inputs crossing a trust boundary are validated at the boundary; authorization is checked on every request server-side. | Code review checklist for API paths; DAST and authorization tests |
-| STD-SEC-009 | Must | Security-relevant events (authentication, authorization failure, privilege change, data export) are logged to a tamper-resistant central store retained for TBD days per policy. | Org CloudTrail and log archive account; Config rule for log integrity |
-| STD-SEC-010 | Should | Teams practice a security incident drill (for example a leaked-credential scenario) at least annually. | Drill record in the team's operational review |
+| Level | Statement | Verified by |
+|---|---|---|
+| Must | Every new service or material change to trust boundaries has a threat model (STRIDE or equivalent) reviewed before build. | Design review gate; threat model linked in design doc |
+| Must | No long-lived credentials in code, config or CI. Workloads use IAM roles; CI uses OIDC federation; humans use SSO with MFA. | Secret scanning in CI and pre-receive; IAM Access Analyzer; AWS Config rule for IAM user access keys |
+| Must | Secrets are stored in a managed secret store (AWS Secrets Manager or SSM Parameter Store SecureString), rotated at 90 days or less, and never logged. | Config rule on rotation; log redaction tests; secret scan |
+| Must | IAM policies follow least privilege: no wildcard action on wildcard resource, no `iam:PassRole` on `*`. Policies are reviewed by a qualified reviewer. | IAM Access Analyzer policy validation in CI; SCP deny rules |
+| Must | Data is encrypted in transit (TLS 1.2 or higher) and at rest with KMS keys. Data stores holding customer data or personal data (PII) must use customer-managed keys; AWS-managed keys are acceptable for other data. Data classification determines the key policy. | Config rules for S3, EBS, RDS encryption; TLS policy checks on load balancers |
+| Must | Dependencies are scanned on every build; critical and high vulnerabilities are remediated within the SLA below. | SCA tool gate in CI; vulnerability dashboard |
+| Should | Builds produce a software bill of materials (SBOM) and signed artifacts; production accepts only signed images from the trusted registry. | Pipeline output; admission policy or ECS/EKS image policy |
+| Must | All inputs crossing a trust boundary are validated at the boundary; authorization is checked on every request server-side. | Code review checklist for API paths; DAST and authorization tests |
+| Must | Security-relevant events (authentication, authorization failure, privilege change, data export) are logged to a tamper-resistant central store retained for TBD days per policy. | Org CloudTrail and log archive account; Config rule for log integrity |
+| Should | Teams practice a security incident drill (for example a leaked-credential scenario) at least annually. | Drill record in the team's operational review |
 
 ## How it works
 
@@ -130,7 +141,7 @@ Validate input by allow-list at the boundary and encode output by context. Use p
 | Decision | Option A | Option B | Guidance |
 |---|---|---|---|
 | Secret store | Secrets Manager (rotation built in, higher cost) | SSM SecureString (cheaper, rotation DIY) | Secrets Manager for credentials needing rotation; SSM for configuration-grade secrets |
-| Encryption keys | AWS-managed keys | Customer-managed KMS keys | CMK when you need key policy control, cross-account use, or auditability; otherwise managed keys |
+| Encryption keys | AWS-managed keys | Customer-managed KMS keys | CMK is required for customer data and personal data, and also when you need key policy control, cross-account use, or auditability; AWS-managed keys are fine for other data |
 | SAST/SCA gate | Block on high | Warn only | Block on critical and high from day one for new code; warn for existing findings while a baseline is burned down |
 | Pen test | Annual external | Continuous bug bounty | Internet-facing or regulated systems: annual external at minimum; scope TBD |
 

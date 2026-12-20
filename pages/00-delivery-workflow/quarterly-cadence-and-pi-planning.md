@@ -10,11 +10,16 @@ Cubic CTS plans and delivers work in quarters. Each quarter starts with PI plann
 
 > **Tenet:** Every quarter proves the last one, builds the next one and holds PI planning. Capacity is shared, so say what you will not do.
 
-## In one minute
+## In 60 seconds
 
-- Quarters are named CY plus the two-digit year plus Q and the number. Today is CY26 Q4.
-- In every quarter, teams validate last quarter's build, build next quarter's scope, and hold PI planning.
-- Commit only to what capacity supports. Say how confident you are. Name what carries over.
+- **Why it matters:** Plan a quarter at full headcount and forget validation, and builders block on testers. Leadership hears "we are late" with no clear cause.
+- **What you do:**
+    1. Name the quarter as CYyy Qn, for example CY26 Q4.
+    2. Split the plan into validate, build and PI planning streams.
+    3. State capacity after leave, on-call and validation work.
+    4. Mark each commitment High, Medium or Low confidence.
+    5. Turn every Low item into a discovery task, not a commitment.
+- **Start with:** [EWR Intake and Triage](ewr-intake-and-triage.md) to see what feeds your PI plan.
 
 ## Why this matters
 
@@ -24,15 +29,15 @@ The cause was a plan with one stream instead of three. Naming the three streams 
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-WF-006 | Must | Quarters are named `CYyy Qn` (for example CY26 Q4) in every plan, work item and report. | Naming check in the PI planning template; tracker field values |
-| STD-WF-007 | Must | The PI plan has three sections: validate last quarter, build next quarter, plan the quarter after. Each has an owner and a capacity share. | PI planning output template; review by the TPM |
-| STD-WF-008 | Must | Each team states its capacity for the quarter, after holidays, leave, on-call and the validation stream. | Capacity field on the team plan; EM sign-off |
-| STD-WF-009 | Must | Each commitment carries a confidence level of High, Medium or Low, with a reason for anything below High. | Confidence column in the PI plan |
-| STD-WF-010 | Must | Total committed work does not exceed stated capacity. An illustrative default is to hold back a buffer; the buffer size is TBD. | Capacity check in the PI planning checklist |
-| STD-WF-011 | Should | Work that did not finish is listed as carry-over with a reason and a new owner or date. | Carry-over section of the next PI plan |
-| STD-WF-012 | Should | Every PI plan names its top risks and its dependencies on other teams, and each has an owner. | Risk and dependency tables in the PI plan; checked at the plan review |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Quarters are named `CYyy Qn` (for example CY26 Q4) in every plan, work item and report. | Naming check in the PI planning template; tracker field values |
+| Must | The PI plan has three sections: validate last quarter, build next quarter, plan the quarter after. Each has an owner and a capacity share. | PI planning output template; review by the TPM |
+| Must | Each team states its capacity for the quarter, after holidays, leave, on-call and the validation stream. | Capacity field on the team plan; EM sign-off |
+| Must | Each commitment carries a confidence level of High, Medium or Low, with a reason for anything below High. | Confidence column in the PI plan |
+| Must | Total committed work does not exceed stated capacity. An illustrative default is to hold back a buffer; the buffer size is TBD. | Capacity check in the PI planning checklist |
+| Should | Work that did not finish is listed as carry-over with a reason and a new owner or date. | Carry-over section of the next PI plan |
+| Should | Every PI plan names its top risks and its dependencies on other teams, and each has an owner. | Risk and dependency tables in the PI plan; checked at the plan review |
 
 ## How quarters are named
 

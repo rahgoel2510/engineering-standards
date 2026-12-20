@@ -5,10 +5,21 @@
 
 A Request for Comments (RFC) proposes a change that needs broad input before a decision: a new standard, a shared platform change, a cross-team API or a technology radar move. Compared with a design document, an RFC is aimed at gathering feedback from many teams over a defined comment period, and its main output is a decision or a refined design. Use it together with [How to Propose a Change](../how-to-propose-a-change.md). Copy the block below.
 
+## In 60 seconds
+
+- **Why it matters:** A change that affects many teams but skips wide feedback gets resisted or ignored. Teams then learn about it after it is decided.
+- **What you do:**
+    1. Write a summary that stands alone in under a minute.
+    2. Back the motivation with data, not opinion.
+    3. Estimate the effort to comply for each affected team.
+    4. Open a comment period: 10 business days for standards, 5 for others, then submit to the committee 5 business days before it meets.
+    5. Log each comment and its resolution, then record the decision.
+- **Start with:** [How to Propose a Change](../how-to-propose-a-change.md) to see where the RFC fits in the route.
+
 ## How to use this template
 
 - Use an RFC when the change affects several teams or the handbook itself. Use a [design document](design-document-template.md) for a single system's design.
-- Open a comment period of at least 10 business days for standards changes and 5 business days for other proposals.
+- Open a comment period of at least 10 business days for standards changes and 5 business days for other proposals, then submit to the committee at least 5 business days before it meets. These timings are owned by [How to Propose a Change](../how-to-propose-a-change.md).
 - Announce the RFC in the engineering channel (TBD) and invite named reviewers.
 - Record each comment's resolution. Close with a decision note and an [ADR](adr-template.md) if the outcome is a one-way door.
 - Door classification: see [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md).
@@ -22,7 +33,7 @@ Header
 - Author(s): TBD         Sponsor: TBD         Decider: TBD (ARC or named lead)
 - Status: Draft / Open for comment / Decided / Withdrawn
 - Opened: YYYY-MM-DD     Comment closes: YYYY-MM-DD     Decision by: YYYY-MM-DD
-- Door: one-way / two-way     Tier: 1 / 2 / 3
+- Door: one-way / two-way     Review level: R1 / R2 / R3
 - Affected teams: TBD
 
 ## Summary

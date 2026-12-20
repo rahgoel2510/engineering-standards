@@ -7,6 +7,19 @@ A feed shows each user a ranked, time-ordered list of items from the people, gro
 
 > **Tenet:** Do the expensive work on the side of the system that is less frequent and less latency-sensitive, and treat skew as the normal case, not the exception.
 
+## In 60 seconds
+
+- **Design question it answers:** When should we build each user's feed: when a post is written, when it is read, or both?
+- **Why it matters:** One post from a 20-million-follower account would take 200 seconds to fan out. The freshness target is 5 seconds, so a pure push design fails.
+- **What you do:**
+    1. Push post IDs to followers' feeds only for authors under about 10 000 followers.
+    2. Pull posts from large accounts at read time and merge them.
+    3. Store only post IDs in feeds; check deletes, blocks and mutes when reading.
+    4. Skip precomputing feeds for users inactive for 30 days; rebuild them on open.
+    5. Use cursor pagination, never offsets.
+- **Start with:** [Caching](../03-scaling-and-reliability/caching.md), for stampede protection and hot-key handling the read path needs.
+- **Where it fits:** Use it as a benchmark while writing the design document for an EWP, the plan that answers an EWR; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Problem and customer
 
 Press release: Today we launched Home Feed. When you open the app, the latest updates from everyone you follow are already there, in under 300 ms, even if you follow a celebrity or have been away for a week. New posts from people you follow appear within 5 seconds, and scrolling is smooth because the next page is always ready.

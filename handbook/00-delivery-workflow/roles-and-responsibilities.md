@@ -7,11 +7,16 @@ A workflow only works when everyone knows their part. This page lists the roles 
 
 > **Tenet:** Every stage has one accountable person. Many people may help, but one person answers.
 
-## In one minute
+## In 60 seconds
 
-- Seven roles take part: Program team, SA, SE, engineering manager, TPM, SRE and engineers.
-- Each stage has one accountable role, and a few who help.
-- Decision rights that are not confirmed are marked TBD. Ask before you assume.
+- **Why it matters:** When everyone assumes someone else books the readiness review, nobody does. The gap shows up in production.
+- **What you do:**
+    1. Find your role in the roles table.
+    2. Check who is accountable at each stage in the responsibilities table.
+    3. Write named people for each role on every EWR, EWP and launch.
+    4. Record who made each decision, with their name.
+    5. Ask before assuming anything marked TBD.
+- **Start with:** [Workflow Glossary](workflow-glossary.md) to decode SA, SE, TPM and other role names.
 
 ## Why this matters
 
@@ -21,13 +26,13 @@ A table of who is accountable at each stage prevents this. It also tells newcome
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-WF-058 | Must | Each stage of the flow has one named accountable role, shown in the responsibilities table below. | Roles table reviewed at PI planning |
-| STD-WF-059 | Must | Each EWR, EWP and launch has named people for each role that applies, recorded on the item. | Owner fields on EWR, EWP and the launch checklist |
-| STD-WF-060 | Must | Decisions listed in the decision table are recorded with the name of the person who made them. | Decision records on the EWP and the launch checklist |
-| STD-WF-061 | Should | Role changes mid-quarter are handed over in writing, with the open items listed. | Handover note linked on the item |
-| STD-WF-062 | Should | The roles table is reviewed once a year, or when the process changes. The owner of this review is TBD. | Review date in the page history |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Each stage of the flow has one named accountable role, shown in the responsibilities table below. Open exception: the go-live accountable role is TBD (see the "Decision needed" row). | Roles table reviewed at PI planning |
+| Must | Each EWR, EWP and launch has named people for each role that applies, recorded on the item. | Owner fields on EWR, EWP and the launch checklist |
+| Must | Decisions listed in the decision table are recorded with the name of the person who made them. | Decision records on the EWP and the launch checklist |
+| Should | Role changes mid-quarter are handed over in writing, with the open items listed. | Handover note linked on the item |
+| Should | The roles table is reviewed once a year, or when the process changes. The owner of this review is TBD. | Review date in the page history |
 
 ## The roles
 
@@ -57,9 +62,10 @@ The letters mean A accountable, R does the work, C consulted, I informed. Draft 
 | Build gates | I | C | C | A | I | C | R |
 | Validation | C | C | C | R | R | A | R |
 | Launch decision | C | C | C | R | R | R | I |
+| **Decision needed: who is accountable for go-live** | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
 | Post-launch review | C | C | C | A | R | R | R |
 
-The launch decision row shows no single A. That is deliberate: who is accountable for the go-live decision is TBD. Confirm with the Program team and engineering leads before this page leaves draft.
+The launch decision row shows no single A, so the Must above is not yet met for go-live. The "Decision needed" row marks this gap: no role is assigned, and none is invented here. Who is accountable for the go-live decision is TBD. Confirm with the Program team and engineering leads before this page leaves draft.
 
 ## Who decides what
 

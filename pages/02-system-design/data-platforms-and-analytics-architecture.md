@@ -9,20 +9,32 @@ Operational databases run the product; data platforms answer questions about it.
 
 > **Tenet:** Analytics reads facts that services publish, through contracts, from a store built for analytics. It never reaches into another service's database.
 
+## In 60 seconds
+
+- **Why it matters:** A month-end report ran on the orders replica and delayed replication by 40 minutes. Later, a renamed column left revenue dashboards wrong for nine days.
+- **What you do:**
+    1. Run analytics on a separate analytical store, never on primary operational databases.
+    2. Publish data through a versioned contract naming owner, schema, freshness and quality.
+    3. Give every dataset an owner, a classification and a retention rule.
+    4. Make pipelines safe to re-run, with quality checks that fail loudly.
+    5. Keep raw data unchanged so you can rebuild derived layers.
+- **Start with:** [Data Storage and Modeling](data-storage-and-modeling.md), to choose the operational store the analytics will read from.
+- **Where it fits:** Use it when you describe data movement in the design document for an EWP, the plan that answers an EWR; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Why this matters
 
 Scenario: a finance team runs a month-end report directly against the orders database replica. The query scans 400 million rows, saturates the replica and delays replication by 40 minutes, so the support tool shows stale order status all afternoon. Months later, the orders team renames a column; the nightly export silently produces nulls and revenue dashboards are wrong for nine days before a customer notices. Neither team did anything unreasonable by local standards. The system had no contract between producer and consumer, no analytical store and no owner for the data after it left the service.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-DES-080 | Must | Analytical workloads run on a separate analytical store or replica built for them; they do not query primary operational databases | Architecture review; database access audit |
-| STD-DES-081 | Must | Data leaves a service through a published interface (CDC stream, event, or export) with a versioned data contract naming owner, schema, semantics, freshness and quality expectations | Contract registry; schema compatibility check in CI |
-| STD-DES-082 | Must | Every dataset has a named owner, a classification (public, internal, confidential, restricted) and a retention rule; personal data is tagged and discoverable | Data catalog completeness report; governance review |
-| STD-DES-083 | Must | Pipelines are idempotent and re-runnable, with data quality checks (row counts, null and range checks, freshness) that fail loudly rather than load bad data | Pipeline tests; data quality dashboard; alert on failed checks |
-| STD-DES-084 | Should | Freshness and quality targets (SLOs) are defined per data product and monitored, with an on-call route to the owning team | SLO dashboard; data product register |
-| STD-DES-085 | Should | Raw data is retained immutably so downstream layers can be rebuilt; derived layers are reproducible from raw plus code | Storage policy review; rebuild drill result |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Analytical workloads run on a separate analytical store or replica built for them; they do not query primary operational databases | Architecture review; database access audit |
+| Must | Data leaves a service through a published interface (CDC stream, event, or export) with a versioned data contract naming owner, schema, semantics, freshness and quality expectations | Contract registry; schema compatibility check in CI |
+| Must | Every dataset has a named owner, a classification (public, internal, confidential, restricted) and a retention rule; personal data is tagged and discoverable | Data catalog completeness report; governance review |
+| Must | Pipelines are idempotent and re-runnable, with data quality checks (row counts, null and range checks, freshness) that fail loudly rather than load bad data | Pipeline tests; data quality dashboard; alert on failed checks |
+| Should | Freshness and quality targets (SLOs) are defined per data product and monitored, with an on-call route to the owning team | SLO dashboard; data product register |
+| Should | Raw data is retained immutably so downstream layers can be rebuilt; derived layers are reproducible from raw plus code | Storage policy review; rebuild drill result |
 
 ## Core concepts
 

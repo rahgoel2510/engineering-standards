@@ -10,11 +10,16 @@ Metrics show whether the delivery flow is working. This page defines five flow m
 
 > **Tenet:** Measure the flow, not the person. A metric used to judge individuals will be gamed.
 
-## In one minute
+## In 60 seconds
 
-- Five metrics cover the whole flow from request to production.
-- Each has a definition, a data source and a known way to mislead.
-- Review them once per quarter at PI planning, and act on the trend, not the single number.
+- **Why it matters:** Without numbers, a slow team works harder on the wrong stage. A metric used to rank people gets gamed.
+- **What you do:**
+    1. Record five metrics each quarter: lead time, ROM accuracy, carry-over, validation pass rate, escaped defects.
+    2. Report by team and capability, never by person.
+    3. Add a note on what changed next to each number.
+    4. Set a baseline first; set targets later.
+    5. Bring the longest wait to PI planning.
+- **Start with:** [Quarterly Cadence and PI Planning](quarterly-cadence-and-pi-planning.md) to see where these numbers get reviewed.
 
 ## Why this matters
 
@@ -22,13 +27,13 @@ A team feels slow. Leaders ask for faster delivery. Without metrics, the team gu
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-WF-063 | Must | Each team records the five flow metrics in this page every quarter, using the definitions here. | Metrics slide in the PI planning pack |
-| STD-WF-064 | Must | Metrics are reported by team and capability, never by individual. | Dashboard configuration review; see [Engineering Metrics Anti-Patterns](../08-operating-rhythm-and-metrics/engineering-metrics-anti-patterns.md) |
-| STD-WF-065 | Must | Each metric is read together with a note of what changed. A number with no story is not accepted. | Commentary field on the metrics slide |
-| STD-WF-066 | Should | Each metric has a baseline from the first quarter measured, and later targets are set from that baseline. Targets are TBD. | Baseline recorded in the team scorecard |
-| STD-WF-067 | Should | Delivery metrics are read alongside the DORA measures in [DORA Metrics Explained](../08-operating-rhythm-and-metrics/dora-metrics-explained.md). | Scorecard layout |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Each team records the five flow metrics in this page every quarter, using the definitions here. | Metrics slide in the PI planning pack |
+| Must | Metrics are reported by team and capability, never by individual. | Dashboard configuration review; see [Engineering Metrics Anti-Patterns](../08-operating-rhythm-and-metrics/engineering-metrics-anti-patterns.md) |
+| Must | Each metric is read together with a note of what changed. A number with no story is not accepted. | Commentary field on the metrics slide |
+| Should | Each metric has a baseline from the first quarter measured, and later targets are set from that baseline. Targets are TBD. | Baseline recorded in the team scorecard |
+| Should | Delivery metrics are read alongside the DORA measures in [DORA Metrics Explained](../08-operating-rhythm-and-metrics/dora-metrics-explained.md). | Scorecard layout |
 
 ## The five metrics
 

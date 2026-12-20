@@ -7,20 +7,31 @@ The Weekly Status Report tells stakeholders where work stands, what changed, wha
 
 > **Tenet:** A status report is a decision aid. If the reader cannot tell in ten seconds whether things are on track and whether they need to do something, rewrite it.
 
+## In 60 seconds
+
+- **Why it matters:** Reports that stay green until the day they are red let executives learn of a slipped launch from a customer.
+- **What you do:**
+    1. Publish by the agreed time; the default is Friday noon local.
+    2. Lead with the conclusion and an honest red, amber or green status.
+    3. Give every Amber or Red a cause, owner and date.
+    4. State top risks and explicit asks, or write "none".
+    5. Keep the executive summary to 10 lines in plain language.
+- **Start with:** [Bi-weekly Project Update](biweekly-project-update.md), for the deeper per-project view.
+
 ## Why this matters
 
 Status reports fail in two ways. They are either activity logs ("worked on X, attended meetings") that bury the one risk that matters, or watermelon reports, green outside and red inside, because bad news feels unsafe to send. Executives then learn about a slipped launch from a customer. A fixed format with explicit risk, confidence and ask fields forces the uncomfortable content to surface early, when it is cheap to fix.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MET-010 | Must | Each team publishes a weekly report by an agreed time (default Friday noon local) | Report archive; reminder bot |
-| STD-MET-011 | Must | Reports use RAG status with defined meanings, and any Amber or Red has a stated cause, owner and date | Report review |
-| STD-MET-012 | Must | Every report states top risks and explicit asks, or "none" | Template fields |
-| STD-MET-013 | Should | Numbers link to the dashboard or Jira filter, not copied snapshots | Link check |
-| STD-MET-014 | Must | Reports record decisions made and decisions needed | Template fields |
-| STD-MET-015 | Should | Executive summaries are 10 lines or fewer and use plain language | Review |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Each team publishes a weekly report by an agreed time (default Friday noon local) | Report archive; reminder bot |
+| Must | Reports use RAG status with defined meanings, and any Amber or Red has a stated cause, owner and date | Report review |
+| Must | Every report states top risks and explicit asks, or "none" | Template fields |
+| Should | Numbers link to the dashboard or Jira filter, not copied snapshots | Link check |
+| Must | Reports record decisions made and decisions needed | Template fields |
+| Should | Executive summaries are 10 lines or fewer and use plain language | Review |
 
 ## How it works
 

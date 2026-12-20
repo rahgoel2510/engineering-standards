@@ -1,6 +1,7 @@
 ---
 title: Azure to AWS Service Mapping
 labels: migration, azure, aws, services, mapping
+order: 3
 status: draft
 owner: TBD
 ---
@@ -11,11 +12,16 @@ Service names, features and limits change often. Verify every row against curren
 
 > **Tenet:** Similar names hide different behaviour. Map the job the service does, then check how it does it.
 
-## In one minute
+## In 60 seconds
 
-- Most Azure services have an AWS service that does the same job. Few behave exactly the same way.
-- Differences in identity, networking and data services cause most surprises.
-- Record each mapping decision in the design document. If the match is approximate, say what changes.
+- **Why it matters:** Similar names hide different behaviour. A team that swapped Service Bus for an AWS queue lost message ordering and processed orders twice.
+- **What you do:**
+    1. List every Azure service the workload uses.
+    2. Name its AWS target and mark the match exact, approximate or none.
+    3. For approximate matches, write the difference, the impact and the fix.
+    4. Run a proof of concept where ordering, identity or consistency differ.
+    5. Record a verified-on date and a documentation link.
+- **Start with:** [Landing Zone and Guardrails First](landing-zone-and-guardrails-first.md) - what must exist before anything moves.
 
 ## Why this matters
 
@@ -25,15 +31,15 @@ A mapping table prevents some of this. It does not prevent all of it, so each de
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MIG-011 | Must | Each design document for a migrating workload lists every Azure service in use, its AWS target, and whether the match is exact, approximate or none. | Design review checklist; [design document template](../09-templates/design-document-template.md) |
-| STD-MIG-012 | Must | For each approximate or none match, the document states the behaviour difference, the impact and the mitigation. | Reviewer check; ARC sign-off |
-| STD-MIG-013 | Must | Target AWS services are chosen using the [AWS Service Selection Guide](../04-aws-cloud-enforcement/aws-service-selection-guide.md); a service outside the approved list needs an exception. | Design review; exception registry |
-| STD-MIG-014 | Must | Mapping claims are verified against current vendor documentation, with the check date and document link recorded in the design. | Design document "verified on" field |
-| STD-MIG-015 | Should | Teams run a short proof of concept on any approximate match that affects ordering, consistency, identity or latency, before committing the wave plan. | PoC note attached to the ADR |
-| STD-MIG-016 | Should | Cross-team mapping decisions that repeat, such as the choice for managed containers, are captured once as an ADR and reused. | ADR log |
-| STD-MIG-017 | May | A team may keep an Azure-only managed service during coexistence, if the dependency is recorded, time-boxed and visible in the programme report. | Retain list in the inventory |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Each design document for a migrating workload lists every Azure service in use, its AWS target, and whether the match is exact, approximate or none. | Design review checklist; [design document template](../09-templates/design-document-template.md) |
+| Must | For each approximate or none match, the document states the behaviour difference, the impact and the mitigation. | Reviewer check; ARC sign-off |
+| Must | Target AWS services are chosen using the [AWS Service Selection Guide](../04-aws-cloud-enforcement/aws-service-selection-guide.md); a service outside the approved list needs an exception. | Design review; exception registry |
+| Must | Mapping claims are verified against current vendor documentation, with the check date and document link recorded in the design. | Design document "verified on" field |
+| Should | Teams run a short proof of concept on any approximate match that affects ordering, consistency, identity or latency, before committing the wave plan. | PoC note attached to the ADR |
+| Should | Cross-team mapping decisions that repeat, such as the choice for managed containers, are captured once as an ADR and reused. | ADR log |
+| May | A team may keep an Azure-only managed service during coexistence, if the dependency is recorded, time-boxed and visible in the programme report. | Retain list in the inventory |
 
 ## How it works
 

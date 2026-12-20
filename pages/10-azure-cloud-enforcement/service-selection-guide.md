@@ -9,6 +9,17 @@ Choosing a service is the most expensive technical decision a team makes in its 
 
 > **Tenet:** Choose the most managed service that meets the requirement. Every layer you operate yourself is a layer you page for.
 
+## In 60 seconds
+
+- **Why it matters:** Teams pick a service by familiarity, then carry its patching and on-call work for years. Temporary or permanent: to confirm, because this page does not say. See [Azure to AWS Migration](../11-azure-to-aws-migration/_index.md).
+- **What you do:**
+    1. Record in an ADR why Azure was chosen over the AWS default.
+    2. Pick the most managed service that meets the need.
+    3. Try App Service, Container Apps or Functions before AKS (managed Kubernetes) or VMs.
+    4. Avoid preview features and retiring services in production.
+    5. Record an exit path for data or messaging services that are costly to move.
+- **Start with:** [Azure Security and Network Baselines](security-and-network-baselines.md) - rules your chosen services must meet.
+
 ## Why this matters
 
 Teams pick a compute platform by familiarity, and it follows them for years: a Kubernetes cluster for a three-container app, a virtual machine for a cron job. The cost is not the hosting bill; it is the patching, the on-call rotation and the platform skill the team must keep. Pick the least operational burden that satisfies scale, isolation, latency and compliance, then change it only when a measured requirement forces you.
@@ -17,18 +28,18 @@ The service catalog is also unstable. Products are renamed, tiers are retired an
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AZ-111 | Must | A design that targets Azure states why Azure was chosen over the AWS default and records the decision in an ADR. | Design review checklist; ADR log lookup |
-| STD-AZ-112 | Must | Compute, data and messaging services are chosen from the default or alternative lists below. A service outside the lists needs a design review and an ADR. | Technology radar status; design review record; Policy allow list of resource types in Landing Zones (TBD scope) |
-| STD-AZ-113 | Must | Production workloads use services in a tier with an availability SLA that matches the workload tier and are zone-redundant where the service supports it. | Policy audit on SKU and zone settings; architecture review. Verify the current SLA for each service. |
-| STD-AZ-114 | Must | Production workloads do not use preview features, preview services or services scheduled for retirement without an approved exception. | Resource Graph query for resource types on the retirement watchlist; Azure Service Health retirement notices reviewed monthly |
-| STD-AZ-115 | Should | New compute workloads default to a managed platform (App Service, Container Apps or Functions) unless a requirement listed below justifies AKS or virtual machines. | Design review checklist |
-| STD-AZ-116 | Must | Every data store has a named owner, data classification, backup and recovery design and a tested restore, per [Azure Security and Network Baselines](security-and-network-baselines.md). | Policy for backup configuration; restore test record |
-| STD-AZ-117 | Must | Messaging choices are justified against delivery semantics (ordering, at-least-once, duplicates, retention, replay) in the design document. | Design review checklist; [Asynchronous Messaging and Streaming](../03-scaling-and-reliability/async-messaging.md) |
-| STD-AZ-118 | Should | Workloads avoid hard coupling to Azure-only constructs where a portable alternative has equal cost, and record exits for any data store or messaging service that would be expensive to move. | ADR field "exit path"; one-way door review |
-| STD-AZ-119 | Must | The platform team publishes the supported-services list (owner TBD), including retirement dates, and reviews it quarterly. | List in the landing-zone repository; quarterly review record |
-| STD-AZ-120 | Should | Any new Azure workload with a user-facing component has a documented cost estimate and capacity plan using the sizing guidance in [Capacity Planning and Cost](../03-scaling-and-reliability/capacity-planning-and-cost.md). | Design document section; design review |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | A design that targets Azure states why Azure was chosen over the AWS default and records the decision in an ADR. | Design review checklist; ADR log lookup |
+| Must | Compute, data and messaging services are chosen from the default or alternative lists below. A service outside the lists needs a design review and an ADR. | Technology radar status; design review record; Policy allow list of resource types in Landing Zones (TBD scope) |
+| Must | Production workloads use services in a tier with an availability SLA that matches the workload tier and are zone-redundant where the service supports it. | Policy audit on SKU and zone settings; architecture review. Verify the current SLA for each service. |
+| Must | Production workloads do not use preview features, preview services or services scheduled for retirement without an approved exception. | Resource Graph query for resource types on the retirement watchlist; Azure Service Health retirement notices reviewed monthly |
+| Should | New compute workloads default to a managed platform (App Service, Container Apps or Functions) unless a requirement listed below justifies AKS or virtual machines. | Design review checklist |
+| Must | Every data store has a named owner, data classification, backup and recovery design and a tested restore, per [Azure Security and Network Baselines](security-and-network-baselines.md). | Policy for backup configuration; restore test record |
+| Must | Messaging choices are justified against delivery semantics (ordering, at-least-once, duplicates, retention, replay) in the design document. | Design review checklist; [Asynchronous Messaging and Streaming](../03-scaling-and-reliability/async-messaging.md) |
+| Should | Workloads avoid hard coupling to Azure-only constructs where a portable alternative has equal cost, and record exits for any data store or messaging service that would be expensive to move. | ADR field "exit path"; one-way door review |
+| Must | The platform team publishes the supported-services list (owner TBD), including retirement dates, and reviews it quarterly. | List in the landing-zone repository; quarterly review record |
+| Should | Any new Azure workload with a user-facing component has a documented cost estimate and capacity plan using the sizing guidance in [Capacity Planning and Cost](../03-scaling-and-reliability/capacity-planning-and-cost.md). | Design document section; design review |
 
 ## How it works
 

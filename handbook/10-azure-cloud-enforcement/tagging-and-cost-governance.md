@@ -7,29 +7,40 @@ Cloud spend is an engineering output, and an owner must exist for every dollar. 
 
 > **Tenet:** If a resource has no owner tag, it has no owner, and a resource with no owner is a cost and a risk nobody is managing.
 
+## In 60 seconds
+
+- **Why it matters:** Without tags, a forgotten cluster can run for weeks before the invoice shows it. Findings also cannot find an owner. Temporary or permanent: to confirm, because this page does not say. See [Azure to AWS Migration](../11-azure-to-aws-migration/README.md).
+- **What you do:**
+    1. Tag every resource with owner, service, environment, cost-center and data-classification.
+    2. Set tags in IaC, not by hand.
+    3. Give each subscription a monthly budget with alerts at 50, 80 and 100 percent.
+    4. Turn on cost anomaly alerts routed to the owning team.
+    5. Leave commitment purchases to FinOps; review them monthly.
+- **Start with:** [Azure Detective Guardrails](detective-guardrails.md) - tags are how findings reach their owners.
+
 ## Why this matters
 
 Azure bills at subscription, resource group and resource level, and most teams discover their spend from a monthly invoice. By then a forgotten GPU cluster or a Log Analytics workspace ingesting every log category has been running for weeks. Tags, budgets, anomaly alerts and a regular review turn that into a daily conversation. Tags are also how findings find their owner (see [Azure Detective Guardrails](detective-guardrails.md)), so tagging quality is a security control as well as a cost one.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AZ-076 | Must | Every taggable resource carries the five mandatory Cubic tags (`owner`, `service`, `environment`, `cost-center`, `data-classification`) with the allowed values defined in [Tagging and Cost Governance (AWS)](../04-aws-cloud-enforcement/tagging-and-cost-governance.md). | Policy initiative `Cubic tags` (Audit then Deny); tag coverage query in Resource Graph, target 98 percent |
-| STD-AZ-077 | Must | Tags are applied in IaC at module or stack level, not by hand. | Bicep and Terraform checks for tag parameters in the pipeline (see [Azure Infrastructure as Code](infrastructure-as-code.md)); drift report |
-| STD-AZ-078 | Must | Creating a resource group or a resource in a Landing Zone subscription without `owner` and `cost-center` is denied. | Policy `Deny` for required tags on resource groups; Policy `Modify` to inherit tags to resources; compliance report |
-| STD-AZ-079 | Must | Subscription-level tags and resource group tags are inherited to resources by Policy `Modify` for the mandatory keys; tag inheritance is enabled in Cost Management so cost data carries them. | Policy remediation status; Cost Management tag inheritance setting verified by a quarterly check |
-| STD-AZ-080 | Must | Allowed values for `environment` and `data-classification` are enforced by Policy; changes to `data-classification` go through a reviewed pull request. | Policy deny on invalid values; RBAC limiting `Microsoft.Resources/tags/write` for workload principals on protected tags where feasible |
-| STD-AZ-081 | Must | Each subscription has a monthly Cost Management budget with notifications at 50, 80 and 100 percent actual and 100 percent forecast, sent to the owning team's action group. | Vending pipeline creates the budget; Resource Graph or API report of subscriptions without budgets |
-| STD-AZ-082 | Must | Cost anomaly alerts are enabled per subscription and route to the owning team within 24 hours. | Alert rules in IaC; anomaly SLA report |
-| STD-AZ-083 | Must | Commitments (reservations and savings plans) are reviewed monthly by FinOps against target coverage and utilization bands, with changes recorded. | Cost Management reservation and savings plan reports; monthly FinOps review record |
-| STD-AZ-084 | Should | Azure Advisor cost recommendations and rightsizing suggestions are reviewed quarterly per team and either actioned or declined with a reason. | Advisor export to the team backlog; rightsizing dashboard |
-| STD-AZ-085 | Must | Untagged or ownerless resources are escalated: ticket at day 0, owner chase at day 7, stop or quarantine in non-prod at day 14. | Policy compliance plus escalation job; weekly count |
-| STD-AZ-086 | Should | Each service reports a unit cost (for example cost per 1,000 requests or per active customer) in its scorecard. | Scorecard metric derived from Cost Management export |
-| STD-AZ-087 | Must | New services above the design-review cost threshold (owned by [Tagging and Cost Governance (AWS)](../04-aws-cloud-enforcement/tagging-and-cost-governance.md), STD-AWS-087) include an Azure cost estimate in the design document. | Design review checklist |
-| STD-AZ-088 | Must | Cost Management data is exported daily to a storage account or the FinOps data store, so cost analysis is not limited to the portal retention and views. | Export definitions in IaC; freshness alert |
-| STD-AZ-089 | Should | Non-production resources use auto-shutdown, scale-to-zero or schedule where the service supports it, and Dev/Test pricing only where the licensing terms permit it. | Policy audit on schedules; FinOps review. Verify Dev/Test pricing eligibility against current Microsoft terms. |
-| STD-AZ-090 | Should | Azure Hybrid Benefit and other license entitlements are applied where Cubic holds eligible licenses, tracked by FinOps. | Cost Management license benefit report; license inventory |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every taggable resource carries the five mandatory Cubic tags (`owner`, `service`, `environment`, `cost-center`, `data-classification`) with the allowed values defined in [Tagging and Cost Governance (AWS)](../04-aws-cloud-enforcement/tagging-and-cost-governance.md). | Policy initiative `Cubic tags` (Audit then Deny); tag coverage query in Resource Graph, target 98 percent |
+| Must | Tags are applied in IaC at module or stack level, not by hand. | Bicep and Terraform checks for tag parameters in the pipeline (see [Azure Infrastructure as Code](infrastructure-as-code.md)); drift report |
+| Must | Creating a resource group or a resource in a Landing Zone subscription without `owner` and `cost-center` is denied. | Policy `Deny` for required tags on resource groups; Policy `Modify` to inherit tags to resources; compliance report |
+| Must | Subscription-level tags and resource group tags are inherited to resources by Policy `Modify` for the mandatory keys; tag inheritance is enabled in Cost Management so cost data carries them. | Policy remediation status; Cost Management tag inheritance setting verified by a quarterly check |
+| Must | Allowed values for `environment` and `data-classification` are enforced by Policy; changes to `data-classification` go through a reviewed pull request. | Policy deny on invalid values; RBAC limiting `Microsoft.Resources/tags/write` for workload principals on protected tags where feasible |
+| Must | Each subscription has a monthly Cost Management budget with notifications at 50, 80 and 100 percent actual and 100 percent forecast, sent to the owning team's action group. | Vending pipeline creates the budget; Resource Graph or API report of subscriptions without budgets |
+| Must | Cost anomaly alerts are enabled per subscription and route to the owning team within 24 hours. | Alert rules in IaC; anomaly SLA report |
+| Must | Commitments (reservations and savings plans) are reviewed monthly by FinOps against target coverage and utilization bands, with changes recorded. | Cost Management reservation and savings plan reports; monthly FinOps review record |
+| Should | Azure Advisor cost recommendations and rightsizing suggestions are reviewed quarterly per team and either actioned or declined with a reason. | Advisor export to the team backlog; rightsizing dashboard |
+| Must | Untagged or ownerless resources are escalated: ticket at day 0, owner chase at day 7, stop or quarantine in non-prod at day 14. | Policy compliance plus escalation job; weekly count |
+| Should | Each service reports a unit cost (for example cost per 1,000 requests or per active customer) in its scorecard. | Scorecard metric derived from Cost Management export |
+| Must | New services above the design-review cost threshold (owned by [Tagging and Cost Governance (AWS)](../04-aws-cloud-enforcement/tagging-and-cost-governance.md)) include an Azure cost estimate in the design document. | Design review checklist |
+| Must | Cost Management data is exported daily to a storage account or the FinOps data store, so cost analysis is not limited to the portal retention and views. | Export definitions in IaC; freshness alert |
+| Should | Non-production resources use auto-shutdown, scale-to-zero or schedule where the service supports it, and Dev/Test pricing only where the licensing terms permit it. | Policy audit on schedules; FinOps review. Verify Dev/Test pricing eligibility against current Microsoft terms. |
+| Should | Azure Hybrid Benefit and other license entitlements are applied where Cubic holds eligible licenses, tracked by FinOps. | Cost Management license benefit report; license inventory |
 
 ## How it works
 

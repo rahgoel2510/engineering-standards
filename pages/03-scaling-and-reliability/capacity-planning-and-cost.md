@@ -9,20 +9,32 @@ Capacity planning answers two questions: will we have enough resources when dema
 
 > **Tenet:** Know your limits before your customers find them, and know your unit cost before finance does. Capacity and cost are the same conversation about how much service one unit of money buys.
 
+## In 60 seconds
+
+- **Why it matters:** A launch hit 5 times expected traffic and stalled on a quota nobody had listed. In the same quarter, idle dev environments pushed the bill 40 percent over plan.
+- **What you do:**
+    1. Write a capacity model: demand drivers, per-unit capacity, limits and headroom.
+    2. Keep headroom to survive losing one Availability Zone at peak, plus a 2x burst.
+    3. List quotas and downstream limits, and alarm at 70 percent use.
+    4. Track a unit cost every month, such as cost per 1,000 requests.
+    5. Hold a capacity review at least 4 weeks before launches and campaigns.
+- **Where it fits:** Size at EWP design, review again at least 4 weeks before launch, and revisit every quarter while you operate.
+- **Start with:** [Performance and Load Testing](performance-and-load-testing.md): measures the per-unit capacity your model needs.
+
 ## Why this matters
 
 Scenario: a launch drives 5x expected traffic. Compute autoscaled, but the account's regional vCPU quota capped the fleet at 60 percent of need, an RDS instance hit its connection limit, and a third-party API enforced a rate limit nobody had written down. Meanwhile the bill that quarter was 40 percent over plan because dev environments ran 24 hours and 30 percent of instances were under 10 percent CPU. Both problems come from not having a written capacity model with limits, headroom and unit cost.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-CAP-001 | Must | Every Tier 0/1 service has a capacity model: demand drivers, per-unit capacity, current and forecast load, limits, and headroom, reviewed quarterly | Capacity doc, ORR |
-| STD-CAP-002 | Must | Production headroom: survive loss of one AZ at forecast peak without manual action, and absorb a 2x short burst via autoscale or shedding | Load test, ORR |
-| STD-CAP-003 | Must | Service Quotas and downstream limits (database connections, third-party rate limits) are inventoried and alarmed at 70 percent utilization | Service Quotas alarms, dashboard |
-| STD-CAP-004 | Must | Every service reports a unit cost metric (for example cost per 1 000 requests or per active customer), tracked monthly | Cost dashboard, Weekly Business Review |
-| STD-CAP-005 | Should | Steady baseline usage is covered by Savings Plans or Reserved capacity at 60 to 80 percent coverage; spiky and uncertain load stays on-demand or spot | FinOps report |
-| STD-CAP-006 | Must | Known events (launches, campaigns, migrations) have a capacity review at least 4 weeks before, including quota increases and a load test | Event readiness checklist |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every Tier 0/1 service has a capacity model: demand drivers, per-unit capacity, current and forecast load, limits, and headroom, reviewed quarterly | Capacity doc, ORR |
+| Must | Production headroom: survive loss of one AZ at forecast peak without manual action, and absorb a 2x short burst via autoscale or shedding | Load test, ORR |
+| Must | Service Quotas and downstream limits (database connections, third-party rate limits) are inventoried and alarmed at 70 percent utilization | Service Quotas alarms, dashboard |
+| Must | Every service reports a unit cost metric (for example cost per 1 000 requests or per active customer), tracked monthly | Cost dashboard, Weekly Business Review |
+| Should | Steady baseline usage is covered by Savings Plans or Reserved capacity at 60 to 80 percent coverage; spiky and uncertain load stays on-demand or spot | FinOps report |
+| Must | Known events (launches, campaigns, migrations) have a capacity review at least 4 weeks before, including quota increases and a load test | Event readiness checklist |
 
 ## Core concepts
 

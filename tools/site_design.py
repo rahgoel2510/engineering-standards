@@ -61,7 +61,7 @@ def compute_facts(pages, rows, pages_root: Path) -> None:
             "rel": rel, "section": sec,
             "roles": LENSES["page_roles"].get(rel, sinfo["roles"]),
             "stage": LENSES["stages"].get(rel, "") if not p.is_index else "",
-            "musts": [(r["id"], r["statement"]) for r in rs if r["level"] == "Must"],
+            "musts": [(r["n"], r["statement"]) for r in rs if r["level"] == "Must"],
             "n_rules": len(rs),
             "blurb": first_sentence(p.md),
         }
@@ -106,9 +106,8 @@ def render_home(home, pages, rows, rel_link, tenet_html: str, rest_html: str, sp
 
 # --------------------------------------------------------------------------- section index
 def render_section(sec, rel_link, body_html: str) -> str:
-    rows = "".join(f'<li><a href="{rel_link(sec, c.out)}"><b>{esc(c.title)}</b><small>{esc(facts(c)["blurb"])}</small></a></li>'
-                   for c in sec.children)
-    return f'<ul class="pagelist">{rows}</ul><h2 id="about-this-section">About this section</h2>{body_html}'
+    # The section's own text leads. The authored page table and the left menu already list the pages.
+    return body_html
 
 
 # --------------------------------------------------------------------------- page header, summary, rail, pager
@@ -131,7 +130,7 @@ def rules_short(p, limit: int = 8) -> str:
     if not ms or p.is_index:
         return ""
     more = f'<p class="more">{len(ms) - limit} more Must rules in the full table below.</p>' if len(ms) > limit else ""
-    li = "".join(f'<li><code>{esc(i)}</code><span>{inline_md(t)}</span></li>' for i, t in ms[:limit])
+    li = "".join(f'<li><span>{inline_md(t)}</span></li>' for _, t in ms[:limit])
     return f'<aside class="short"><div class="short-t">The rules in short</div><ol>{li}</ol>{more}</aside>'
 
 

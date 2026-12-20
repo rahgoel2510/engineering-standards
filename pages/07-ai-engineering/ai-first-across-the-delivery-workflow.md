@@ -9,11 +9,17 @@ Our work follows a clear path. PI planning sets the quarter. The Program team se
 
 > **Tenet:** AI-first means AI drafts first at every stage. It does not mean AI decides. Each stage still ends with a named person and a record.
 
-## In one minute
+## In 60 seconds
 
-- AI-first: start each stage with an AI draft, then a person edits and approves.
-- Every stage keeps one gate and one piece of evidence, using artifacts we already produce.
-- Kiro specs carry the work from EWP into build. Validation checks the same spec trail.
+- **Why it matters:** A hand-drafted EWP (the engineering work plan) can miss edge cases. Each miss found late costs a sprint.
+- **What you do:**
+    1. Start each stage with an AI draft, then edit it as a person.
+    2. Name one human gate at every stage.
+    3. Keep a person as owner of every ROM estimate (the rough cost and time range).
+    4. Disclose AI use in the EWP, design or estimate, and verify every fact.
+    5. Link the spec trail from the work item so validators can follow it.
+- **Try it:** Take one recent EWR. Ask Kiro to list failure cases before you write the design, then prune the list by hand.
+- **Start with:** [Kiro Spec-Driven Development](kiro-spec-driven-development.md), to carry work from EWP into build.
 
 ## Why this matters
 
@@ -25,13 +31,13 @@ This page builds on the generic stages in [AI-SDLC](ai-sdlc.md) and ties them to
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AI-067 | Must | Each stage of the delivery workflow has a named human gate; AI output never moves an item to the next stage on its own | Work item workflow rules; approval audit |
-| STD-AI-068 | Must | AI-drafted content in an EWP, design document or ROM estimate is disclosed, and the author verifies every fact and number | Disclosure line in the document; design review checklist |
-| STD-AI-069 | Must | ROM estimates are made by a person; AI may suggest ranges and comparisons but the estimate states its basis and uncertainty | Estimate template fields; EWP review |
-| STD-AI-070 | Should | The spec trail (EWR criteria, EWP, spec files, PR, validation notes) is linked from the work item so validation can follow it | Work item links; validation sample check |
-| STD-AI-071 | Should | AI use at each stage is recorded in the work item or PR in one line, not in a separate report | PR and work item templates; quarterly sample |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Each stage of the delivery workflow has a named human gate; AI output never moves an item to the next stage on its own | Work item workflow rules; approval audit |
+| Must | AI-drafted content in an EWP, design document or ROM estimate is disclosed, and the author verifies every fact and number | Disclosure line in the document; design review checklist |
+| Must | ROM estimates are made by a person; AI may suggest ranges and comparisons but the estimate states its basis and uncertainty | Estimate template fields; EWP review |
+| Should | The spec trail (EWR criteria, EWP, spec files, PR, validation notes) is linked from the work item so validation can follow it | Work item links; validation sample check |
+| Should | AI use at each stage is recorded in the work item or PR in one line, not in a separate report | PR and work item templates; quarterly sample |
 
 ## The flow at a glance
 
@@ -67,7 +73,7 @@ See [EWP Engineering Work Plan](../00-delivery-workflow/ewp-engineering-work-pla
 See [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
 
 - AI helps: draft options, list failure modes, sketch data flow, compare with approved patterns, tag AWS service choices.
-- Human gate: design review. One-way doors go to the Architecture Committee. ROM is human-owned ([STD-AI-069](#the-standard)).
+- Human gate: design review. One-way doors go to the Architecture Committee. ROM is human-owned (see The standard above).
 - Evidence: design document, ADR for key choices, ROM with basis and confidence.
 - Watch for: invented numbers and invented service limits. Verify every figure against vendor documentation.
 

@@ -150,7 +150,7 @@ def render_journey(home, by_rel, sections, rel_link) -> dict:
 <div class="jr-spec rv">{cards}</div>
 <div class="jr-rails rv"><div><b>Steering</b><span>Markdown files that carry our coding standards and naming rules, so the AI follows them every time.</span></div>
 <div><b>Hooks</b><span>Checks that run on events such as saving a file, for example updating tests or docs.</span></div>
-<div><b>A named human</b><span>AI drafts. A person decides at every gate (STD-AI-002).</span></div></div>
+<div><b>A named human</b><span>AI drafts. A person decides at every gate.</span></div></div>
 <div class="jr-tools rv"><div class="tl kiro"><h3>Kiro</h3><p>Our main tool. Use it for spec-driven features and bug fixes, multi-file changes, and anything that must follow our standards.</p></div>
 <div class="tl cop"><h3>GitHub Copilot</h3><p>Use it for suggestions and chat inside the editor, and for help on pull requests. Verify current features in the GitHub documentation.</p></div></div>
 <div class="jr-links rv">{a(kiro, "Kiro spec-driven development")}{a(kiro2, "Steering, hooks and MCP")}{a(kiro3, "Kiro and Copilot together")}</div></section>'''

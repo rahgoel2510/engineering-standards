@@ -7,22 +7,33 @@ Technical debt is the gap between the system you have and the system you would b
 
 > **Tenet:** Debt is a decision, not an accident: take it on deliberately with a named owner and a repayment date, or do not take it.
 
+## In 60 seconds
+
+- **Why it matters:** Unpriced shortcuts compound. One team's deploys slowed from 20 minutes to 3 hours, and a rewrite looked like the only way out.
+- **What you do:**
+    1. Keep a debt register with owner, impact and target date; review it quarterly.
+    2. Reserve at least 20 percent of capacity for debt, reliability and operations.
+    3. Log every knowing shortcut with a repayment date when you take it.
+    4. Score items with the rubric and staff the top 5.
+    5. Pay down in small, reversible steps; avoid big-bang rewrites.
+- **Start with:** [Migration Playbook](../06-architecture-governance/migration-playbook.md), for safe, incremental paydown.
+
 ## Why this matters
 
 A team's deploys slow from 20 minutes to 3 hours over two years as the build accumulates special cases. Onboarding takes six weeks. Every feature estimate gets padded by 40 percent. No single decision caused it; each shortcut was reasonable alone. Nobody was measuring the interest, so no one was budgeting for the principal. By the time leadership noticed, a "rewrite" looked like the only option, which is the most expensive and riskiest form of repayment.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|---|---|---|---|
-| STD-DEBT-001 | Must | Each team maintains a debt register with item, type, impact, cost of delay, owner and target date, reviewed quarterly. | Register in tracker with required fields; quarterly review record |
-| STD-DEBT-002 | Must | Teams reserve at least 20 percent of engineering capacity (sprint or quarter) for debt, operational work and reliability; the allocation is visible in planning. | Planning board labels; capacity report in WBR |
-| STD-DEBT-003 | Must | Any shortcut taken knowingly (skipped test, hard-coded value, temporary workaround) is logged as a debt item with a repayment date at the time of the PR. | PR template field; code TODO lint requiring ticket reference |
-| STD-DEBT-004 | Should | Debt items are scored by a consistent rubric (below) and the top 5 items are always staffed or explicitly deferred with a reason. | Rubric in register; top-5 review |
-| STD-DEBT-005 | Must | End-of-life dependencies, runtimes and instance types have migration tickets opened at least 12 months before end of support, and are completed 90 days before. | Dependency and runtime inventory; AWS Config and Health events |
-| STD-DEBT-006 | Should | Debt metrics (see below) are tracked and trend-reviewed monthly. | Scorecard; metrics dashboard |
-| STD-DEBT-007 | Must | Large paydown efforts (rewrites, re-platforms) go through design review and the migration playbook; big-bang rewrites need director approval. | Design review gate; migration proposal |
-| STD-DEBT-008 | May | Teams may declare a short debt sprint (up to 2 weeks per quarter) when the register justifies it. | Plan approved by the manager; outcome reported |
+| Level | Statement | Verified by |
+|---|---|---|
+| Must | Each team maintains a debt register with item, type, impact, cost of delay, owner and target date, reviewed quarterly. | Register in tracker with required fields; quarterly review record |
+| Must | Teams reserve at least 20 percent of engineering capacity (sprint or quarter) for debt, operational work and reliability; the allocation is visible in planning. | Planning board labels; capacity report in WBR |
+| Must | Any shortcut taken knowingly (skipped test, hard-coded value, temporary workaround) is logged as a debt item with a repayment date at the time of the PR. | PR template field; code TODO lint requiring ticket reference |
+| Should | Debt items are scored by a consistent rubric (below) and the top 5 items are always staffed or explicitly deferred with a reason. | Rubric in register; top-5 review |
+| Must | End-of-life dependencies, runtimes and instance types have migration tickets opened at least 12 months before end of support, and are completed 90 days before. | Dependency and runtime inventory; AWS Config and Health events |
+| Should | Debt metrics (see below) are tracked and trend-reviewed monthly. | Scorecard; metrics dashboard |
+| Must | Large paydown efforts (rewrites, re-platforms) go through design review and the migration playbook; big-bang rewrites need director approval. | Design review gate; migration proposal |
+| May | Teams may declare a short debt sprint (up to 2 weeks per quarter) when the register justifies it. | Plan approved by the manager; outcome reported |
 
 ## How it works
 

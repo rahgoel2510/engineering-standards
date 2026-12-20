@@ -7,7 +7,21 @@ owner: TBD
 
 Standards that never bend break the teams that must ship; standards that bend silently stop being standards. The cloud exceptions process is the controlled release valve: a team that cannot meet a Must statement files a time-boxed request, names compensating controls, gets a named approver, and is tracked in a registry that expires on a date. Exceptions are a mechanism for honest risk acceptance, not a way around review. This page defines the request, approval, expiry, registry and how exceptions are enforced technically.
 
+**Which page applies.** This page owns exceptions to the cloud (AWS) Must statements in this section, including the 90, 180 and 365-day limits below. Exceptions to any other standard in the handbook follow [Standards Lifecycle and Exceptions](../06-architecture-governance/standards-lifecycle-and-exceptions.md), which owns the standards-exception rules (maximum 6 months, two renewals). If a request fits both, use this page and note the standard owner in the request. Whether the two kinds share one registry is TBD.
+
 > **Tenet:** Every exception has an owner, an expiry date and a compensating control. No expiry, no exception.
+
+## In 60 seconds
+
+- **Why it matters:** A bucket opened "for a week" and never recorded can hold customer exports a year later, with no owner for the risk.
+- **What you do:**
+    1. File a request before any deviation from a Must rule reaches production.
+    2. Name the justification, risk owner, narrow scope and compensating controls.
+    3. Build and verify compensating controls before approval takes effect.
+    4. Get approval from someone who is not the requester.
+    5. Set an expiry: 90 days by default, 365 at most, no auto-renewal.
+- **Where it fits:** Use it at EWP design when a design cannot meet a rule, and while you operate until expiry; it applies now to new AWS work and to exceptions during a migration (see [Azure to AWS Migration](../11-azure-to-aws-migration/_index.md)).
+- **Start with:** [Preventive Guardrails (SCPs and IAM)](preventive-guardrails.md): see which rules an exception would relax.
 
 ## Why this matters
 
@@ -15,18 +29,18 @@ A team needs an S3 bucket readable by a partner and flips Block Public Access of
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-AWS-101 | Must | Any deviation from a Must statement in this section requires an approved exception recorded in the registry before the deviation reaches production. | Security Hub suppression automation rejects suppressions without a valid exception ID tag; SCP exemption lists reference exception IDs |
-| STD-AWS-102 | Must | Every exception has a maximum duration: 90 days default, 180 days for Medium risk with a funded remediation plan; no more than 365 days; no automatic renewal. | Registry field validation; expiry job |
-| STD-AWS-103 | Must | Each request names a business justification, risk assessment, scope (accounts, resources), compensating controls, remediation plan with milestones, and a risk owner. | Request form schema (required fields) |
-| STD-AWS-104 | Must | Approval authority scales with risk: Low by the engineering manager and a security reviewer; Medium by the director and Platform Security; High by the VP and CISO delegate; Critical or any exception to Security-pillar Musts affecting Restricted data requires the security risk board. | Registry approval workflow; approver must differ from requester |
-| STD-AWS-105 | Must | Compensating controls are implemented and verified before approval takes effect, not promised. | Reviewer checklist with evidence links; Security Hub automation rule reopens if the control resource is missing |
-| STD-AWS-106 | Must | Exceptions are scoped to the narrowest resource set (resource ARNs, tags or one account) and tagged `exception-id` on the affected resources. | Config `required-tags` extended for `exception-id`; registry scope checked against tags weekly |
-| STD-AWS-107 | Must | Expiry triggers automatically: notice at 30 and 7 days; on expiry findings reopen, SLAs resume, and the resource is flagged. Renewal is a new request with a new review. | Scheduled job; Security Hub finding workflow state reset |
-| STD-AWS-108 | Must | The registry is the single source of truth and is reviewed monthly by Platform Security and quarterly by the architecture committee, with counts by category, owner and age. | Registry dashboard; committee minutes |
-| STD-AWS-109 | Should | A pattern of 3 or more similar exceptions in 2 quarters triggers a review of the standard itself (relax it, improve the tooling, or enforce). | Quarterly roll-up; see [Standards Lifecycle and Exceptions](../06-architecture-governance/standards-lifecycle-and-exceptions.md) |
-| STD-AWS-110 | Must | Emergency exceptions during an incident may be verbally approved by the on-call director, then documented within 1 business day and expire in 7 days unless regularized. | Incident ticket link required in the retroactive request |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Any deviation from a Must statement in this section requires an approved exception recorded in the registry before the deviation reaches production. | Security Hub suppression automation rejects suppressions without a valid exception ID tag; SCP exemption lists reference exception IDs |
+| Must | Every exception has a maximum duration: 90 days default, 180 days for Medium risk with a funded remediation plan; no more than 365 days; no automatic renewal. | Registry field validation; expiry job |
+| Must | Each request names a business justification, risk assessment, scope (accounts, resources), compensating controls, remediation plan with milestones, and a risk owner. | Request form schema (required fields) |
+| Must | Approval authority scales with risk: Low by the engineering manager and a security reviewer; Medium by the director and Platform Security; High by the VP and CISO delegate; Critical or any exception to Security-pillar Musts affecting Restricted data requires the security risk board. | Registry approval workflow; approver must differ from requester |
+| Must | Compensating controls are implemented and verified before approval takes effect, not promised. | Reviewer checklist with evidence links; Security Hub automation rule reopens if the control resource is missing |
+| Must | Exceptions are scoped to the narrowest resource set (resource ARNs, tags or one account) and tagged `exception-id` on the affected resources. | Config `required-tags` extended for `exception-id`; registry scope checked against tags weekly |
+| Must | Expiry triggers automatically: notice at 30 and 7 days; on expiry findings reopen, SLAs resume, and the resource is flagged. Renewal is a new request with a new review. | Scheduled job; Security Hub finding workflow state reset |
+| Must | The registry is the single source of truth and is reviewed monthly by Platform Security and quarterly by the architecture committee, with counts by category, owner and age. | Registry dashboard; committee minutes |
+| Should | A pattern of 3 or more similar exceptions in 2 quarters triggers a review of the standard itself (relax it, improve the tooling, or enforce). | Quarterly roll-up; see [Standards Lifecycle and Exceptions](../06-architecture-governance/standards-lifecycle-and-exceptions.md) |
+| Must | Emergency exceptions during an incident may be verbally approved by the on-call director, then documented within 1 business day and expire in 7 days unless regularized. | Incident ticket link required in the retroactive request |
 
 ## How it works
 
@@ -44,7 +58,7 @@ Target turnaround: Low in 2 business days, Medium in 5, High in 10. An exception
 | Field | Required content |
 |-------|------------------|
 | Exception ID | Generated: `EXC-YYYY-NNN` |
-| Standard violated | Standard ID (for example STD-AWS-015) and text |
+| Standard violated | The page title and the exact statement of the standard |
 | Requester, team, service | Names from the account registry; `owner` tag value |
 | Scope | Account IDs, resource ARNs or tag selector; Regions |
 | Business justification | Customer or delivery impact of complying; what happens if refused |
@@ -74,14 +88,14 @@ Exceptions are implemented by the narrowest possible relaxation and always carry
 
 1. SCP exemption: add the specific role ARN to the `ArnNotLike` list with a comment and the exception ID; the SCP repo CI rejects an exemption without an unexpired registry entry.
 2. Config: exclude the resource from the rule through a tag-based scope or an exclusion list generated from the registry, not by deleting the rule.
-3. Security Hub: an automation rule suppresses the finding and sets a note `EXC-2026-014 expires 2027-03-31`; a scheduled job reopens it at expiry or when the ID is not in the registry.
+3. Security Hub: an automation rule suppresses the finding and sets a note `EXC-2026-014 expires 2027-03-15`; a scheduled job reopens it at expiry or when the ID is not in the registry.
 4. IaC: suppression comments in cdk-nag and Checkov must contain the exception ID (see [Infrastructure as Code Standards](infrastructure-as-code.md)); CI parses the ID and queries the registry.
 
 Registry entry as code (kept in a repo with required reviewers, or in a Jira project with automation):
 
 ```yaml
 - id: EXC-2026-014
-  standard: STD-AWS-015
+  standard: <page title and statement> (EXAMPLE)
   summary: Public read on partner-downloads bucket
   owner_team: partner-integrations
   risk: Medium

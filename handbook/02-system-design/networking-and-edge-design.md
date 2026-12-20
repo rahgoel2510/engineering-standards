@@ -7,19 +7,31 @@ Every request crosses a network before it reaches your code, and most latency, m
 
 > **Tenet:** Every network hop costs latency, money and a failure mode. Terminate, cache and decide as close to the user as is safe, and keep everything else off the public internet.
 
+## In 60 seconds
+
+- **Why it matters:** A 24-hour DNS record lifetime turned a regional incident into a full-day outage for some clients. Unrestricted outbound traffic also let a compromised build job call any host.
+- **What you do:**
+    1. Draw the request path from client to data, with a latency budget and timeout per hop.
+    2. Keep services private; use private endpoints to reach managed services.
+    3. Deny outbound traffic by default and allow only listed destinations.
+    4. Put public endpoints behind a CDN or web firewall, with TLS 1.2 or higher.
+    5. Keep failover DNS records at 60 seconds or less, and test failover twice a year.
+- **Start with:** [Security Architecture and Zero Trust](security-architecture-and-zero-trust.md), to protect the paths you just drew.
+- **Where it fits:** Use it when you draw the proposed design and "Cloud target" in the design document for an EWP, the plan that answers an EWR; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Why this matters
 
 Scenario: a mobile API serves users on three continents from one region. Median latency is fine in the home region and 600 ms for users 12 000 km away, mostly TCP and TLS round trips. A DNS change with a 24 hour TTL is needed to fail over, so a regional incident lasts a full day for some clients. Service-to-service traffic leaves the cloud network through a NAT gateway to reach a managed service, adding a surprising data-processing bill. A compromised build job opens connections to an arbitrary external host, because outbound traffic is unrestricted. None of these is exotic; each is a missing line in the design.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-DES-060 | Must | Designs for internet-facing systems show the request path from client to data store (DNS, edge, gateway, load balancer, service) with the latency budget per hop and the timeout at each hop | Design review gate; diagram check |
-| STD-DES-061 | Must | Services that do not need public reachability have no public IP or public endpoint; access to managed services uses private connectivity (private endpoints or gateway endpoints) | Cloud configuration scan; detective guardrail |
-| STD-DES-062 | Must | Outbound traffic from workloads is deny-by-default with an allow-list of destinations or an egress proxy for production environments | Network policy review; firewall rule audit; flow-log analysis |
-| STD-DES-063 | Must | Public endpoints sit behind a managed edge (CDN or WAF and DDoS protection) and enforce TLS 1.2 or higher | Edge configuration scan; TLS scan in CI |
-| STD-DES-064 | Should | DNS records for failover use TTLs of 60 seconds or less where fast failover is a requirement, and failover is exercised at least twice a year | Game day record; DNS configuration check |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Designs for internet-facing systems show the request path from client to data store (DNS, edge, gateway, load balancer, service) with the latency budget per hop and the timeout at each hop | Design review gate; diagram check |
+| Must | Services that do not need public reachability have no public IP or public endpoint; access to managed services uses private connectivity (private endpoints or gateway endpoints) | Cloud configuration scan; detective guardrail |
+| Must | Outbound traffic from workloads is deny-by-default with an allow-list of destinations or an egress proxy for production environments | Network policy review; firewall rule audit; flow-log analysis |
+| Must | Public endpoints sit behind a managed edge (CDN or WAF and DDoS protection) and enforce TLS 1.2 or higher | Edge configuration scan; TLS scan in CI |
+| Should | DNS records for failover use TTLs of 60 seconds or less where fast failover is a requirement, and failover is exercised at least twice a year | Game day record; DNS configuration check |
 
 ## Core concepts
 

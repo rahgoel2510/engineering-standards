@@ -1,13 +1,25 @@
 ---
 title: Production Readiness Review (ORR)
 labels: orr, launch, readiness, engineering-practices
+order: 7
 status: draft
 owner: TBD
 ---
 
-A Production Readiness Review, also called an Operational Readiness Review, is the structured check that a service can be operated safely before real customers depend on it. It is not a rubber-stamp meeting; it is a document-driven review of evidence against the practices in this section, with a clear outcome and a written record. The review is done by the owning team, challenged by an independent reviewer, and re-run when the system changes materially.
+A Production Readiness Review (ORR) is the structured check that a service can be operated safely before real customers depend on it. It is not a rubber-stamp meeting; it is a document-driven review of evidence against the practices in this section, with a clear outcome and a written record. The review is done by the owning team, challenged by an independent reviewer, and re-run when the system changes materially.
 
 > **Tenet:** Launch is a decision made on evidence, not on the date; the review exists to make the date and the evidence agree.
+
+## In 60 seconds
+
+- **Why it matters:** A service launched with a weak load test, a three-person rotation and no runbook. Messages arrived 6 hours late within two weeks.
+- **What you do:**
+    1. Start the readiness review (ORR) draft once the design is stable.
+    2. Link evidence for every item; do not just assert it.
+    3. Run a load test at 2x forecast peak and a game day.
+    4. Get an independent reviewer from outside your team.
+    5. Launch in stages; any Red item blocks launch without an approved exception.
+- **Start with:** [Template: Production Readiness Review (ORR)](../09-templates/orr-template.md), to begin your draft.
 
 ## Why this matters
 
@@ -15,15 +27,15 @@ A team launches a new notification service on schedule. The load test used 20 pe
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|---|---|---|---|
-| STD-ORR-001 | Must | Every new production service, and any service with a major change (new region, new data store, 3x or greater load change, new critical dependency), completes an ORR before general availability. | ORR record linked from the launch ticket and service catalog; launch checklist gate |
-| STD-ORR-002 | Must | ORR is completed with the [Template: Operational Readiness Review](../09-templates/orr-template.md), with evidence links for every item rather than assertions. | Review of the ORR document by the independent reviewer |
-| STD-ORR-003 | Must | The review includes an independent reviewer from outside the owning team (a Bar Raiser for tier-1 services). | Reviewer sign-off recorded in the ORR |
-| STD-ORR-004 | Must | Items scored as Red block launch unless a documented exception is approved by the owning director; Amber items have an owner and a date. | ORR scoring table; exception log |
-| STD-ORR-005 | Should | Services re-run an ORR annually and after a Sev1, to confirm the evidence is still true. | ORR calendar; stale-ORR report |
-| STD-ORR-006 | Should | Launch is staged: internal, then limited customers (for example 1 to 5 percent), then general, with SLO gates between stages. | Launch plan in the ORR; feature flag and rollout config |
-| STD-ORR-007 | Must | ORR findings are tracked as tickets and reviewed in the WBR until closed. | Ticket query; WBR dashboard |
+| Level | Statement | Verified by |
+|---|---|---|
+| Must | Every new production service, and any service with a major change (new region, new data store, 3x or greater load change, new critical dependency), completes an ORR before general availability. | ORR record linked from the launch ticket and service catalog; launch checklist gate |
+| Must | ORR is completed with the [Template: Production Readiness Review (ORR)](../09-templates/orr-template.md), with evidence links for every item rather than assertions. | Review of the ORR document by the independent reviewer |
+| Must | The review includes an independent reviewer from outside the owning team (a Bar Raiser for Tier 0 and Tier 1 services; tiers 0 to 3 are defined in [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md)). | Reviewer sign-off recorded in the ORR |
+| Must | Items scored as Red block launch unless a documented exception is approved by the owning director; Amber items have an owner and a date. | ORR scoring table; exception log |
+| Should | Services re-run an ORR annually and after a Sev1, to confirm the evidence is still true. | ORR calendar; stale-ORR report |
+| Should | Launch is staged: internal, then limited customers (for example 1 to 5 percent), then general, with SLO gates between stages. | Launch plan in the ORR; feature flag and rollout config |
+| Must | ORR findings are tracked as tickets and reviewed in the WBR until closed. | Ticket query; WBR dashboard |
 
 ## How it works
 
@@ -78,12 +90,12 @@ stages: Stage 0 internal users ~ 1-3 days | Stage 1 1-5 percent customers ~ 3-7 
 
 | Option | Use when | Avoid when | Cost |
 |---|---|---|---|
-| Full ORR | New tier-1 service, new region, major data store | Minor feature on a stable service | 1 to 2 weeks calendar time; 2 to 3 engineer-days |
+| Full ORR | New Tier 0 or Tier 1 service, new region, major data store | Minor feature on a stable service | 1 to 2 weeks calendar time; 2 to 3 engineer-days |
 | Lightweight ORR (delta only) | Material change to a service with a current ORR | New service | Hours; needs prior ORR to be current |
-| Self-attested checklist | Internal tools, tier-3 | Customer-facing or regulated | Cheap; evidence not independently checked |
-| Post-launch ORR | Never for new tier-1 | Always avoid | Gaps found by customers |
+| Self-attested checklist | Internal tools, Tier 3 | Customer-facing or regulated | Cheap; evidence not independently checked |
+| Post-launch ORR | Never for new Tier 0 or Tier 1 | Always avoid | Gaps found by customers |
 
-Launch is generally a one-way door for customer expectations (once customers depend on it, you cannot easily remove it); see [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md). That justifies depth for tier-1 and speed for reversible, tier-3 releases.
+Launch is generally a one-way door for customer expectations (once customers depend on it, you cannot easily remove it); see [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md). That justifies depth for Tier 0 and Tier 1 services and speed for reversible Tier 3 releases.
 
 ## Anti-patterns
 
@@ -111,7 +123,7 @@ A team prepares to launch a document-processing API. Their ORR draft scores: Own
 
 ## Related pages
 
-- [Template: Operational Readiness Review](../09-templates/orr-template.md)
+- [Template: Production Readiness Review (ORR)](../09-templates/orr-template.md)
 - [Observability and SLOs](observability-and-slos.md)
 - [On-Call and Incident Response](on-call-and-incident-response.md)
 - [CI/CD and Deployment Safety](ci-cd-and-deployment-safety.md)

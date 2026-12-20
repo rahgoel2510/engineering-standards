@@ -7,6 +7,19 @@ A URL shortener maps a long URL to a short code and redirects visitors who prese
 
 > **Tenet:** Protect the read path first. A redirect that takes 300 ms or fails is the product failing; a slow create call is an annoyance.
 
+## In 60 seconds
+
+- **Design question it answers:** How do we serve a huge read load, about 100 reads per write, with short unique codes?
+- **Why it matters:** A printed link that stops working is the product failing. Customers fear this most, so redirects must stay up even when creating links is down.
+- **What you do:**
+    1. Protect the redirect path first: 99.99 percent available, p99 under 50 ms.
+    2. Use random 7-character base62 codes with a conditional write and up to 3 retries.
+    3. Cache in three layers: edge, Redis, then the database.
+    4. Default to 302 redirects so owners can disable or change links.
+    5. Keep click counting off the redirect path, using a stream.
+- **Start with:** [Caching](../03-scaling-and-reliability/caching.md), for the time-to-live and invalidation patterns the read path relies on.
+- **Where it fits:** Use it as a benchmark while writing the design document for an EWP, the plan that answers an EWR; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Problem and customer
 
 Press release (working backwards): Today we launched Short Links, which lets any team publish a compact, trustworthy link for emails, SMS and printed material. A link created in under 200 ms resolves in under 50 ms at the 99th percentile from anywhere our customers are, and keeps working for years. Customers told us the thing they fear most is a printed link that stops working, so redirects are designed to stay available even when the create path is down.
@@ -39,7 +52,7 @@ Assumptions: 100M new links per month, read:write ratio 100:1, average record 50
 - Writes: 100M / (30 x 86,400 s) = 100M / 2.6M = about 40 writes/s average. Peak at 10x = 400/s.
 - Reads: 40 x 100 = 4,000 reads/s average, peak 10x = 40,000/s (a viral campaign can exceed this; see scaling).
 - Storage: 100M x 12 months x 5 years = 6B records x 500 B = 3 TB. With 3x replication and indexes, about 10 TB. This fits a single partitioned key-value table with room to spare, which is itself a finding: no sharding design is needed on day one.
-- Cache: Pareto holds for links (roughly 20% of links get 80% of traffic). Cache the hottest 1% = 60M records x 500 B = 30 GB, which fits in one small Redis or ElastiCache cluster. Target cache hit rate above 95%, which leaves under 2,000 reads/s reaching the database at peak.
+- Cache: Pareto holds for links (roughly 20% of links get 80% of traffic). Cache the hottest 1% = 60M records x 500 B = 30 GB, which fits in one small Redis or ElastiCache cluster. Target cache hit rate above 95%, which leaves about 2,000 reads/s (5% of 40,000) reaching the database at peak.
 - Bandwidth: redirect responses are about 500 B, so 40,000/s x 500 B = 20 MB/s. Trivial; the edge absorbs it.
 
 ## API design
@@ -60,7 +73,7 @@ DELETE /v1/links/{code}           (owner only; soft delete then tombstone)
 GET /v1/links/{code}/stats        (eventually consistent counts)
 ```
 
-Rules: validate scheme (https and http only), maximum length 2,048, resolve and reject loops to the shortener's own domain. Return `Cache-Control: private, max-age=60` for 302 so owners can disable links quickly.
+Rules: validate scheme (https and http only), maximum length 2,048, resolve and reject loops to the shortener's own domain. Return `Cache-Control: public, s-maxage=60` for 302: CloudFront (a shared cache) may hold it for 60 s, browsers do not keep it, and owners can disable links within that 60 s window. `private` would stop CloudFront caching the redirect.
 
 ## Data model and storage choice
 

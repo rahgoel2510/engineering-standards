@@ -9,22 +9,34 @@ Data outlives code. The choice of store, the access patterns it serves and the s
 
 > **Tenet:** Choose the store from the access patterns, not from habit. List the queries first, then the model, then the database. Keys and partitioning are one-way doors; treat them accordingly.
 
+## In 60 seconds
+
+- **Why it matters:** One team keyed a DynamoDB table by date. Every write hit one partition and was throttled. Fixing it meant moving 2 billion items under live traffic.
+- **What you do:**
+    1. List every access pattern with frequency and latency target before picking a store.
+    2. Pick partition keys with many values and even traffic; write down hot-key risk.
+    3. Change schemas in steps: add, migrate, then remove, never in one release.
+    4. Declare backups, durability and recovery targets for each store of record.
+    5. Encrypt data, and give personal data a retention and deletion path.
+- **Start with:** [Consistency and Distributed Transactions](consistency-and-transactions.md), to decide what guarantees your data needs.
+- **Where it fits:** Use it when you fill in the "Data and interfaces" part of the design document for an EWP, the plan that answers an EWR; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Why this matters
 
 Scenario: a team stores events in DynamoDB keyed by `date` because "we always query by day". All writes for today land on one partition, throttling at 1 000 WCU per second while the table's provisioned capacity sits mostly idle. Fixing it means a new key design and a data migration of 2 billion items under live traffic. A thirty-minute access-pattern exercise (writes per second per key, queries needed) would have shown the hot partition in the design phase. The opposite error: a team forces a graph-shaped problem into relational joins that need eight self-joins and times out at 100 000 rows.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-DATA-001 | Must | The design document lists every access pattern (query, frequency, latency target, consistency need) and maps each to a key or index before a store is chosen | Design review gate |
-| STD-DATA-002 | Must | Each store of record declares its durability, backup (PITR and cross-account copy), and RPO/RTO consistent with its tier | AWS Backup report, ORR; see [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md) |
-| STD-DATA-003 | Must | Partition keys have high cardinality and even access; hot-key risk and mitigation are documented | Design review, DynamoDB Contributor Insights |
-| STD-DATA-004 | Must | Schema changes follow expand and contract (additive first, migrate, then remove) and are backward compatible with the previous app version | CI migration lint, review |
-| STD-DATA-005 | Must | Data is encrypted at rest (KMS) and in transit, and classified; PII has a documented retention and deletion path | Config rule, security review |
-| STD-DATA-006 | Should | Every dataset has a retention policy (TTL, lifecycle) and unbounded growth is alarmed | Dashboard, lifecycle rules |
-| STD-DATA-007 | Must | Databases are not shared across services; access is through the owning service | IAM policy, network rules |
-| STD-DATA-008 | Should | Connection counts are budgeted (instances x pool size under 80 percent of max) and a pooler (RDS Proxy) is used for Lambda and large fleets | Capacity model |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | The design document lists every access pattern (query, frequency, latency target, consistency need) and maps each to a key or index before a store is chosen | Design review gate |
+| Must | Each store of record declares its durability, backup (PITR and cross-account copy), and RPO/RTO consistent with its tier | AWS Backup report, ORR; see [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md) |
+| Must | Partition keys have high cardinality and even access; hot-key risk and mitigation are documented | Design review, DynamoDB Contributor Insights |
+| Must | Schema changes follow expand and contract (additive first, migrate, then remove) and are backward compatible with the previous app version | CI migration lint, review |
+| Must | Data is encrypted at rest (KMS) and in transit, and classified; PII has a documented retention and deletion path | Config rule, security review |
+| Should | Every dataset has a retention policy (TTL, lifecycle) and unbounded growth is alarmed | Dashboard, lifecycle rules |
+| Must | Databases are not shared across services; access is through the owning service | IAM policy, network rules |
+| Should | Connection counts are budgeted (instances x pool size under 80 percent of max) and a pooler (RDS Proxy) is used for Lambda and large fleets | Capacity model |
 
 ## Core concepts
 
@@ -46,10 +58,10 @@ Scenario: a team stores events in DynamoDB keyed by `date` because "we always qu
 | Document | DocumentDB (MongoDB-compatible), DynamoDB | Flexible nested documents, content, catalogs | Heavy relational joins | DocumentDB has cluster-based scaling |
 | Search | OpenSearch | Full-text, relevance ranking, faceting, log analytics | System of record, strong transactions | Eventually consistent derived index |
 | Graph | Neptune | Relationship-heavy traversals (fraud, recommendations, identity graphs) | Simple lookups | Different query languages (Gremlin, openCypher, SPARQL) |
-| Time series | Timestream | Metrics and IoT with time-based queries and retention tiers | General OLTP | Check current service availability and roadmap |
+| Time series | Timestream for InfluxDB (Timestream for LiveAnalytics only if already in use) | Metrics and IoT with time-based queries and retention tiers | General OLTP | AWS documentation points to Timestream for InfluxDB as the option for similar capabilities; LiveAnalytics availability to new customers has been restricted (verify against current AWS documentation) |
 | Wide-column | Keyspaces (Cassandra-compatible) | Cassandra workloads with managed ops | New designs where DynamoDB fits | |
 | Object | S3 | Files, blobs, data lake, backups; cheap and durable | Low-latency random updates, small records | Strong read-after-write consistency since 2020; 5 TB object max |
-| Ledger | QLDB (check current status before use) or append-only tables | Verifiable history | | Confirm service lifecycle before adopting |
+| Ledger | Append-only tables in a relational database (for example Aurora PostgreSQL) with your own tamper-evidence; do not start new designs on QLDB | Verifiable history | | AWS has announced end of support for QLDB (verify against current AWS documentation; no date is stated here) |
 | Warehouse | Redshift, Athena over S3 | Analytics, BI | OLTP | Separate from operational stores |
 
 Default order of consideration: S3 for objects; DynamoDB for known key access at scale; Aurora PostgreSQL for relational needs; ElastiCache for caching; OpenSearch for search; others by justified need. See [AWS Service Selection Guide](../04-aws-cloud-enforcement/aws-service-selection-guide.md). A new technology outside this list is a design review decision with an ADR, since operating a new database engine is a long-term cost.
@@ -134,9 +146,9 @@ Expand and contract for relational changes: (1) add the new column or table null
 Order history service: 5 000 orders/s peak, query patterns: (1) get order by ID, (2) list a customer's orders newest first, (3) list orders by status for fulfillment workers, (4) search orders by free text for support.
 
 1. Patterns 1 and 2 are key access: DynamoDB with `PK = CUST#<id>`, `SK = ORDER#<ts>#<orderId>`; a GSI on `orderId` for pattern 1 (or `PK = ORDER#id` item copy).
-2. Pattern 3 is a work queue: GSI `STATUS#<status>#<shard>` / `CREATED#<ts>` with shards 0 to 9 to spread 5 000 writes per second (500 per shard, under the 1 000 WCU partition limit); workers query all shards.
+2. Pattern 3 is a work queue: GSI `STATUS#<status>#<shard>` / `CREATED#<ts>` with shards 0 to 9 to spread 5 000 writes per second (500 per shard; at 1 WCU per KB written a 2 KB write costs 2 WCU, so each shard is about 1 000 WCU, right at the partition limit, so add shards or project fewer attributes into the GSI); workers query all shards.
 3. Pattern 4 is search: stream orders via DynamoDB Streams to OpenSearch (eventually consistent, rebuildable); the index is not a store of record.
-4. Sizing: 5 000 writes/s x 2 KB = 10 WCU per write = 50 000 WCU peak plus GSI writes (x2 or so); on-demand is the safe launch choice, review after 3 months of data to consider provisioned with autoscaling.
+4. Sizing: one WCU covers one write per second of up to 1 KB, so a 2 KB write costs 2 WCU; 5 000 writes/s x 2 WCU = 10 000 WCU peak for the base table, plus GSI writes (roughly double, so about 20 000 WCU in total); on-demand is the safe launch choice, review after 3 months of data to consider provisioned with autoscaling.
 5. Durability: PITR on, daily AWS Backup copy to the backup account and secondary region, TTL not used (7-year retention to S3 Glacier via export).
 6. Evolution: `schemaVersion` attribute; readers tolerate absence of new fields.
 

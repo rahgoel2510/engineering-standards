@@ -3,9 +3,21 @@
 
 > **Status:** draft · **Owner:** TBD · **Labels:** operating-rhythm, metrics, index
 
-Standards only matter if we inspect them on a cadence. This section defines the recurring meetings and reports that keep engineering honest (weekly, bi-weekly, monthly), the scorecard each team uses to see its own health, the precise definitions behind every number, and how we track adoption of Must standards and the health of the people doing the work.
+Standards only matter if we inspect them on a cadence. This section defines the recurring meetings and reports that keep engineering honest (weekly, bi-weekly, every two weeks for the Architecture Committee, and quarterly), the scorecard each team uses to see its own health, the precise definitions behind every number, and how we track adoption of Must standards and the health of the people doing the work.
 
 > **Tenet:** Metrics exist to help teams find and fix problems, not to rank people. Every number has a definition, an owner, a data source and a paired metric.
+
+## In 60 seconds
+
+- **Why it matters:** Without a regular rhythm, standards slip quietly. Teams pick metrics that flatter them, and problems surface only after customers feel them.
+- **What you do:**
+    1. Join the weekly and bi-weekly reviews that fit your role; see the cadence table below.
+    2. Pick your team's metrics by starting from a goal, not a dashboard.
+    3. Use the shared definitions, so one number means the same thing everywhere.
+    4. Treat metrics as a way to find problems, never to rank people.
+- **Who it is for:** team leads and engineers who set or read metrics, and leaders who run the reviews.
+- **Reading order:** [Goal-Question-Metric](goal-question-metric.md), then [DORA Metrics Explained](dora-metrics-explained.md), then [SPACE Framework](space-framework.md).
+- **Start with:** [Goal-Question-Metric](goal-question-metric.md), to learn why you measure before choosing what.
 
 ## The cadence
 
@@ -14,7 +26,32 @@ Standards only matter if we inspect them on a cadence. This section defines the 
 | Weekly | [Weekly Business Review](weekly-business-review.md) | Engineering leadership and team leads | Inspect metrics, find variance, assign actions |
 | Weekly | [Weekly Status Report](weekly-status-report.md) | Executives (summary) and stakeholders (detail) | Communicate progress, risk and asks |
 | Bi-weekly | [Bi-weekly Project Update](biweekly-project-update.md) | Project stakeholders | Milestones, scope, risk and decisions per project |
-| Monthly or as scheduled | [Architecture Committee](architecture-committee.md) | Principal engineers, architects, tech leads | Decide on one-way doors, review pilots, showcase ideas |
+| Every 2 weeks, plus an ad hoc slot for urgent decisions | [Architecture Committee](architecture-committee.md) | Principal engineers, architects, tech leads | Decide on one-way doors, review pilots, showcase ideas |
+
+### Who attends and who owns
+
+Only facts stated on the linked pages are shown. TBD means the page does not say.
+
+| Meeting or report | Who attends or reads | Who owns or runs it | Cadence |
+|---|---|---|---|
+| [Weekly Business Review](weekly-business-review.md) | Engineering director (chair), team leads or managers, SRE or operations lead, security partner, product partner as needed | Chair is the engineering director; facilitator rotates among managers each quarter; scribe rotates weekly | Weekly, 60 minutes |
+| [Weekly Status Report](weekly-status-report.md) | Executives (summary) and stakeholders (detail) | Each team publishes its own; named owner TBD | Weekly, default Friday noon local |
+| [Bi-weekly Project Update](biweekly-project-update.md) | Project stakeholders, sponsor, dependent teams, product partners | The project owner (owner TBD per project) | Every two weeks |
+| Scorecard check ([Team Scorecard](team-scorecard.md)) | The team; leadership sees the same page | Tech Lead runs the weekly check; PM/TPM runs the monthly review | Weekly 15 minutes; monthly 45 minutes |
+| [Architecture Committee](architecture-committee.md) | 5 to 9 voting members, security partner, operations or SRE partner, secretary; presenters and guests as needed | Chair rotates every 6 months (TBD); secretary keeps agenda, notes and ADRs | Every 2 weeks, 60 minutes (TBD) |
+
+### How the metrics follow the quarter
+
+The quarter here is the program increment (PI) quarter described in [Quarterly Cadence and PI Planning](../00-delivery-workflow/quarterly-cadence-and-pi-planning.md).
+
+| When | What is reviewed | Where |
+|---|---|---|
+| Every week | Delivery, flow, reliability, on-call load and other scorecard metrics against their bands; open actions | [Weekly Business Review](weekly-business-review.md), the weekly scorecard check, and the [Weekly Status Report](weekly-status-report.md) |
+| Every two weeks | Project milestones, forecast, risks and decisions; architecture decisions and exceptions | [Bi-weekly Project Update](biweekly-project-update.md) and the [Architecture Committee](architecture-committee.md) |
+| Every month | Monthly scorecard metrics (the DORA four, standards adoption, cost and others) in the 45-minute review | [Team Scorecard](team-scorecard.md) |
+| Each PI quarter | Team health pulse survey; scorecard reset with leadership and bands replaced from baseline; the metrics that PI work is expected to move (PI-to-metric link: owner TBD) | [Team Health and Engagement](team-health-and-engagement.md), [Team Scorecard](team-scorecard.md), [Standards Adoption Tracking](standards-adoption-tracking.md) |
+
+How PI planning chooses which metrics a quarter's work should move, and who records that, is not stated elsewhere (TBD).
 
 ## The measurement system
 

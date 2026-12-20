@@ -7,11 +7,16 @@ An EWR is an engineering work item that comes from the Program team. This page s
 
 > **Tenet:** A clear request is half the design. Push back early, politely and in writing.
 
-## In one minute
+## In 60 seconds
 
-- A good EWR says who needs what, why, by when, and how we will know it worked.
-- An EWR is ready when it passes the definition of ready below. If not, it goes back with questions.
-- Flag any one-way door at intake. It changes how much review the work needs.
+- **Why it matters:** A vague EWR (the work request from the Program team) gets read three ways. Teams can build the wrong thing for a whole quarter.
+- **What you do:**
+    1. Check the EWR answers who, what, why now, and how we will know.
+    2. Run the seven checks in the definition of ready.
+    3. Record one outcome: accept, return with questions, defer, or decline.
+    4. Flag any one-way door and mark sizing readiness.
+    5. Write every pushback on the EWR, not in chat.
+- **Start with:** [EWP: Engineering Work Plan](ewp-engineering-work-plan.md) to see what happens after an EWR is accepted.
 
 ## Why this matters
 
@@ -21,15 +26,15 @@ Ten minutes of questions at intake would have caught it. Intake is the cheapest 
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-WF-013 | Must | Every EWR has a unique ID, an owner on the Program team, a one-sentence problem statement and a named outcome. | Required fields on the intake form (tool TBD) |
-| STD-WF-014 | Must | An EWR enters planning only after it passes the definition of ready in this page. | Definition of ready checklist attached to the EWR; triage record |
-| STD-WF-015 | Must | Triage records one of four outcomes: accept, return with questions, defer, or decline. Each has a written reason. | Triage outcome field; sampled in PI planning |
-| STD-WF-016 | Must | Triage flags whether any part of the EWR is a one-way door, using [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md). | Door flag field on the EWR; checked by the SA |
-| STD-WF-017 | Should | Triage assigns a priority (P1 to P3) and states the reason. The priority scale and its owner are TBD: confirm with the Program team. | Priority field; reviewed at PI planning |
-| STD-WF-018 | Should | Triage gives a sizing readiness mark: Ready to size, Needs discovery, or Too big to size. | Sizing readiness field |
-| STD-WF-019 | Should | Triage responds to every new EWR within a target time. The target is an illustrative default of 5 working days and is TBD. | Triage queue age report |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every EWR has a unique ID, an owner on the Program team, a one-sentence problem statement and a named outcome. | Required fields on the intake form (tool TBD) |
+| Must | An EWR enters planning only after it passes the definition of ready in this page. | Definition of ready checklist attached to the EWR; triage record |
+| Must | Triage records one of four outcomes: accept, return with questions, defer, or decline. Each has a written reason. | Triage outcome field; sampled in PI planning |
+| Must | Triage flags whether any part of the EWR is a one-way door, using [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md). | Door flag field on the EWR; checked by the SA |
+| Should | Triage assigns a priority (P1 to P3) and states the reason. The priority scale and its owner are TBD: confirm with the Program team. | Priority field; reviewed at PI planning |
+| Should | Triage gives a sizing readiness mark: Ready to size, Needs discovery, or Too big to size. | Sizing readiness field |
+| Should | Triage responds to every new EWR within a target time. The target is an illustrative default of 5 working days and is TBD. | Triage queue age report |
 
 ## What a good EWR contains
 

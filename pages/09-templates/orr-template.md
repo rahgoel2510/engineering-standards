@@ -1,11 +1,22 @@
 ---
-title: "Template: Operational Readiness Review"
+title: "Template: Production Readiness Review (ORR)"
 labels: template, orr, operations
 status: draft
 owner: TBD
 ---
 
-An Operational Readiness Review (ORR) confirms that a system is ready to run in production before customers depend on it, and again after major change. It asks whether the team can detect, diagnose, mitigate and recover from failure at the expected scale. The practice and its standards are in [Production Readiness Review (ORR)](../01-engineering-practices/production-readiness-review.md); the review bar is in [Bar Raising](../06-architecture-governance/bar-raising.md). Copy the block below, fill in every row with evidence (a link, a screenshot reference, a test result), and mark gaps honestly.
+A Production Readiness Review (ORR) confirms that a system is ready to run in production before customers depend on it, and again after major change. It asks whether the team can detect, diagnose, mitigate and recover from failure at the expected scale. The practice and its standards are in [Production Readiness Review (ORR)](../01-engineering-practices/production-readiness-review.md); the review bar is in [Bar Raising](../06-architecture-governance/bar-raising.md). Copy the block below, fill in every row with evidence (a link, a screenshot reference, a test result), and mark gaps honestly.
+
+## In 60 seconds
+
+- **Why it matters:** A launch without a readiness review finds its gaps in production. Customers hit missing alarms, untested rollbacks and absent runbooks.
+- **What you do:**
+    1. Schedule the review at least 2 weeks before launch.
+    2. Fill in every row with evidence; "yes" without a link counts as "no".
+    3. Give each gap an owner and a date.
+    4. Mark each gap as launch-blocking or not.
+    5. Get a Bar Raiser to score it and pick a rating.
+- **Start with:** [Production Readiness Review (ORR)](../01-engineering-practices/production-readiness-review.md) to learn the practice behind this checklist.
 
 ## How to use this template
 
@@ -22,7 +33,7 @@ An Operational Readiness Review (ORR) confirms that a system is ready to run in 
 
 Header
 - Service owner: TBD     On-call team: TBD     Bar Raiser: TBD
-- Launch date: YYYY-MM-DD     ORR date: YYYY-MM-DD     Tier: 1 / 2
+- Launch date: YYYY-MM-DD     ORR date: YYYY-MM-DD     Service tier: 0 / 1 / 2 / 3 (service tier: criticality, not review level)
 - Design document: <link>     ADRs: <links>     Threat model: <link>
 - Customer impact if unavailable: TBD     Dependencies: TBD
 

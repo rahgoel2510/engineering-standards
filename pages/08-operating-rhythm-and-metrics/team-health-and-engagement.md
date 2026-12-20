@@ -9,20 +9,31 @@ Delivery metrics describe the system; team health describes the people who run i
 
 > **Tenet:** Ask only what we will act on, protect anonymity absolutely, and close the loop visibly. Trust, once spent on a survey that changes nothing, is slow to earn back.
 
+## In 60 seconds
+
+- **Why it matters:** One team's pages tripled in a quarter while its SLO stayed green. Two senior engineers then quit over on-call.
+- **What you do:**
+    1. Run a pulse survey every quarter with the core 12 questions.
+    2. Share results with the team first, then agree 1 to 3 actions within 2 weeks.
+    3. Never show results for groups under 5 respondents.
+    4. Review on-call health monthly: page load, out-of-hours pages, rota fairness.
+    5. Keep health data out of individual performance reviews.
+- **Start with:** [On-Call and Incident Response](../01-engineering-practices/on-call-and-incident-response.md), to fix the biggest source of stress.
+
 ## Why this matters
 
 A team's pages per shift climb from 4 to 14 over a quarter. Metrics look acceptable: the SLO is met because people absorb the load. Two senior engineers leave within a month, citing on-call, and the remaining team's lead time doubles while they cover and re-hire. A quarterly pulse and an on-call health view would have shown the trend in week four, when a few alert fixes and a rota change would have been enough.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MET-060 | Must | Teams run a pulse survey at least quarterly using the core question set, with anonymity thresholds | Survey tool; response report |
-| STD-MET-061 | Must | Results are shared with the team first; the manager and team agree on 1 to 3 actions within 2 weeks | Action log; WBR people section |
-| STD-MET-062 | Must | Results are never shown for groups below 5 respondents, and free-text is aggregated and screened | Survey tool configuration |
-| STD-MET-063 | Must | On-call health is reviewed monthly using page load, out-of-hours load, recovery time and rota fairness | On-call review record |
-| STD-MET-064 | Should | Attrition and regretted attrition are tracked rolling 12 months with exit themes (aggregated) | HR report |
-| STD-MET-065 | Must | Survey and health data are not used in individual performance evaluation | Policy statement; access control |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Teams run a pulse survey at least quarterly using the core question set, with anonymity thresholds | Survey tool; response report |
+| Must | Results are shared with the team first; the manager and team agree on 1 to 3 actions within 2 weeks | Action log; WBR people section |
+| Must | Results are never shown for groups below 5 respondents, and free-text is aggregated and screened | Survey tool configuration |
+| Must | On-call health is reviewed monthly using page load, out-of-hours load, recovery time and rota fairness | On-call review record |
+| Should | Attrition and regretted attrition are tracked rolling 12 months with exit themes (aggregated) | HR report |
+| Must | Survey and health data are not used in individual performance evaluation | Policy statement; access control |
 
 ## How it works
 
@@ -67,7 +78,7 @@ On-call is the most direct source of sustained stress. Track at team level:
 |--------|---------|-------|-----|
 | Pages per shift (primary, week) | 5 or fewer | 6 to 10 | Over 10 |
 | Out-of-hours pages per shift | 2 or fewer | 3 to 5 | Over 5 |
-| Actionable-page percent | 80 percent or higher | 50 to 80 | Under 50 |
+| Actionable-page percent (target owned by [Observability and SLOs](../01-engineering-practices/observability-and-slos.md)) | 70 percent or higher | 50 to 70 | Under 50 |
 | Time asleep-disrupted (pages between 00:00 and 06:00) | 0 to 1 per shift | 2 to 3 | 4 or more |
 | Rota size | 6 or more engineers | 4 to 5 | 3 or fewer |
 | Shift frequency per person | 1 in 6 weeks or rarer | 1 in 4 | More often than 1 in 3 |

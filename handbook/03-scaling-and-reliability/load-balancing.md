@@ -7,22 +7,34 @@ A load balancer is the first component that decides whether a traffic spike beco
 
 > **Tenet:** A load balancer that cannot say no will eventually say nothing. Every tier needs a defined overload behavior, and health checks must tell the truth about the ability to serve.
 
+## In 60 seconds
+
+- **Why it matters:** A health check on the Application Load Balancer (ALB) that only says "process is up" keeps sending traffic to slow hosts. Clients retry, and the fleet stays down even after the database recovers.
+- **What you do:**
+    1. Put internet-facing HTTP services behind an ALB; give no instance a public IP.
+    2. Keep health checks shallow; check dependencies only on a separate path.
+    3. Set deregistration delay to p99.9 (slowest 0.1 percent) request time plus 5 seconds.
+    4. Use least outstanding requests routing unless you document a reason.
+    5. Cap concurrent requests per tier; return 429 or 503 with Retry-After above it.
+- **Where it fits:** Decide it at EWP design, then prove it at validate with a load test that includes a rolling deploy.
+- **Start with:** [Resilience Patterns](resilience-patterns.md): retries and load shedding work together with these health checks.
+
 ## Why this matters
 
 Scenario: a service runs ten instances behind an ALB with a health check that returns 200 whenever the process is up. A downstream database slows down. Requests pile up, threads exhaust, but `/health` is served by a separate thread pool and keeps returning 200. The ALB keeps sending equal traffic to all ten. Latency climbs, clients time out and retry, retries add 3x load, and the fleet is in a metastable failure that survives even after the database recovers. Three decisions would have prevented it: a health check that reflects local ability to serve, least-outstanding-requests routing that steers away from slow hosts, and load shedding at a concurrency cap.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-SCALE-001 | Must | Every internet-facing HTTP service sits behind an ALB (or CloudFront plus ALB); no instance has a public IP | AWS Config rule, SCP denying public IPs on service subnets |
-| STD-SCALE-002 | Must | Load balancers span at least 2 AZs (3 for quorum systems) with cross-zone enabled on ALB and evaluated explicitly on NLB | Config rule, ORR checklist |
-| STD-SCALE-003 | Must | Health checks are shallow for the load balancer and deep only through a separate monitored path; a failing dependency must not eject the whole fleet | Design review, ORR |
-| STD-SCALE-004 | Must | Deregistration delay is set to at least the p99.9 request duration plus 5 seconds, and services handle SIGTERM by finishing in-flight work | Load test with rolling deploy, deployment pipeline check |
-| STD-SCALE-005 | Should | HTTP target groups use `least_outstanding_requests` routing unless a documented reason requires round robin | Config rule on target group attributes |
-| STD-SCALE-006 | Must | Stickiness is not used for correctness; session state lives in a shared store or the token | Design review |
-| STD-SCALE-007 | Must | Every tier enforces a concurrency or queue-depth cap and returns 429 or 503 with `Retry-After` when exceeded | Load test (see [Performance and Load Testing](performance-and-load-testing.md)), ORR |
-| STD-SCALE-008 | Should | Services emitting more than 1 000 requests per second use a documented balancing strategy for service-to-service calls (client-side, mesh or internal NLB/ALB) | Design review |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every internet-facing HTTP service sits behind an ALB (or CloudFront plus ALB); no instance has a public IP | AWS Config rule, SCP denying public IPs on service subnets |
+| Must | Load balancers span at least 2 AZs (3 for quorum systems) with cross-zone enabled on ALB and evaluated explicitly on NLB | Config rule, ORR checklist |
+| Must | Health checks are shallow for the load balancer and deep only through a separate monitored path; a failing dependency must not eject the whole fleet | Design review, ORR |
+| Must | Deregistration delay is set to at least the p99.9 request duration plus 5 seconds, and services handle SIGTERM by finishing in-flight work | Load test with rolling deploy, deployment pipeline check |
+| Should | HTTP target groups use `least_outstanding_requests` routing unless a documented reason requires round robin | Config rule on target group attributes |
+| Must | Stickiness is not used for correctness; session state lives in a shared store or the token | Design review |
+| Must | Every tier enforces a concurrency or queue-depth cap and returns 429 or 503 with `Retry-After` when exceeded | Load test (see [Performance and Load Testing](performance-and-load-testing.md)), ORR |
+| Should | Services emitting more than 1 000 requests per second use a documented balancing strategy for service-to-service calls (client-side, mesh or internal NLB/ALB) | Design review |
 
 ## Core concepts
 
@@ -84,7 +96,7 @@ GET /health/deep     -> dependency checks (used by canary and dashboards only)
 
 - **Deregistration delay.** Default 300 s on ALB/NLB target groups, which makes deploys slow and scale-in glacial. Set it to p99.9 request duration plus a buffer: for a 2 s API, 15 to 30 s; for long uploads or WebSockets, size to the session or force reconnect with a client-side jittered retry. The target keeps its existing connections; new connections go elsewhere.
 - **SIGTERM handling.** On SIGTERM: fail the shallow health check immediately, keep serving in-flight work, close idle keep-alive connections with `Connection: close`, exit when drained or after a hard timeout. ECS `stopTimeout` and Kubernetes `terminationGracePeriodSeconds` must exceed the deregistration delay.
-- **Slow start.** ALB can ramp a new target's share linearly over 30 to 900 s (`slow_start.duration_seconds`). Use 30 to 120 s for JVM or cache-dependent services. Slow start is incompatible with LOR in some configurations; check current ALB constraints and test.
+- **Slow start.** ALB can ramp a new target's share linearly over 30 to 900 s (`slow_start.duration_seconds`). Use 30 to 120 s for JVM or cache-dependent services. Slow start and LOR do not work together on an ALB (verify against current AWS documentation); choose one. Test the combination you choose.
 - **Keep-alive mismatch.** Set the application idle timeout higher than the ALB idle timeout (default 60 s) to avoid 502s from the server closing a connection the balancer thinks is open.
 
 ## Sticky sessions and why to avoid them
@@ -134,7 +146,7 @@ Whichever you choose, enable outlier detection: eject a host after 5 consecutive
 
 ## Load shedding and overload behavior
 
-A server has a throughput ceiling. Past it, latency grows without bound if requests queue, goodput (successful responses) collapses because clients time out before service completes, and retries make it worse. Shedding rejects excess work early and cheaply so admitted work finishes.
+A server has a throughput ceiling. Past it, latency grows without bound if requests queue, goodput (successful responses) collapses because clients time out before service completes, and retries make it worse. Shedding rejects excess work early and cheaply so admitted work finishes. The shedding patterns and triggers are also described under Load shedding in [Resilience Patterns](resilience-patterns.md#load-shedding); keep the two in step.
 
 - **Concurrency cap.** Limit in-flight requests per instance to about 1.5 to 2 times the measured knee of the throughput curve (Little's law: concurrency = throughput x latency). Return 503 or 429 immediately above it.
 - **Adaptive limits.** Netflix-style gradient or AIMD concurrency limiters tune the cap from observed latency instead of a guess.
@@ -194,7 +206,7 @@ flowchart TB
   N5 ~~~ N8
   subgraph R8[" "]
     direction LR
-    N11["<b>Target group: LOR, slow start 60s, dereg delay 30s, shallow health 10s x2</b>"]
+    N11["<b>Target group: round robin + slow start 60s (LOR is the default; see worked example), dereg delay 30s, shallow health 10s x2</b>"]
   end
   style R8 fill:none,stroke:none
   style N11 fill:#172B4D,color:#fff,stroke:#172B4D
@@ -249,7 +261,7 @@ Service: checkout API, peak 4 000 rps, p50 40 ms, p99 250 ms, 3 AZs, instances h
 1. Concurrency per instance at the knee by Little's law: 250 rps x 0.05 s average = about 12 in-flight. Set the cap at 24 (2x) and return 503 above it.
 2. Capacity: 4 000 / 250 = 16 instances at peak. Survive an AZ loss at peak: remaining two AZs must carry 4 000, so 8 instances per AZ minimum, 24 total at steady peak, or 16 with scale-out in under 2 minutes plus acceptance of a brief shed. We choose 18 (6 per AZ) with target-tracking autoscaling and priority shedding: after AZ loss, 12 instances carry 3 000 rps, shed batch traffic, scale to 16 in about 3 minutes.
 3. Health check: interval 10 s, unhealthy threshold 2, timeout 5 s. Detection 20 s. Deregistration delay 30 s (p99.9 = 1.2 s plus a buffer for uploads).
-4. Algorithm LOR with slow start 60 s so a cold JVM does not receive a full share.
+4. Algorithm round robin with slow start 60 s so a cold JVM does not receive a full share. Slow start and least outstanding requests do not work together on an ALB (verify against current AWS documentation), so this is the documented reason to depart from the default.
 5. Verify with a load test that kills one AZ's targets and confirms goodput holds above 95 percent of the offered priority traffic.
 
 ## Anti-patterns

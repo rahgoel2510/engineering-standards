@@ -7,7 +7,7 @@ blueprint: intent-v1
 ---
 
 ## What's in it for you?
-One page, generated from your tooling, tells you in 15 minutes a week whether your team is shipping safely, staying reliable and staying healthy. No hand-built decks, no arguing about whose numbers are right, and no surprise questions from leadership because they read the same page you do.
+One page, generated from your tooling, tells you whether your team is shipping safely, staying reliable and staying healthy. The starter set of 8 metrics below takes about 15 minutes a week to read; the full set of 28 (14 weekly and 14 monthly) takes longer, and we have not yet measured how long (TBD). No hand-built decks, no arguing about whose numbers are right, and no surprise questions from leadership because they read the same page you do.
 
 **Applies to:** Junior SDE, Senior SDE, Staff or Principal Engineer, Tech Lead, DevOps/SRE, QA, Security, PM/TPM, Engineering Manager.
 
@@ -17,33 +17,64 @@ One page, generated from your tooling, tells you in 15 minutes a week whether yo
 
 > **Tenet:** Measure systems and outcomes, never people. Read every speed metric next to its quality pair. Trends beat single points.
 
+## In 60 seconds
+
+- **Why it matters:** Hand-built decks start arguments about whose numbers are right. Problems then reach leadership as surprises.
+- **What you do:**
+    1. Use the standard one-page layout, refreshed weekly from automated sources.
+    2. Show each speed metric beside its quality pair.
+    3. Start with the 8-metric starter set; hold a 15-minute weekly check on it and a 45-minute monthly review of the full set.
+    4. Give every Red or Amber an owner and a date.
+    5. Set no target until you have an 8 to 12 week baseline.
+- **Start with:** [Metric Definitions](metric-definitions.md), to see exactly how each number is computed.
+
 ## The standard
 
+### Starter set (read this first)
+
+If you are new to the scorecard, begin with these 8 metrics, chosen from the full list below. They cover the four DORA keys, a flow signal, reliability, on-call load and security. Add the rest as your tooling and baseline allow. The full list stays the standard; the starter set is only the place to begin.
+
+| Starter metric | Where it is defined below | Why it is in the starter set |
+|---|---|---|
+| Deployment frequency | W1 | DORA throughput |
+| Lead time for changes (first commit to production) | M1 (monthly) | DORA throughput; definition owned by [Metric Definitions](metric-definitions.md) |
+| Change failure rate | W5 | DORA stability; the pair of W1 |
+| Time to restore service | W10 (inside the Sev1 and Sev2 row) | DORA stability |
+| PR cycle time | W2 | Shows where work waits |
+| SLO attainment and error-budget burn | W9 | Reliability the customer feels |
+| Pager load | W11 | On-call sustainability |
+| Critical and high vulnerabilities past SLA | W12 | Security debt |
+
+Time to read: about 15 minutes a week for the starter set once your tooling generates it (an estimate, TBD until measured). Reading all 28 metrics takes longer and is done in the monthly review.
+
 ### Guardrails (enforced)
-| ID | Level | Statement | Enforced by |
-|----|-------|-----------|-------------|
-| STD-MET-030 | Must | Every team has the scorecard in the standard layout, refreshed at least weekly from automated sources | Scorecard freshness check in the generator job (backlog item SC-1) |
-| STD-MET-031 | Must | Metrics are computed at team and service level only. Per-person cuts of these metrics are prohibited | Data access policy; no per-user columns in the dataset |
-| STD-MET-032 | Must | Each speed metric is displayed beside its pair | Scorecard template (the Pair column below) |
-| STD-MET-034 | Must | The team sees its scorecard first; leadership sees the same data | Dashboard access settings |
-| STD-MET-036 | Must | Every metric has a data source and an owner role. A metric with no source shows as Unknown and counts as Amber | Metric registry file validated in CI (backlog item SC-2) |
-| STD-MET-037 | Must | No target is set without a baseline of 8 to 12 weeks | Scorecard generator refuses to colour a metric that has no baseline date |
-| STD-MET-038 | Must | The weekly check (15 minutes) and monthly review (45 minutes) happen; every Red or Amber gets an owner and a date | Review notes attached to the scorecard; missing notes show in the next review |
-| STD-MET-039 | Must | A team is called "performing well" only under the rule in this page. Teams with no baseline are "not yet measurable" | Status computed by the generator, not typed by hand |
+| Level | Statement | Enforced by |
+|-------|-----------|-------------|
+| Must | Every team has the scorecard in the standard layout, refreshed at least weekly from automated sources | Scorecard freshness check in the generator job (backlog item SC-1) |
+| Must | Metrics are computed at team and service level only. Per-person cuts of these metrics are prohibited | Data access policy; no per-user columns in the dataset |
+| Must | Each speed metric is displayed beside its pair | Scorecard template (the Pair column below) |
+| Must | The team sees its scorecard first; leadership sees the same data | Dashboard access settings |
+| Must | Every metric has a data source and an owner role. A metric with no source shows as Unknown and counts as Amber | Metric registry file validated in CI (backlog item SC-2) |
+| Must | No target is set without a baseline of 8 to 12 weeks | Scorecard generator refuses to colour a metric that has no baseline date |
+| Must | The weekly check (15 minutes, covering at least the starter set) and monthly review (45 minutes, covering the full set) happen; every Red or Amber gets an owner and a date | Review notes attached to the scorecard; missing notes show in the next review |
+| Must | A team is called "performing well" only under the rule in this page. Teams with no baseline are "not yet measurable" | Status computed by the generator, not typed by hand |
 
 ### Team patterns (recommended)
-- STD-MET-033 (Should): targets are bands per tier with a team-specific goal, set by the team with its EM.
-- STD-MET-035 (Should): each quarter pick 1 to 3 metrics to improve; retire targets nobody acts on.
+- Should: targets are bands per tier with a team-specific goal, set by the team with its EM.
+- Should: each quarter pick 1 to 3 metrics to improve; retire targets nobody acts on.
 - Add up to three team-specific metrics. Remove one for every one you add; ten areas is the ceiling.
 - Annotate the charts: releases, process changes, incidents, team changes.
 - Show counts next to rates. With 10 deploys a month, one failure moves the rate by 10 points.
+
+Service tiers (0 to 3) used in the bands below are the service-criticality tiers defined in [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md): Tier 0 and Tier 1 are the most critical services.
 
 ### Where the numbers live
 | Question | Owner page |
 |---|---|
 | What exactly does each metric mean? | [Metric Definitions](metric-definitions.md) |
 | How are standards counted? | [Standards Adoption Tracking](standards-adoption-tracking.md) |
-| What is the pager-load rule? | [On-Call and Incident Response](../01-engineering-practices/on-call-and-incident-response.md) |
+| What is the pager-load rule? | [On-Call and Incident Response](../01-engineering-practices/on-call-and-incident-response.md) (pages per week-long primary shift) |
+| What is the actionable-page target? | [Observability and SLOs](../01-engineering-practices/observability-and-slos.md) |
 | What is the vulnerability fix clock? | [Security Engineering](../01-engineering-practices/security-engineering.md) |
 | How are people metrics handled? | [Team Health and Engagement](team-health-and-engagement.md) |
 
@@ -66,7 +97,7 @@ TEAM: <name>   OWNER: <role>   WEEK OF: <date>   TREND: 13 weeks   STATUS: <perf
 ```
 
 ### Weekly metrics (team level, 4-week rolling trend, 15-minute check)
-Bands are Proposed starting values. Replace them from your baseline (STD-MET-037).
+Bands are Proposed starting values. Replace them from your baseline.
 
 | # | Metric | Source | Pair | Starting band | Owner role |
 |---|---|---|---|---|---|
@@ -77,10 +108,10 @@ Bands are Proposed starting values. Replace them from your baseline (STD-MET-037
 | W5 | Change failure rate (4-week) | Deploy pipeline plus incident tool | W1 | Under 15 percent; no rising trend | Tech Lead |
 | W6 | Main-branch build success | CI | W7 | At least 95 percent; broken main fixed the same day | DevOps/SRE |
 | W7 | PR gate duration (p90) | CI | W6 | Under 10 minutes | DevOps/SRE |
-| W8 | Flaky test rate and quarantine count | CI | W6 | Under 1 percent; quarantined tests fixed or deleted in 14 days | QA |
+| W8 | Flaky test rate and quarantine count | CI | W6 | Under 1 percent; quarantined tests fixed or deleted in 10 business days | QA |
 | W9 | SLO attainment and error-budget burn (Tier 0/1) | Observability | W1 | Budget above zero; fast-burn alerts reviewed | DevOps/SRE |
 | W10 | Sev1 and Sev2 incidents: count, time to detect, time to restore, detected by alert vs customer | Incident tool | W9 | No repeat of a COE'd cause; restore inside tier target | DevOps/SRE |
-| W11 | Pager load: pages per primary shift, off-hours pages, actionable-page rate | Paging tool | W9 | 5 or fewer pages per week-long shift; 2 or fewer off-hours; actionable at least 70 percent (rule still open, see Notes) | DevOps/SRE, EM |
+| W11 | Pager load: pages per primary shift, off-hours pages, actionable-page rate | Paging tool | W9 | 5 or fewer pages per week-long primary shift; 2 or fewer off-hours; actionable at least 70 percent (rules owned by the On-Call and Observability pages) | DevOps/SRE, EM |
 | W12 | Critical and high vulnerabilities past SLA | Scanner | W1 | Zero critical past SLA; high trending down | Security |
 | W13 | Secrets found in code, time to revoke | Secret scanner | W1 | Zero unrevoked; revoke within 1 hour (to confirm) | Security |
 | W14 | Exceptions past expiry | Exception register | none | Zero | Tech Lead |
@@ -122,7 +153,7 @@ Otherwise the status is **improving** (trend up, gaps owned) or **at risk** (any
 1. **Spec (Kiro).** Create a spec for the scorecard: requirements are the metrics above; design is the data source per metric; tasks are one collector or query per source. Human gate: the EM and Tech Lead confirm each definition against Metric Definitions.
 2. **Scaffold.** Let Kiro generate the collectors and queries against your steering rules. A common AWS shape is event capture, a small function, a table store and a dashboard (service choice is yours; document it in an ADR).
 3. **Test.** Run each query on a sample window and compare to a hand count for one week. Human gate: Senior SDE or QA signs off the sample.
-4. **Security validation.** Read-only roles, no per-person columns, no secrets in queries. Human gate: Security reviews data access (STD-MET-031).
+4. **Security validation.** Read-only roles, no per-person columns, no secrets in queries. Human gate: Security reviews data access.
 5. **Runbook.** Kiro drafts a runbook for the scorecard job (what to do when a source is stale). Human gate: the on-call engineer runs it once.
 6. **Baseline.** Collect 8 to 12 weeks. Do not colour metrics yet.
 7. **Set bands.** From the baseline and your tier. Record the baseline date.
@@ -166,7 +197,7 @@ GROUP BY service;
 ---
 inclusion: always
 ---
-# Team scorecard rules (STD-MET-030 to STD-MET-039)
+# Team scorecard rules (10 rules)
 - Never add per-person metrics to the scorecard dataset.
 - Every new metric needs a registry entry with source, owner role, pair and baseline date.
 - Do not set a band before a baseline exists.
@@ -208,8 +239,7 @@ The team and its EM add a canary stage and a contract-test gate, and set a goal 
 ## Notes and open decisions
 > **Note:** These items are open and tracked in the rules file. Do not treat the current values as final.
 
-- Pager load has three competing definitions across pages (per 12-hour shift, per week, and per primary shift). The W11 band above uses the Metric Definitions meaning (pages per week-long primary shift) until the On-Call page is reconciled.
-- Lead time has two definitions: first commit to production (Metric Definitions) and merge to production (CI/CD page). M1 uses the Metric Definitions meaning until the CI/CD page is fixed.
+- Pager load is defined once, on the On-Call page (pages per week-long primary shift), and the actionable-page target once, on the Observability page. Lead time is defined once, in Metric Definitions (first commit to production).
 - All bands are Proposed. Real bands come from each team's baseline.
 - Kiro admin data availability for M12 is to confirm.
 
@@ -230,5 +260,5 @@ The team and its EM add a canary stage and a contract-test gate, and set a goal 
 - [ ] No per-person cuts exist in the dataset (query the schema for user or author columns).
 - [ ] Each speed metric shows its pair on the page.
 - [ ] The status line is computed from the "performing well" rule, not typed by hand.
-- [ ] Metric Definitions and this page agree on lead time and pager load (open items closed).
+- [ ] Metric Definitions and this page agree on lead time and pager load.
 - [ ] Bands are replaced from baseline after the first quarter.

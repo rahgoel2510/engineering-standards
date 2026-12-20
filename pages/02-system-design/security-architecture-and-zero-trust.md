@@ -9,21 +9,33 @@ Security architecture is the set of design decisions that make a system hard to 
 
 > **Tenet:** Never trust a request because of where it came from. Trust it because of who is asking, what they are allowed to do, and the health of the thing asking, and verify each time.
 
+## In 60 seconds
+
+- **Why it matters:** An attacker phished one engineer and got inside the network. Every internal service trusted that network, and one shared database password opened customer data.
+- **What you do:**
+    1. Give every caller an authenticated identity; never trust network location alone.
+    2. Check access in the service that owns the data, not only at the gateway.
+    3. Use short-lived workload credentials; keep secrets in a managed secret store.
+    4. Encrypt data in transit with TLS 1.2 or higher, and at rest.
+    5. Threat-model any new trust boundary before you build.
+- **Start with:** [Security Engineering](../01-engineering-practices/security-engineering.md), for day-to-day secure coding and scanning rules.
+- **Where it fits:** Use it when you cover "Security and privacy" in the design document for an EWP, the plan that answers an EWR; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Why this matters
 
 Scenario: a company protects its internal services with a strong perimeter. An attacker phishes one engineer, gets a foothold on a laptop inside the network, and finds that every internal service accepts any request from the internal range. A shared database password in a configuration file opens the customer database, and the same password works in staging and production. Nothing was bypassed; each control simply assumed the network was friendly. Zero trust is the design response: no implicit trust from network position, short-lived credentials, least privilege and continuous verification.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-DES-070 | Must | Every service call, human or machine, carries an authenticated identity; network location alone never grants access | Design review; integration tests with unauthenticated calls; mesh or gateway policy audit |
-| STD-DES-071 | Must | Authorization is enforced by the owning service at the point of data access, with least privilege roles; the gateway authentication check is not the only check | Design review; authorization tests; IAM Access Analyzer or equivalent findings |
-| STD-DES-072 | Must | Credentials are short-lived and issued by workload identity (IAM roles, managed identities, federated tokens); long-lived static keys and shared passwords are not used for workloads | IAM credential report; secret scanning in CI; cloud configuration scan |
-| STD-DES-073 | Must | Secrets live in a managed secret store with rotation and access logging, never in source, images or environment files in the repository | Secret scanning in CI; secret store audit logs |
-| STD-DES-074 | Must | Data is encrypted in transit (TLS 1.2 or higher, mutual TLS between services handling sensitive data) and at rest with managed keys; data classification determines key ownership | Configuration scan; TLS scan; data classification register |
-| STD-DES-075 | Must | Every new system or significant change with a new trust boundary has a threat model reviewed before build, with mitigations traced to controls | Design review gate; threat model in the repository |
-| STD-DES-076 | Should | Administrative and break-glass access is time-bound, approved, recorded and alerted, with no standing production access for engineers | Access-review report; audit log alerts |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every service call, human or machine, carries an authenticated identity; network location alone never grants access | Design review; integration tests with unauthenticated calls; mesh or gateway policy audit |
+| Must | Authorization is enforced by the owning service at the point of data access, with least privilege roles; the gateway authentication check is not the only check | Design review; authorization tests; IAM Access Analyzer or equivalent findings |
+| Must | Credentials are short-lived and issued by workload identity (IAM roles, managed identities, federated tokens); long-lived static keys and shared passwords are not used for workloads | IAM credential report; secret scanning in CI; cloud configuration scan |
+| Must | Secrets live in a managed secret store with rotation and access logging, never in source, images or environment files in the repository | Secret scanning in CI; secret store audit logs |
+| Must | Data is encrypted in transit (TLS 1.2 or higher, mutual TLS between services handling sensitive data) and at rest with managed keys; data classification determines key ownership | Configuration scan; TLS scan; data classification register |
+| Must | Every new system or significant change with a new trust boundary has a threat model reviewed before build, with mitigations traced to controls | Design review gate; threat model in the repository |
+| Should | Administrative and break-glass access is time-bound, approved, recorded and alerted, with no standing production access for engineers | Access-review report; audit log alerts |
 
 ## Core concepts
 
@@ -62,7 +74,7 @@ Practical building blocks:
 | Customer identity | Amazon Cognito | Entra External ID (verify current product naming) |
 | Workload identity | IAM roles, IRSA or EKS Pod Identity | Managed identities, workload identity federation |
 | Policy on resources | IAM policies, resource policies, SCPs | Azure RBAC, Azure Policy, management groups |
-| Service-to-service mTLS | App Mesh successor options, service mesh, VPC Lattice | Service mesh, Container Apps with mTLS options (verify) |
+| Service-to-service mTLS | Service mesh or VPC Lattice (AWS has announced end of support for App Mesh, so do not start new designs on it; verify against current AWS documentation) | Service mesh, Container Apps with mTLS options (verify) |
 | Secrets | Secrets Manager, Parameter Store | Key Vault |
 | Key management | KMS, CloudHSM | Key Vault, Managed HSM |
 | Audit | CloudTrail | Azure Activity Log, Entra audit logs |

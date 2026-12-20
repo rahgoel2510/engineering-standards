@@ -7,6 +7,17 @@ AI changes how we build software and what we build. This section covers both: ho
 
 > **Tenet:** AI raises the speed of producing code and text; it does not lower the bar for evidence. Every AI-assisted change passes the same gates as any other change, with a named human accountable.
 
+## In 60 seconds
+
+- **Why it matters:** Without shared rules, each team uses AI its own way. One pasted secret or one unchecked merge can reach customers.
+- **What you do:**
+    1. Treat every AI output as a draft that you own.
+    2. Use only approved tools, and keep secrets and customer data out.
+    3. Put your standards in files the tool reads, not only in a wiki.
+    4. Keep a named human approver at every gate.
+- **Try it:** Open Kiro on a small task. Ask for a summary of one file, then check three claims against the code yourself.
+- **Start with:** [AI-First Across the Delivery Workflow](ai-first-across-the-delivery-workflow.md), for the big picture before the detail pages.
+
 ## How the section fits together
 
 | Page | Question it answers | Read it when |
@@ -22,6 +33,11 @@ AI changes how we build software and what we build. This section covers both: ho
 | [Kiro and Copilot Operating Model](kiro-and-copilot-operating-model.md) | Which tool for which job, with one set of rules? | You choose tools or manage licences |
 | [AI-First Adoption Roadmap](ai-first-adoption-roadmap.md) | How do we roll out AI-first in phases and measure it? | You lead a team, a wave or the programme |
 | [AI Code Security and Data Rules](ai-code-security-and-data-rules.md) | What may go to AI tools, and how is generated code checked? | You use AI tools with company code or data |
+| [AI-SDLC Boilerplate Starter Repo](ai-sdlc-boilerplate-starter-repo.md) | What files does every AI-built work item start with? | You set up a repo or start a new work item |
+| [Reverse-Engineering the Current Setup](reverse-engineering-the-current-setup.md) | How do we draft intent and architecture notes for an existing service, with evidence? | You inherit or document an existing repo or service |
+| [Agentic PR Review](agentic-pr-review.md) | How do we add an AI reviewer to every PR without losing human ownership? | You set up or change automated PR review |
+| [Requirements and Design Assistant (Pilot Spec)](requirements-and-design-assistant.md) | How could a knowledge-base assistant draft EWP documents and answer questions with citations? | You plan or approve the assistant pilot |
+| [AI Agent Operating Model](ai-agent-operating-model.md) | How do we set up planner, builder and reviewer agents with handoffs and limits? | You set up or review an agentic workflow |
 
 ## Reading order for AI-first with Kiro
 
@@ -31,6 +47,18 @@ AI changes how we build software and what we build. This section covers both: ho
 4. [Kiro and Copilot Operating Model](kiro-and-copilot-operating-model.md) for tools and licences.
 5. [AI Code Security and Data Rules](ai-code-security-and-data-rules.md) for what is safe to share.
 6. [AI-First Adoption Roadmap](ai-first-adoption-roadmap.md) for rollout and measures.
+
+## Scales in this section
+
+Three AI scales use small numbers. Each has one label and one owner page. Do not mix them: a team at maturity stage M3 still runs each agent at an autonomy level and each tool at an approval path.
+
+| Scale | Label | What it measures | Owner page |
+|-------|-------|------------------|------------|
+| Maturity stage | M1 to M3 | How far a team has adopted AI | [AI-SDLC](ai-sdlc.md) |
+| Autonomy level | A1 to A3 | What an agent may do alone | [AI Agent Operating Model](ai-agent-operating-model.md) |
+| Approval path | P0 to P3 | What a tool call needs before it runs | [Agent and Tool Guardrails](agent-and-tool-guardrails.md) |
+
+Two non-AI scales are also easy to confuse with these: review level R0 to R3 (design review depth) and service tier 0 to 3 (service criticality). See [Architecture Governance](../06-architecture-governance/README.md).
 
 ## Decision map
 

@@ -7,11 +7,16 @@ Work built in one quarter is proven in the next. This page describes that second
 
 > **Tenet:** Launch is a decision backed by evidence, not a date on a calendar.
 
-## In one minute
+## In 60 seconds
 
-- Validation happens one quarter after build. It proves the work is safe and ready for customers.
-- A launch needs test evidence, a readiness review, a staged rollout plan, a rollback and a named decision.
-- After launch, hold a short review and feed lessons back into planning.
+- **Why it matters:** A defect found in validation costs a conversation. Found live, it costs an incident and a rollback at the busiest hour.
+- **What you do:**
+    1. Write a validation plan listing the work items and evidence needed.
+    2. Collect test, scan and performance evidence from build.
+    3. Hold a production readiness review before launch.
+    4. Plan a staged rollout with stop conditions, and try the rollback.
+    5. Record who made the go-live decision, then hold a post-launch review.
+- **Start with:** [ORR Template](../09-templates/orr-template.md) to run the production readiness review.
 
 ## Why this matters
 
@@ -21,17 +26,17 @@ This is why the safe agile way separates building from proving. The gap is a fea
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-WF-049 | Must | Every build from the previous quarter has a validation plan with an owner, listing the work items and the evidence needed. | Validation plan section of the PI plan |
-| STD-WF-050 | Must | Validation evidence includes test results that map to acceptance criteria, security scan results and performance results where the change affects load. | Evidence links on the launch checklist |
-| STD-WF-051 | Must | A production readiness review is held and recorded before launch, using the [ORR Template](../09-templates/orr-template.md) or a lighter form approved by SRE. | ORR record linked on the launch checklist |
-| STD-WF-052 | Must | Every launch has a staged rollout plan with stages, bake times and stop conditions. | Rollout plan field; pipeline stage configuration |
-| STD-WF-053 | Must | Every launch has a rollback plan that has been tried in a non-production environment. | Rollback test record on the launch checklist |
-| STD-WF-054 | Must | Every launch has a launch checklist, completed and linked before the go-live decision. | Launch checklist record |
-| STD-WF-055 | Must | The go-live decision is recorded: who decided, when, with which evidence and which open risks. The deciding role is TBD: confirm with the Program team and the engineering leads. | Decision record on the launch checklist |
-| STD-WF-056 | Must | A post-launch review is held after each launch, with actions owned and dated. | Review record; action items in the tracker |
-| STD-WF-057 | Should | Defects found in validation are recorded with their cause so planning can improve. | Defect cause field; quarterly roll-up |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every build from the previous quarter has a validation plan with an owner, listing the work items and the evidence needed. | Validation plan section of the PI plan |
+| Must | Validation evidence includes test results that map to acceptance criteria, security scan results and performance results where the change affects load. | Evidence links on the launch checklist |
+| Must | A production readiness review is held and recorded before launch, using the [ORR Template](../09-templates/orr-template.md) or a lighter form approved by SRE. | ORR record linked on the launch checklist |
+| Must | Every launch has a staged rollout plan with stages, bake times and stop conditions. | Rollout plan field; pipeline stage configuration |
+| Must | Every launch has a rollback plan that has been tried in a non-production environment. | Rollback test record on the launch checklist |
+| Must | Every launch has a launch checklist, completed and linked before the go-live decision. | Launch checklist record |
+| Must | The go-live decision is recorded: who decided, when, with which evidence and which open risks. The deciding role is TBD: confirm with the Program team and the engineering leads. | Decision record on the launch checklist |
+| Must | A post-launch review is held after each launch, with actions owned and dated. | Review record; action items in the tracker |
+| Should | Defects found in validation are recorded with their cause so planning can improve. | Defect cause field; quarterly roll-up |
 
 ## What validation proves
 

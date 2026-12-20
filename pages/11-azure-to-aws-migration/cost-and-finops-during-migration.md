@@ -1,6 +1,7 @@
 ---
 title: Cost and FinOps During Migration
 labels: migration, cost, finops, tagging, budgets
+order: 9
 status: draft
 owner: TBD
 ---
@@ -11,11 +12,16 @@ No prices or budgets are stated here. All amounts are TBD.
 
 > **Tenet:** Dual running is a planned cost with an end date. Unplanned dual running is waste.
 
-## In one minute
+## In 60 seconds
 
-- Tag every migrated AWS resource from day one, including a migration wave tag.
-- Each wave has a budget that includes the dual-running period, with alerts.
-- Long commitments are one-way doors. Decide them late, with data, and with the ARC.
+- **Why it matters:** Idle Azure spend can grow past the AWS spend for the same workload. A commitment bought too early cannot be undone.
+- **What you do:**
+    1. Tag Azure and AWS resources with wave and workload IDs from day one.
+    2. Set a wave budget covering AWS, Azure and cross-cloud transfer cost.
+    3. Report weekly, with the projected date Azure cost reaches zero.
+    4. Right-size before buying any commitment.
+    5. Treat long commitments as one-way doors needing an ADR and committee review.
+- **Start with:** [Migration Governance and Reporting](migration-governance-and-reporting.md) - how the money and status get reported.
 
 ## Why this matters
 
@@ -25,16 +31,16 @@ Both mistakes are avoidable. Track the cost per workload on both sides. Right-si
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MIG-071 | Must | Every migrated AWS resource carries the mandatory tags from [Tagging and Cost Governance](../04-aws-cloud-enforcement/tagging-and-cost-governance.md) plus a `migration-wave` tag, from first deploy. | Tag compliance report; SCP or tag policy on required tags |
-| STD-MIG-072 | Must | Azure resources of migrating workloads are tagged with the same wave and workload identifiers so both sides can be reported together. | Azure Resource Graph query for untagged resources, expected zero |
-| STD-MIG-073 | Must | Each wave has a written budget covering AWS spend, Azure spend and cross-cloud data transfer for the planned parallel-run period. Values are TBD until set by the programme lead and FinOps lead. | Wave plan; budget records |
-| STD-MIG-074 | Must | Each target account has an AWS budget and cost anomaly detection per [STD-AWS-081 and STD-AWS-082](../04-aws-cloud-enforcement/tagging-and-cost-governance.md). | Budget and anomaly configuration in IaC |
-| STD-MIG-075 | Must | Savings Plans, Reserved Instances and other commitments are classified as one-way doors, require an ADR and ARC review, and follow STD-AWS-083. No commitment is bought for a workload before it has run on AWS for the minimum period set by FinOps (TBD). | ADR log; commitment register |
-| STD-MIG-076 | Must | Each wave reports weekly: Azure cost for the wave, AWS cost for the wave, transfer cost, variance to budget and projected date when Azure cost reaches zero. | Weekly migration report |
-| STD-MIG-077 | Should | Workloads are right-sized after at least one full business cycle on AWS and before any new commitment. | Rightsizing review (STD-AWS-084); FinOps report |
-| STD-MIG-078 | Should | The programme reports unit cost per workload (cost per request, per tenant or similar) before and after migration. | Unit cost report (STD-AWS-086) |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every migrated AWS resource carries the mandatory tags from [Tagging and Cost Governance](../04-aws-cloud-enforcement/tagging-and-cost-governance.md) plus a `migration-wave` tag, from first deploy. | Tag compliance report; SCP or tag policy on required tags |
+| Must | Azure resources of migrating workloads are tagged with the same wave and workload identifiers so both sides can be reported together. | Azure Resource Graph query for untagged resources, expected zero |
+| Must | Each wave has a written budget covering AWS spend, Azure spend and cross-cloud data transfer for the planned parallel-run period. Values are TBD until set by the programme lead and FinOps lead. | Wave plan; budget records |
+| Must | Each target account has an AWS budget and cost anomaly detection per [Tagging and Cost Governance](../04-aws-cloud-enforcement/tagging-and-cost-governance.md). | Budget and anomaly configuration in IaC |
+| Must | Savings Plans, Reserved Instances and other commitments are classified as one-way doors, require an ADR and ARC review. No commitment is bought for a workload before it has run on AWS for the minimum period set by FinOps (TBD). | ADR log; commitment register |
+| Must | Each wave reports weekly: Azure cost for the wave, AWS cost for the wave, transfer cost, variance to budget and projected date when Azure cost reaches zero. | Weekly migration report |
+| Should | Workloads are right-sized after at least one full business cycle on AWS and before any new commitment. | Rightsizing review; FinOps report |
+| Should | The programme reports unit cost per workload (cost per request, per tenant or similar) before and after migration. | Unit cost report |
 
 ## How it works
 
@@ -62,7 +68,7 @@ Use one set of tags on both clouds so you can join the data. The AWS mandatory t
 
 Azure uses tags with the same names. The Azure tag guidance is on [Azure Tagging and Cost Governance](../10-azure-cloud-enforcement/tagging-and-cost-governance.md). Check that the cost tools you use can report on tag values on both sides. Verify the current cost tool features in AWS and Azure documentation.
 
-Untagged resources are the main reason cost reports go wrong. Check weekly and fix at once. The existing rule for ownerless resources, STD-AWS-085, applies.
+Untagged resources are the main reason cost reports go wrong. Check weekly and fix at once. The existing rule for ownerless resources in the AWS tagging and cost governance page applies.
 
 ### Budgets
 

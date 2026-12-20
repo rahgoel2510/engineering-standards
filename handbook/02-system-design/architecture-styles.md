@@ -7,18 +7,29 @@ An architecture style is a repeatable shape for decomposing a system and connect
 
 > **Tenet:** Start with the simplest architecture that meets the numbers, and write down the trigger that makes you leave it. Microservices are an organizational scaling tool before they are a technical one.
 
+## In 60 seconds
+
+- **Why it matters:** A six-person team split a new product into 14 services on day one. Every feature crossed four services, and 40 percent of their time went to pipelines.
+- **What you do:**
+    1. Start with a modular monolith unless you can show a need to split.
+    2. Name your style, the options you rejected and the trigger to change.
+    3. Let each service own its data; nobody else touches its datastore.
+    4. Keep synchronous call chains to three services deep, with timeouts and fallbacks.
+- **Start with:** [Service Boundaries and Domain Design](service-boundaries-and-domain-design.md), because the next question is where to cut.
+- **Where it fits:** Use it while writing the design document for an EWP, the plan that answers an EWR; see [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md).
+
 ## Why this matters
 
 Scenario: a six-person team decomposes a new product into 14 microservices on day one. Every feature crosses four services, local development needs 14 containers, a distributed trace is required to debug a form submission, and the team spends 40 percent of its time on deployment pipelines and contract versions. Meanwhile an adjacent 300-person organization runs a single monolith with a 3-hour build and weekly releases, where every deploy is a risk to every team. Both are mismatches between style and context; the right answer for each is different.
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-DES-010 | Must | Design documents name the chosen architecture style, the alternatives considered and the trigger that would change the choice | Design review gate |
-| STD-DES-011 | Must | A service owns its data; no other service reads or writes its datastore directly | Architecture review, IAM and network policy, dependency scan |
-| STD-DES-012 | Should | New systems start as a modular monolith or a small number of services (fewer than 1 per 5 engineers) unless independent scaling or deployment is demonstrated | Architecture review |
-| STD-DES-013 | Must | Synchronous call chains are at most 3 services deep on the critical path, and each hop has timeouts and a fallback | Design review, tracing analysis |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Design documents name the chosen architecture style, the alternatives considered and the trigger that would change the choice | Design review gate |
+| Must | A service owns its data; no other service reads or writes its datastore directly | Architecture review, IAM and network policy, dependency scan |
+| Should | New systems start as a modular monolith or a small number of services (fewer than 1 per 5 engineers) unless independent scaling or deployment is demonstrated | Architecture review |
+| Must | Synchronous call chains are at most 3 services deep on the critical path, and each hop has timeouts and a fallback | Design review, tracing analysis |
 
 ## Core concepts
 

@@ -9,20 +9,31 @@ A standard that is not measured is a suggestion. This page describes how we comp
 
 > **Tenet:** Every Must has a "Verified by" mechanism, and adoption is computed from that mechanism by machine. If a Must cannot be checked, it is not ready to be a Must.
 
+## In 60 seconds
+
+- **Why it matters:** A team says it is compliant, yet an audit finds a third of services without encryption at rest. "Compliant" meant "we intend to".
+- **What you do:**
+    1. Make sure each Must standard has a machine check or a review gate.
+    2. Read your compliance per service; a check that cannot run counts as a failure.
+    3. File an exception with an owner, reason, compensating control and expiry.
+    4. Keep exceptions to 90 days, renewable once with approval.
+    5. Treat an expired exception as a failure and escalate it.
+- **Start with:** [Team Scorecard](team-scorecard.md), to see where adoption appears.
+
 ## Why this matters
 
 A new standard is announced and teams say they are compliant. Six months later an audit finds a third of services missing encryption at rest, because "compliant" meant "we intend to". With machine-checked rules, the gap is visible on day one, ownership is clear, and exceptions are explicit instead of silent. The same data lets us retire standards that nobody can follow, which is a legitimate outcome and signals the standard needs revision (see [Standards Lifecycle and Exceptions](../06-architecture-governance/standards-lifecycle-and-exceptions.md)).
 
 ## The standard
 
-| ID | Level | Statement | Verified by |
-|----|-------|-----------|-------------|
-| STD-MET-050 | Must | Every Must standard has a machine-checkable rule or a review gate recorded in the standards register | Register lint in CI |
-| STD-MET-051 | Must | Compliance is computed per service and rolled up per team, updated at least daily for automated checks | Dashboard freshness alarm |
-| STD-MET-052 | Must | Every exception has an owner, reason, compensating control, expiry date (maximum 90 days, renewable once with approval) | Exceptions register |
-| STD-MET-053 | Must | Exceptions past expiry are counted as non-compliant and escalated | Weekly report; WBR |
-| STD-MET-054 | Should | New Must standards ship with a baseline measurement and a ramp (target date by tier) before enforcement | Standard proposal |
-| STD-MET-055 | Should | The register maps each rule to a service owner via the service catalog | Catalog check |
+| Level | Statement | Verified by |
+|-------|-----------|-------------|
+| Must | Every Must standard has a machine-checkable rule or a review gate recorded in the standards register | Register lint in CI |
+| Must | Compliance is computed per service and rolled up per team, updated at least daily for automated checks | Dashboard freshness alarm |
+| Must | Every exception has an owner, reason, compensating control, expiry date (maximum 90 days, renewable once with approval) | Exceptions register |
+| Must | Exceptions past expiry are counted as non-compliant and escalated | Weekly report; WBR |
+| Should | New Must standards ship with a baseline measurement and a ramp (target date by tier) before enforcement | Standard proposal |
+| Should | The register maps each rule to a service owner via the service catalog | Catalog check |
 
 ## How it works
 
@@ -56,7 +67,7 @@ Rules:
 | Code quality | Repository settings API | CODEOWNERS present; branch protection on |
 | Testing | CI coverage and mutation reports | Change-line coverage at or above threshold |
 | Observability | CloudWatch, alarm inventory | SLO defined; alarms with runbook link |
-| Operations | PagerDuty, ORR records | On-call schedule exists; ORR completed for tier 1 |
+| Operations | PagerDuty, ORR records | On-call schedule exists; ORR completed for Tier 0 and Tier 1 services (service-criticality tiers, defined in [Availability and Disaster Recovery](../03-scaling-and-reliability/availability-and-disaster-recovery.md)) |
 | Security | Security Hub, Inspector, secret scanning | No critical findings past SLA |
 | Documentation | Repo file checks | README, runbook, ADR directory present |
 | AI | PR template check, repo instruction file check | Attribution field present; `AGENTS.md` exists |
@@ -66,9 +77,9 @@ Where there is no automation, use a review gate (for example design review sign-
 EXAMPLE rule definition in the register:
 
 ```yaml
-id: STD-SEC-014
+id: example-security-standard
 level: must
-statement: Data stores containing customer data are encrypted at rest with a customer-managed key
+statement: Data stores containing customer data or personal data are encrypted at rest with a customer-managed key
 applies_to: { has_pii: true }
 check:
   type: aws-config
@@ -76,7 +87,7 @@ check:
   frequency: daily
 critical: true
 owner: TBD
-ramp: { baseline: 2026-09-01, target_tier1: 2026-12-31, target_tier2: 2027-03-31 }
+ramp: { baseline: 2026-09-01, target_tier1: 2026-12-31, target_tier2: 2027-03-31 }   # tiers are service-criticality tiers 0 to 3 (Availability and DR)
 ```
 
 ### Exceptions and aging
@@ -140,7 +151,7 @@ New Musts follow a ramp: announce (day 0), baseline measurement (day 14), warn-o
 
 ## Worked example
 
-EXAMPLE: The Payments team owns 12 services. A new Must (encryption with customer-managed keys for stores with customer data) applies to 8 of them.
+EXAMPLE: The Payments team owns 12 services. A new Must (encryption with customer-managed keys for stores with customer or personal data, as the Security Engineering page requires) applies to 8 of them.
 
 - Baseline: 3 PASS, 4 FAIL, 1 UNKNOWN (the check could not read a cross-account bucket). Compliance for the standard: 3 of 8 = 37.5 percent.
 - The team files one exception for a legacy store (compensating control: restricted network access; expiry in 90 days). It becomes EXCEPTED and leaves the denominator: 3 PASS of 7 = 43 percent, with the exception shown on the dashboard.
