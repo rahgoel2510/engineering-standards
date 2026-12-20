@@ -52,6 +52,7 @@ Standards in this section use the prefix `STD-GOV-NNN`. Ranges are reserved by p
 | STD-GOV-040 to 049 | Technology Radar |
 | STD-GOV-050 to 059 | Migration Playbook |
 | STD-GOV-060 to 069 | Standards Lifecycle and Exceptions |
+| STD-GOV-070 to 075 | Architecture Committee (page lives in Operating Rhythm and Team Metrics) |
 
 ## Where to start
 

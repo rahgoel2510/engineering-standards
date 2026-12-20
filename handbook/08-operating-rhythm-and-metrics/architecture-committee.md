@@ -15,12 +15,12 @@ Without a forum, architecture decisions are made by whoever is loudest or fastes
 
 | ID | Level | Statement | Verified by |
 |----|-------|-----------|-------------|
-| STD-GOV-020 | Must | One-way door decisions and cross-team architecture changes go to the ARC before commitment | Design review gate; ADR log |
-| STD-GOV-021 | Must | The ARC meets on a fixed cadence with a published agenda at least 2 business days ahead | Calendar; agenda archive |
-| STD-GOV-022 | Must | Every decision is recorded as an ADR with options, rationale, dissent and follow-ups within 3 business days | [ADR Log](../06-architecture-governance/adr-log.md) |
-| STD-GOV-023 | Must | Quorum is met before a decision is made; otherwise the item is deferred or decided asynchronously under the stated rule | Meeting notes |
-| STD-GOV-024 | Should | Intake requests receive an initial response within 3 business days and a decision or schedule within 10 | Intake tracker |
-| STD-GOV-025 | Should | Each meeting includes an idea showcase slot and an AI corner | Agenda |
+| STD-GOV-070 | Must | One-way door decisions and cross-team architecture changes go to the ARC before commitment | Design review gate; ADR log |
+| STD-GOV-071 | Must | The ARC meets on a fixed cadence with a published agenda at least 2 business days ahead | Calendar; agenda archive |
+| STD-GOV-072 | Must | Every decision is recorded as an ADR with options, rationale, dissent and follow-ups within 3 business days | [ADR Log](../06-architecture-governance/adr-log.md) |
+| STD-GOV-073 | Must | Quorum is met before a decision is made; otherwise the item is deferred or decided asynchronously under the stated rule | Meeting notes |
+| STD-GOV-074 | Should | Intake requests receive an initial response within 3 business days and a decision or schedule within 10 | Intake tracker |
+| STD-GOV-075 | Should | Each meeting includes an idea showcase slot and an AI corner | Agenda |
 
 ## How it works
 
