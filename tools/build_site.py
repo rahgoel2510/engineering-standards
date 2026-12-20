@@ -443,7 +443,12 @@ def theme_css(t: dict) -> str:
         return ""
     return (":root{--navy:%(navy)s;--acc:%(accent)s;--hl:%(highlight)s;--bg:%(soft)s;--hero-a:%(hero_a)s;--hero-b:%(hero_b)s;--btn-r:%(button_radius)s}"
             "body{font-family:%(body_font)s}h1,h2,h3,h4,.appname,.ln-btn,.ln-tab{font-family:%(heading_font)s}"
-            ".topnav{background:%(navy)s;border-bottom:3px solid %(highlight)s}.appname img{height:22px;margin-right:10px;vertical-align:middle}") % t
+            ".topnav{background:%(navy)s;border-bottom:3px solid %(highlight)s}.appname img{height:24px;margin-right:12px;vertical-align:middle;background:#fff;padding:5px 10px;border-radius:6px;box-sizing:content-box}") % t
+
+
+def font_link() -> str:
+    u = THEME.get("font_url") if THEME else ""
+    return f'<link rel="stylesheet" href="{u}">' if u else ""
 
 
 def logo_html(root: str) -> str:
@@ -465,7 +470,7 @@ def page_shell(pg: Page, body: str, tree: str, review: bool, labels_footer: str 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_esc(SPACE_NAME if pg.parent is None and pg.kind == 'handbook' else pg.title)} - {_esc(SPACE_NAME)}</title>
-<link rel="stylesheet" href="{root}assets/site.css"></head>
+{font_link()}<link rel="stylesheet" href="{root}assets/site.css"></head>
 <body data-root="{root}"{' class="home"' if pg.parent is None and pg.kind == 'handbook' else ''}>
 <header class="topnav"><button id="navtoggle" aria-label="Toggle sidebar">&#9776;</button>
 <a class="appname" href="{root}index.html">{logo_html(root)}{_esc(SPACE_NAME)}</a>

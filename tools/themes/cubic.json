@@ -1,9 +1,9 @@
 {
   "name": "Cubic (local review and private company repo only)",
-  "_source": "Observed on https://www.cubic.com/transportation. Colours and fonts only; the logo file is NOT copied here. Add it from the official brand guidelines via logo_path.",
+  "_source": "Colours and fonts observed on https://www.cubic.com/transportation. The logo file is local only (git-ignored) and is never pushed.",
   "navy": "#132B5A", "accent": "#2C6DD8", "highlight": "#AADC24", "soft": "#F7F8F9",
   "hero_a": "#0e2247", "hero_b": "#132B5A",
   "heading_font": "\"Red Hat Display\",\"Segoe UI\",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif",
   "body_font": "\"Red Hat Text\",\"Segoe UI\",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif",
-  "button_radius": "32px", "logo_path": ""
+  "font_url": "https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap", "button_radius": "32px", "logo_path": "tools/themes/assets/logo.webp"
 }
