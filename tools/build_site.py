@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import confluence_design as CD
+import site_landing as L
 import html
 import json
 import math
@@ -427,6 +428,29 @@ def review_tree(cur: Page, extras: dict) -> str:
     return '<div class="nav-sep"></div><div class="grp">Reviewer only</div><ul>' + "".join(items) + "</ul>"
 
 
+THEME: dict = {}
+
+
+def load_theme(name: str) -> dict:
+    f = Path(__file__).resolve().parent / "themes" / f"{name}.json"
+    if not f.exists():
+        raise SystemExit(f"unknown theme '{name}' (see tools/themes/)")
+    return json.loads(f.read_text(encoding="utf-8"))
+
+
+def theme_css(t: dict) -> str:
+    if not t:
+        return ""
+    return (":root{--navy:%(navy)s;--acc:%(accent)s;--hl:%(highlight)s;--bg:%(soft)s;--hero-a:%(hero_a)s;--hero-b:%(hero_b)s;--btn-r:%(button_radius)s}"
+            "body{font-family:%(body_font)s}h1,h2,h3,h4,.appname,.ln-btn,.ln-tab{font-family:%(heading_font)s}"
+            ".topnav{background:%(navy)s;border-bottom:3px solid %(highlight)s}.appname img{height:22px;margin-right:10px;vertical-align:middle}") % t
+
+
+def logo_html(root: str) -> str:
+    lp = THEME.get("logo_path") if THEME else ""
+    return f'<img src="{root}assets/logo{Path(lp).suffix}" alt="">' if lp else ""
+
+
 def page_shell(pg: Page, body: str, tree: str, review: bool, labels_footer: str = "", hero: str = "",
                rail: str = "", pager: str = "", wide: bool = False) -> str:
     root = pg.root_prefix()
@@ -441,10 +465,10 @@ def page_shell(pg: Page, body: str, tree: str, review: bool, labels_footer: str 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_esc(SPACE_NAME if pg.parent is None and pg.kind == 'handbook' else pg.title)} - {_esc(SPACE_NAME)}</title>
-<style>{D.CSS}</style></head>
-<body data-root="{root}">
+<link rel="stylesheet" href="{root}assets/site.css"></head>
+<body data-root="{root}"{' class="home"' if pg.parent is None and pg.kind == 'handbook' else ''}>
 <header class="topnav"><button id="navtoggle" aria-label="Toggle sidebar">&#9776;</button>
-<a class="appname" href="{root}index.html">{_esc(SPACE_NAME)}</a>
+<a class="appname" href="{root}index.html">{logo_html(root)}{_esc(SPACE_NAME)}</a>
 <nav class="toplinks"><span>Recent</span><span>Spaces</span></nav><span class="create">Create</span>
 <div class="searchbox"><input id="q" type="search" placeholder="Search" autocomplete="off"><div id="results"></div></div>
 {review_chip}<span class="iconbtn" title="Help">?</span><span class="me">&nbsp;</span></header>
@@ -618,7 +642,7 @@ def build(out_dir: Path, review: bool = False) -> dict:
             sec_title = (p.parent.title if p.parent and p.parent.parent else
                          (p.title if p.parent else SPACE_NAME))
             if p.parent is None:
-                body = D.render_home(p, pages, rows, rel_link, tenet_html, body, SPACE_NAME)
+                body = L.render_landing(p, pages, rows, rel_link, tenet_html, body, SPACE_NAME)
                 wide = True
             elif p.is_index:
                 body = D.render_section(p, rel_link, body)
@@ -646,10 +670,14 @@ def build(out_dir: Path, review: bool = False) -> dict:
 
     assets = out_dir / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    (assets / "site.css").write_text(D.CSS, encoding="utf-8")
-    (assets / "site.js").write_text(JS + D.JS, encoding="utf-8")
+    (assets / "site.css").write_text(D.CSS + L.CSS + theme_css(THEME), encoding="utf-8")
+    (assets / "site.js").write_text(JS + D.JS + L.JS, encoding="utf-8")
     (assets / "index.js").write_text("window.SITE=" + json.dumps({"nodes": nodes}, ensure_ascii=False) + ";\n"
                                      "window.INDEX=" + json.dumps(index, ensure_ascii=False) + ";\n", encoding="utf-8")
+    lp = THEME.get("logo_path") if THEME else ""
+    if lp and (ROOT / lp).exists():
+        import shutil
+        shutil.copy(ROOT / lp, assets / f"logo{Path(lp).suffix}")
     return {"pages": len(pages), "std_rows": len(rows), "std_unique": len(known), "broken": broken,
             "converted": sum(1 for p in pages if p.meta.get("blueprint") == "intent-v1")}
 
@@ -659,10 +687,13 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--review", action="store_true", help="add reviewer-only extras (writes to site-review/ unless --out is given)")
     ap.add_argument("--out", help="output directory")
+    ap.add_argument("--theme", default="neutral", help="tools/themes/<name>.json (default: neutral)")
     ap.add_argument("--name", help="label for the space in this preview (default: %s)" % SPACE_NAME)
     args = ap.parse_args(argv)
     if args.name:
         SPACE_NAME = args.name
+    global THEME
+    THEME = load_theme(args.theme)
     out = Path(args.out).resolve() if args.out else (ROOT / ("site-review" if args.review else "site"))
     stats = build(out, review=args.review)
     print(f"Built {stats['pages']} pages -> {out / 'index.html'}")

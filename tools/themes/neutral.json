@@ -1,0 +1,9 @@
+{
+  "name": "Neutral",
+  "_note": "Default. Safe for the public personal repo: no company logo, colours or fonts.",
+  "navy": "#232f3e", "accent": "#0972d3", "highlight": "#79f2c0", "soft": "#f7f8f9",
+  "hero_a": "#0b1f3f", "hero_b": "#0747a6",
+  "heading_font": "\"Amazon Ember\",\"Segoe UI\",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif",
+  "body_font": "\"Amazon Ember\",\"Segoe UI\",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif",
+  "button_radius": "6px", "logo_path": ""
+}
