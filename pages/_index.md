@@ -1,0 +1,48 @@
+---
+title: Engineering Standards
+labels: home
+status: draft
+owner: TBD
+---
+This handbook is how engineering at Cubic designs, builds, operates and governs software. It holds our engineering practices, system design guidance, scaling and reliability patterns, AWS cloud enforcement rules, reference architectures, the architecture governance and bar-raising process, AI engineering standards, and the operating rhythm and team metrics we run the organization on.
+
+It is written to be used, not just read. Every standard states what we do, why, and how it is checked. Where a rule can be enforced by a machine (a pipeline gate, an AWS Service Control Policy, a Config rule) it is, and the page says which one.
+
+> **Tenet:** Good intentions do not scale. Mechanisms do. If a standard has no way to be checked, it is a suggestion, and we treat it as one.
+
+## How the handbook is organized
+
+| Section | What you will find | Start here if you are |
+|---|---|---|
+| [Engineering Practices](01-engineering-practices/_index.md) | Code review, testing, CI/CD, security, observability and SLOs, on-call, documentation, readiness reviews, tech debt | Writing or shipping any service |
+| [System Design Fundamentals](02-system-design/_index.md) | Requirements and estimation, architecture styles, service boundaries, APIs, data, consistency, events | Designing something new |
+| [Scaling and Reliability](03-scaling-and-reliability/_index.md) | Load balancing, scaling, caching, messaging, resilience, availability and DR, capacity, load testing | Preparing a service for growth or failure |
+| [AWS Cloud Enforcement](04-aws-cloud-enforcement/_index.md) | Accounts, guardrails, IaC, baselines, tagging, cost, Well-Architected reviews, exceptions | Building on AWS or owning an account |
+| [Reference Architectures](05-reference-architectures/_index.md) | Worked designs used as the quality benchmark for design reviews | Preparing a design review |
+| [Architecture Governance and Bar Raising](06-architecture-governance/_index.md) | Door types, design review, Bar Raisers, ADRs, tech radar, migrations, exceptions | Making or reviewing a significant decision |
+| [AI Engineering](07-ai-engineering/_index.md) | AI-SDLC, adoption policy, LLM application engineering, agent guardrails, pilots | Using or building with AI |
+| [Operating Rhythm and Team Metrics](08-operating-rhythm-and-metrics/_index.md) | Weekly and bi-weekly reporting, the architecture committee, team scorecard, metric definitions | Leading a team |
+| [Templates](09-templates/_index.md) | Design doc, ADR, RFC, COE, ORR, migration and AI pilot templates | Writing one of those documents |
+
+Read [Engineering Tenets](engineering-tenets.md) first. It explains the thinking behind every rule. To change or add a standard, see [How to Propose a Change](how-to-propose-a-change.md).
+
+## Reading paths
+
+- **New engineer, week one:** Engineering Tenets, then Code Quality and Review, CI/CD and Deployment Safety, Observability and SLOs, On-Call and Incident Response.
+- **Designing a new service:** Requirements and Capacity Estimation, Architecture Styles, Service Boundaries and Domain Design, then Design Review Process and the Design Document template.
+- **Preparing to launch:** Production Readiness Review, Resilience Patterns, Load Balancing, Performance and Load Testing, Well-Architected Reviews.
+- **Engineering manager:** Weekly Business Review, Team Scorecard, Metric Definitions, Standards Adoption Tracking, Team Health and Engagement.
+
+## How standards are labelled
+
+| Level | Meaning |
+|---|---|
+| Must | Required. Checked by automation where possible. Deviations need an approved, time-boxed exception. |
+| Should | Expected. A team that deviates records why in an ADR. |
+| May | Recommended practice. |
+
+Each standard has an ID (for example STD-CICD-003) so it can be referenced in reviews, exceptions and the adoption dashboard.
+
+## Ownership
+
+Handbook owner: TBD. Executive sponsor: TBD. This handbook is maintained as code in a repository; Confluence is the published view. See [How to Propose a Change](how-to-propose-a-change.md).

@@ -1,0 +1,11 @@
+# Replace the placeholders with real GitHub users or teams, then enable
+# "Require review from Code Owners" in branch protection.
+# Until owners are named, every page is `owner: TBD`.
+#
+# *                                  @cubic/engineering-standards-board
+# /pages/01-engineering-practices/   @cubic/eng-practices-owners
+# /pages/02-system-design/           @cubic/architecture-committee
+# /pages/03-scaling-and-reliability/ @cubic/platform-sre
+# /pages/04-aws-cloud-enforcement/   @cubic/cloud-platform
+# /pages/06-architecture-governance/ @cubic/architecture-committee
+# /pages/07-ai-engineering/          @cubic/ai-working-group
