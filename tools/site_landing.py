@@ -212,7 +212,7 @@ def render_landing(home, pages, rows, rel_link, tenet_html: str, rest_html: str,
 
 
 CSS = r"""
-body.home main{padding:0}body.home .content{max-width:none;margin:0}body.home .breadcrumbs{display:none}
+body.home main{padding:0}body.home .content{max-width:none;margin:0}body.home .breadcrumbs{display:none}body.home .cols{display:block}body.home .wiki{max-width:none}body.home .landing{width:100%}
 .landing{color:var(--ink)}
 .ln-sec{padding:72px max(28px,6vw);max-width:1240px;margin:0 auto}.ln-sec.alt{background:#f6f8fb;max-width:none}
 .ln-sec.alt>*{max-width:1240px;margin-left:auto;margin-right:auto}
@@ -224,7 +224,7 @@ body.home main{padding:0}body.home .content{max-width:none;margin:0}body.home .b
 .ln-blob.b1{width:420px;height:420px;background:#4c9aff;right:-80px;top:-120px}.ln-blob.b2{width:340px;height:340px;background:#6554c0;left:-60px;bottom:-140px;animation-delay:-6s}
 @keyframes float{50%{transform:translate(30px,24px) scale(1.08)}}
 .ln-eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b3d4ff}
-.ln-hero h1{font-size:52px;line-height:1.1;letter-spacing:-.03em;margin:12px 0 16px;max-width:15em}.ln-hero h1 span{color:var(--hl)}
+.ln-hero h1{font-size:52px;line-height:1.1;letter-spacing:-.03em;margin:12px 0 16px;max-width:19em}.ln-hero h1 span{color:var(--hl)}
 .ln-sub{font-size:20px;line-height:1.55;color:#dbe7fb;max-width:46em;margin:0 0 26px}
 .ln-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .ln-btn{display:inline-block;border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:var(--btn-r);padding:11px 20px;font-weight:600;font-size:15px;background:transparent;cursor:pointer;transition:transform .15s,background .15s}
@@ -233,15 +233,15 @@ body.home main{padding:0}body.home .content{max-width:none;margin:0}body.home .b
 .ln-stats{display:flex;flex-wrap:wrap;gap:12px 44px;margin-top:40px}.ln-stats b{display:block;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}.ln-stats span{font-size:13px;color:#b3d4ff;text-transform:uppercase;letter-spacing:.08em}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease var(--d,0s),transform .6s ease var(--d,0s)}.rv.in{opacity:1;transform:none}
 .ln-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.ln-flip{perspective:900px;position:relative;height:230px;cursor:pointer;outline-offset:4px}
+.ln-flip{perspective:900px;position:relative;height:270px;cursor:pointer;outline-offset:4px}
 .ln-flip .face{position:absolute;inset:0;border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:#fff;backface-visibility:hidden;transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .2s;box-shadow:0 1px 2px rgba(9,30,66,.06)}
 .ln-flip .back{transform:rotateY(180deg);background:linear-gradient(160deg,#eaf3ff,#f4fbf7);border-color:#b3d4ff}
 .ln-flip:hover .front,.ln-flip:focus .front,.ln-flip.flipped .front{transform:rotateY(-180deg)}.ln-flip:hover .back,.ln-flip:focus .back,.ln-flip.flipped .back{transform:rotateY(0)}
 .ln-flip:hover .face{box-shadow:0 10px 28px rgba(9,30,66,.14)}
 .ln-num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:14px}
 .ln-flip h3{font-size:19px;margin:10px 0 6px;line-height:1.25}.ln-flip p{margin:0;font-size:15px;line-height:1.55;color:#414d5c}.ln-flip i{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
-.ln-flip .bef i{color:#b42318}.ln-flip .aft i{color:#067647}.ln-flip .hint{position:absolute;left:22px;bottom:14px;font-size:12px;color:var(--mut)}
-.ln-quote{margin:44px auto 0;max-width:720px;text-align:center;font-size:24px;line-height:1.4;font-weight:600;color:var(--navy)}.ln-quote cite{display:block;font-size:13px;font-weight:500;color:var(--mut);font-style:normal;margin-top:6px}
+.ln-flip .bef i{color:#b42318}.ln-flip .aft i{color:#067647}.ln-flip .hint{position:absolute;left:22px;bottom:14px;pointer-events:none;font-size:12px;color:var(--mut)}
+.ln-quote{border:0!important;padding:0!important;margin:44px auto 0;max-width:720px;text-align:center;font-size:24px;line-height:1.4;font-weight:600;color:var(--navy)}.ln-quote cite{display:block;font-size:13px;font-weight:500;color:var(--mut);font-style:normal;margin-top:6px}
 .ln-tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:22px}
 .ln-tab{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px;cursor:pointer;color:#414d5c;transition:all .2s}
 .ln-tab:hover{border-color:var(--c);color:var(--c)}.ln-tab.on{background:var(--c);border-color:var(--c);color:#fff;transform:translateY(-2px);box-shadow:0 6px 16px rgba(9,30,66,.18)}
@@ -281,7 +281,7 @@ body.home main{padding:0}body.home .content{max-width:none;margin:0}body.home .b
 .ln-q .nx,.ln-score .again{margin-top:14px;color:#fff;background:var(--acc);border-color:var(--acc)}.ln-score .again:hover,.ln-q .nx:hover{background:var(--acc)}.ln-score{text-align:center}.ln-score h3{font-size:30px;margin:0}.ln-score .again{border-color:var(--acc)}
 body.home .areas{max-width:1240px;margin:0 auto}body.home .also{max-width:1240px;margin:18px auto 0}body.home .ln-sec .wiki{max-width:820px;margin:0 auto}
 #tree a.read::after{content:"\2713";color:#067647;font-weight:700;float:right;margin-left:6px}
-@media(max-width:980px){.ln-grid3{grid-template-columns:1fr 1fr}.ln-panel,.ln-det{grid-template-columns:1fr}.ln-loop{grid-template-columns:1fr}.ln-loop::before{display:none}.ln-hero h1{font-size:38px}.ln-pillars{height:210px}}
+@media(max-width:980px){.ln-flip{height:250px}.ln-grid3{grid-template-columns:1fr 1fr}.ln-panel,.ln-det{grid-template-columns:1fr}.ln-loop{grid-template-columns:1fr}.ln-loop::before{display:none}.ln-hero h1{font-size:38px}.ln-pillars{height:210px}}
 @media(max-width:640px){.ln-grid3{grid-template-columns:1fr}.ln-pillar em{font-size:10px}.ln-sec{padding:48px 18px}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ln-pillar{transform:none;transition:none}.ln-blob,.ln-loop::before{animation:none}.ln-flip .face{transition:none}}
 """
