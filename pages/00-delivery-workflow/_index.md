@@ -40,21 +40,104 @@ This section is a draft. Details marked TBD are not yet confirmed. See the [work
 
 ## The flow end to end
 
-```diagram
+PI (program increment) planning opens every quarter, and each later stage hands work to the next, from the Program team through solution architects (SA), engineering, and site reliability engineering (SRE) to launch. The flow below shows the whole path with its owners, artifacts and gates; click a stage for details.
+
+```flow
 title: From request to live release
-caption: Plan | Plan | Design | Build | Build | Prove | Launch
-stages: EWR ~ request from the Program team | Triage ~ is it ready and clear | EWP ~ plan, design, ROM by SA and SE | Capability ~ for example UMB | Work items ~ build, review, test | Validate ~ next quarter | Go live ~ staged, with rollback
-band: Standards apply at every stage. Evidence is kept for every exit check.
-cols: PI planning sets the quarter | Validation proves last quarter | Launch decision closes the loop
+caption: Follow one piece of work from PI planning to launch; each stage names its owner, artifact and gate.
+lanes: Program team | Systems engineers and solution architects | Engineering | DevOps and SRE | Architecture Committee
+stage: PI planning
+  lane: Program team
+  icon: flag
+  purpose: Each quarter starts with PI planning, where scope, capacity and risks are agreed.
+  owner: TPM runs it; engineering manager states capacity; Program team brings ranked requests
+  artifact: PI plan with three streams
+  gate: Committed work does not exceed stated capacity
+  link: 00-delivery-workflow/quarterly-cadence-and-pi-planning.md
+  detail: In a quarter the team validates last quarter's build, builds next quarter's scope and holds PI planning.
+stage: EWR intake
+  lane: Program team
+  icon: inbox
+  purpose: The Program team sends an EWR and an SA checks it against the definition of ready.
+  owner: Program team owner writes; SA triages
+  artifact: Triaged EWR with a priority and a door flag
+  gate: Definition of ready, seven checks
+  link: 00-delivery-workflow/ewr-intake-and-triage.md
+  detail: Triage records one outcome: accept, return with questions, defer or decline.
+stage: EWP
+  lane: Systems engineers and solution architects
+  icon: plan
+  purpose: Each accepted EWR is broken into one engineering work plan.
+  owner: SA owns the plan; SE co-owns it
+  artifact: The EWP with a recorded plan review
+  gate: Plan review held and recorded before any work item exists
+  link: 00-delivery-workflow/ewp-engineering-work-plan.md
+stage: Decomposition and design
+  lane: Systems engineers and solution architects
+  icon: design
+  purpose: Split the work into parts a team can build in a quarter and write the design document.
+  owner: SA writes; SE contributes
+  artifact: Design document linked from the EWP
+  gate: Minimum sections present, door classification stated
+  link: 00-delivery-workflow/design-documents-and-rom-estimates.md
+stage: Architecture review
+  lane: Architecture Committee
+  icon: review
+  purpose: A design with a one-way door goes to the Architecture Committee before build starts.
+  owner: Architecture Committee
+  artifact: ARC review record
+  gate: One-way door reviewed before build
+  link: 08-operating-rhythm-and-metrics/architecture-committee.md
+  detail: Designs without a one-way door skip this stage. A Bar Raiser or a peer review covers them instead.
+stage: ROM estimate
+  lane: Systems engineers and solution architects
+  icon: estimate
+  purpose: Give a rough-order-of-magnitude range with low, expected and high values, never a single date.
+  owner: SE sizes; SA reviews; TPM records
+  artifact: Range with assumptions, confidence and re-estimate triggers
+  gate: A range, not a date
+  link: 00-delivery-workflow/design-documents-and-rom-estimates.md
+stage: Work items under a capability
+  lane: Engineering
+  icon: tasks
+  purpose: Work starts under a capability, cut into small work items with acceptance criteria written first.
+  owner: SE and engineers create the items; TPM checks traceability
+  artifact: Work items linked to the capability and the EWP
+  gate: Acceptance criteria before work starts
+  link: 00-delivery-workflow/capabilities-and-work-items.md
+stage: Build with AI tools
+  lane: Engineering
+  icon: ai
+  purpose: Engineers build next quarter's scope, using AWS Kiro and GitHub Copilot under the AI rules.
+  owner: Engineers
+  artifact: Approved spec and pull request
+  gate: A named person approves requirements and design before tasks run
+  link: 07-ai-engineering/ai-first-across-the-delivery-workflow.md
+stage: Quality gates
+  lane: Engineering
+  icon: shield
+  purpose: Every change passes review, tests, security scans and the deployment pipeline.
+  owner: Engineers; engineering manager is accountable
+  artifact: Evidence links on the work item and the release
+  gate: All gates pass and the evidence is saved
+  link: 00-delivery-workflow/build-and-quality-gates.md
+stage: Validation of last quarter's work
+  lane: DevOps and SRE
+  icon: test
+  purpose: Prove the previous quarter's build with test, scan and performance evidence and a readiness review.
+  owner: SRE is accountable; engineers and the validation owner collect evidence
+  artifact: Validation evidence and a completed launch checklist
+  gate: Production readiness review recorded
+  link: 00-delivery-workflow/validation-and-launch-readiness.md
+stage: Launch and operate
+  lane: DevOps and SRE
+  icon: launch
+  purpose: Roll out in stages with a rollback that was tried, record the go-live decision, then review after launch.
+  owner: SRE; the deciding role is TBD
+  artifact: Go-live decision record and post-launch review
+  gate: Rollback tried and decision recorded
+  link: 00-delivery-workflow/validation-and-launch-readiness.md
 ```
-
-Read the flow left to right. Each box has one page in this section.
-
-1. **EWR.** The Program team sends an engineering work item. See [EWR Intake and Triage](ewr-intake-and-triage.md).
-2. **EWP.** The EWR is broken into an engineering work plan. SAs and SEs decompose it, write the design document and give a rough estimate. See [EWP: Engineering Work Plan](ewp-engineering-work-plan.md) and [Design Documents and ROM Estimates](design-documents-and-rom-estimates.md).
-3. **Capability and work items.** Engineering work starts under a capability. UMB is one. Others work the same way. See [Capabilities and Work Items](capabilities-and-work-items.md).
-4. **Build.** Code passes quality gates. See [Build and Quality Gates](build-and-quality-gates.md).
-5. **Validate and launch.** A quarter later, the build is proven and released. See [Validation and Launch Readiness](validation-and-launch-readiness.md).
 
 The calendar that holds all of this is in [Quarterly Cadence and PI Planning](quarterly-cadence-and-pi-planning.md).
 

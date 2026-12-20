@@ -46,14 +46,44 @@ A Security Hub dashboard with 14,000 open findings is not a control, it is a lia
 
 ### Detection pipeline
 
-```diagram
-caption: Sources | Detection | Aggregation (Audit account)
-stages: CloudTrail org trail, VPC Flow Logs, DNS logs | GuardDuty | Security Hub
-stages: AWS Config in all accounts | Config rules | Security Hub
-stages: Inspector, Macie, Access Analyzer | Security Hub
-band: EventBridge rule (severity >= MEDIUM)
-caption: Routing Lambda | SSM auto-remediation | Pager
-stages: Routing Lambda ~ owner tag to Jira + chat | SSM auto-remediation ~ allow-listed classes | Pager ~ Critical
+The flow below follows a signal from the AWS source that records it, through Security Hub in the Audit account, to a ticket, an automatic fix or a page.
+
+```flow
+title: From a signal to a fix
+caption: Everything lands in Security Hub in the Audit account; severity Medium and above is routed to the owning team. Click a stage for details.
+lanes: Sources | Detection and aggregation | Response
+stage: Collect signals
+  lane: Sources
+  icon: cloud
+  purpose: The organization CloudTrail trail, VPC Flow Logs, DNS logs and AWS Config in all accounts record what happens.
+stage: Detect
+  lane: Detection and aggregation
+  icon: shield
+  purpose: GuardDuty, Config rules, Inspector, Macie and Access Analyzer turn signals into findings.
+stage: Aggregate in Security Hub
+  lane: Detection and aggregation
+  icon: chart
+  purpose: All findings land in Security Hub in the Audit account, in a single home Region through cross-Region aggregation.
+  artifact: Findings with a first-observed time
+stage: Route by severity
+  lane: Detection and aggregation
+  icon: flag
+  purpose: An EventBridge rule passes findings of severity Medium and above to the routing Lambda.
+  gate: Severity is Medium or higher
+stage: Route to the owner
+  lane: Response
+  icon: tasks
+  purpose: The routing Lambda uses the owner tag to open a Jira ticket and a chat message.
+  owner: Owning team
+stage: Auto-remediate
+  lane: Response
+  icon: run
+  purpose: Systems Manager automation fixes allow-listed classes of finding.
+stage: Page for Critical
+  lane: Response
+  icon: launch
+  purpose: Critical findings page the on-call engineer.
+  gate: Critical SLA of 24 hours
 ```
 
 All findings land in the Audit account in a single home Region (TBD) through cross-Region aggregation. Teams read their findings through a filtered view per account, and a read-only role is assigned to every engineer by group.

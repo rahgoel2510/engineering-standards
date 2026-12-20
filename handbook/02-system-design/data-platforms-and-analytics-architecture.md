@@ -72,34 +72,35 @@ Selection of the operational store is covered in [Data Storage and Modeling](dat
 
 Cloud mapping (verify current naming): AWS S3 plus Glue Data Catalog, Athena, Redshift, Lake Formation, EMR; Azure Data Lake Storage Gen2, Synapse, Microsoft Fabric, Purview, Databricks. Both clouds support open table formats; check current engine support before committing.
 
-**Reference data platform flow**
+The flow below follows data from the operational services through the platform layers to the people who query it.
 
-```mermaid
-flowchart TB
-  subgraph R2[" "]
-    direction LR
-    N1["<i>Services publish, the platform stores raw, transforms, and serves</i><br/><b>Operational services</b><br/>own OLTP stores"]
-    N2["<b>Change capture and events</b><br/>CDC, versioned contracts"]
-    N3["<b>Raw zone</b><br/>immutable object storage"]
-    N4["<b>Curated layers</b><br/>cleaned then business-ready"]
-    N5["<b>Serving</b><br/>warehouse, BI, ML features"]
-    N1 --> N2 --> N3 --> N4 --> N5
-  end
-  style R2 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  style N4 fill:#DEEBFF,stroke:#0052CC
-  style N5 fill:#DEEBFF,stroke:#0052CC
-  subgraph R3[" "]
-    direction LR
-    N6["<b>Catalog, lineage, access policy, quality checks and cost tags across every layer</b>"]
-  end
-  style R3 fill:none,stroke:none
-  style N6 fill:#172B4D,color:#fff,stroke:#172B4D
-  N1 ~~~ N6
+```flow
+title: Reference data platform flow
+caption: Services publish, the platform stores raw, transforms, and serves. Click a stage for details.
+lanes: Producers | Platform | Consumers
+stage: Operational services
+  lane: Producers
+  icon: code
+  purpose: Each service owns its transactional (OLTP) stores.
+stage: Change capture and events
+  lane: Producers
+  icon: flag
+  purpose: Change data capture and versioned contracts publish data to the platform.
+stage: Raw zone
+  lane: Platform
+  icon: cloud
+  purpose: Keep an immutable copy in object storage.
+stage: Curated layers
+  lane: Platform
+  icon: build
+  purpose: Data is cleaned first, then made business-ready.
+stage: Serving
+  lane: Consumers
+  icon: chart
+  purpose: A warehouse and business intelligence (BI) tools serve the results.
 ```
 
+A catalog, lineage, access policy, quality checks and cost tags apply across every layer.
 
 Guidance:
 

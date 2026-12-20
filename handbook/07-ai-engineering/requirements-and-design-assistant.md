@@ -60,45 +60,42 @@ Non-goals:
 
 ### Shape of the tool
 
-**Requirements and design assistant**
+The flow below shows how a document becomes a cited answer or draft and reaches a human for approval; EWP means engineering work plan.
 
-```mermaid
-flowchart TB
-  subgraph R2[" "]
-    direction LR
-    N1["<i>Sources</i><br/><b>Source documents</b><br/>EWRs, EWPs, designs, runbooks, ADRs, glossary"]
-    N2["<i>Index</i><br/><b>Ingestion</b><br/>owner, class, date, access"]
-    N3["<i>Assistant</i><br/><b>Search index</b><br/>chunks with source metadata"]
-    N4["<i>Human</i><br/><b>Assistant</b><br/>answers and drafts, cited"]
-    N5["<b>Human review</b><br/>SE or SA approves"]
-    N1 --> N2 --> N3 --> N4 --> N5
-  end
-  style R2 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  style N4 fill:#DEEBFF,stroke:#0052CC
-  style N5 fill:#DEEBFF,stroke:#0052CC
-  subgraph R3[" "]
-    direction LR
-    N6["<b>Every answer shows its sources and their dates. No source means 'I do not know'.</b>"]
-  end
-  style R3 fill:none,stroke:none
-  style N6 fill:#172B4D,color:#fff,stroke:#172B4D
-  N1 ~~~ N6
-  subgraph R4[" "]
-    direction LR
-    N7["<b>Access mirrors the source</b>"]
-    N8["<b>Drafts are labelled AI draft</b>"]
-    N9["<b>Feedback goes to the source owner</b>"]
-  end
-  style R4 fill:none,stroke:none
-  style N7 fill:#F4F5F7,stroke:#B3BAC5
-  style N8 fill:#F4F5F7,stroke:#B3BAC5
-  style N9 fill:#F4F5F7,stroke:#B3BAC5
-  N6 ~~~ N7
+```flow
+title: Requirements and design assistant
+caption: Every answer shows its sources and their dates; no source means I do not know. Click a stage for details.
+lanes: Sources | Assistant | Human
+stage: Source documents
+  lane: Sources
+  icon: doc
+  purpose: Past EWRs, EWPs, design documents, runbooks, ADRs and the glossary are the only material the assistant may use.
+  owner: Named source owners
+stage: Ingestion
+  lane: Sources
+  icon: check
+  purpose: A document enters only if it has an owner, a recorded data class, a last-reviewed date and no secrets or customer data.
+  gate: Access mirrors the source
+stage: Search index
+  lane: Assistant
+  icon: code
+  purpose: Chunks keep their source metadata and each document's permissions.
+stage: Cited answer or draft
+  lane: Assistant
+  icon: ai
+  purpose: The assistant answers and drafts from retrieved sources with title, link and date, and says I do not know when no source supports an answer.
+  artifact: Draft labelled AI draft, with sources and assumptions
+stage: Human review
+  lane: Human
+  icon: people
+  purpose: A named SE or SA reads, edits and approves the draft before it becomes an EWP.
+  owner: SE or SA
+  gate: Only an approved draft enters the EWP
+stage: Feedback to the source owner
+  lane: Human
+  icon: learn
+  purpose: A wrong or out of date flag goes to the source owner, who fixes the source; the failed question is added to the evaluation set.
 ```
-
 
 ### Architecture options
 

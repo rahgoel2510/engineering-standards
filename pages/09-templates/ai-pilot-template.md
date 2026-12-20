@@ -32,6 +32,43 @@ Kiro and GitHub Copilot are the tools in use today. A pilot of a new way of work
 
 A lighter path keeps the pilot gate from slowing the AI-first goal. A pilot that uses an approved tool, no restricted or customer data, one team, no production access and no new spend can use a half-page version: hypothesis, owner, window, stop criteria and the data statement, sent to the AI corner for information instead of a gate. The limits for "no new spend" and "one team" are TBD. Anything outside those limits uses the full template.
 
+The flow below shows the life of an AI pilot, from a falsifiable hypothesis to a decision to scale, iterate or stop.
+
+```flow
+title: Life of an AI pilot
+caption: A pilot has an end date and a decision; early-stop triggers can halt it at any time. Click a stage for details.
+stage: Hypothesis and stop criteria
+  icon: flag
+  purpose: Write a falsifiable hypothesis with a baseline, and the stop criteria, before choosing a tool.
+  owner: Pilot owner
+stage: Scope and data
+  icon: shield
+  purpose: Cap users, data, time and cost, with 4 to 8 weeks as typical, and classify the data involved.
+  gate: Security review first if the pilot touches restricted or customer data
+  link: 07-ai-engineering/ai-code-security-and-data-rules.md
+stage: Approval
+  icon: check
+  purpose: Name an owner, a sponsor and a decision date and get the sponsor, security and ARC or AI governance decision.
+  owner: Sponsor
+  gate: A decision date is set
+stage: Run the pilot
+  icon: run
+  purpose: Run within the window with a human approving every output that changes code, data or customers, and a mid-pilot review.
+  gate: Early-stop triggers can halt it at any time
+stage: Evaluate
+  icon: chart
+  purpose: Measure quality, productivity, safety, user sentiment and cost per task against the baseline.
+  link: 07-ai-engineering/llm-application-engineering.md
+stage: Decide
+  icon: learn
+  purpose: Scale if the metrics are met with no critical safety findings and an owner for operation is named; iterate on partial results; stop on a safety incident, cost above cap or no measurable gain.
+  owner: Sponsor
+  artifact: Final readout, including negative results
+  link: 07-ai-engineering/ai-pilots-and-innovation.md
+```
+
+The template below has a section for each stage.
+
 ## Template
 
 ```markdown

@@ -84,11 +84,44 @@ EXAMPLE agenda:
 
 ### Intake
 
-1. Submit a request using the [How to Propose a Change](../how-to-propose-a-change.md) process, with the design document or RFC attached.
-2. The secretary triages within 3 business days: ready, needs work, or not ARC scope (returned to the team with guidance).
-3. Required reading is circulated at least 5 business days before the review for one-way doors.
-4. Presenters write a narrative, not slides; members read it silently for the first 10 minutes of the review if not pre-read.
-5. Decision in the meeting, or with clear conditions and a deadline.
+The flow below follows a request from the team's submission to the committee's decision, using the intake process in [How to Propose a Change](../how-to-propose-a-change.md).
+
+```flow
+title: From intake request to decision
+caption: A request gets a first reply in 3 business days and a decision or a date in 10. Click a stage for details.
+lanes: Requesting team | Secretary | Committee
+stage: Submit the request
+  lane: Requesting team
+  icon: inbox
+  purpose: Submit the request with the design document or request for comments (RFC) attached.
+  owner: Requesting team
+  artifact: Design document or RFC
+  link: how-to-propose-a-change.md
+stage: Triage
+  lane: Secretary
+  icon: tasks
+  purpose: Within 3 business days, mark the request ready, needs work, or not in scope and returned to the team with guidance.
+  owner: Secretary
+  gate: Ready, needs work, or not committee scope
+stage: Circulate the reading
+  lane: Secretary
+  icon: doc
+  purpose: For one-way doors, send the required reading at least 5 business days before the review.
+  owner: Secretary
+  artifact: Narrative document
+stage: Present and discuss
+  lane: Committee
+  icon: people
+  purpose: Presenters write a narrative, not slides; members read it silently for the first 10 minutes if not pre-read.
+  owner: Presenter and voting members
+stage: Decide
+  lane: Committee
+  icon: check
+  purpose: Decide in the meeting, or give clear conditions and a deadline, then record an ADR within 5 business days.
+  owner: Chair
+  artifact: Architecture decision record
+  link: 06-architecture-governance/adr-log.md
+```
 
 Intake criteria: Is this a one-way door? Does it affect 2 or more teams? Does it introduce a new technology or deviate from a Must standard? Does it carry data, security or cost risk above team thresholds (TBD)? If none, the team decides and records an ADR.
 

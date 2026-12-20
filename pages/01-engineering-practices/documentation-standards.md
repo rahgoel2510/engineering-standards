@@ -43,11 +43,52 @@ A key service is owned by two engineers. One leaves; the other is on leave when 
 
 ### The mandatory document set
 
-```diagram
-caption: Why we build it | How it works | How we run it
-stages: PRFAQ / one-pager ~ customer, need | Design doc (narrative) ~ ADRs, API specs | Runbooks ~ dashboards, ORR record, COEs
-band: README ties them together
+The documents answer three questions in order (why we build it, how it works, how we run it), with the README tying them together; the flow shows the set, including the press release and FAQ (PRFAQ), architecture decision records (ADRs), the production readiness review (ORR) and correction of errors (COE) records.
+
+```flow
+title: The mandatory document set
+caption: Each document answers one question, and the README links them all. Click a stage for details.
+lanes: Why we build it | How it works | How we run it
+stage: PRFAQ or one-pager
+  lane: Why we build it
+  icon: doc
+  purpose: States the customer and the need before any design work starts.
+  owner: Author
+  artifact: One-pager
+stage: Design doc
+  lane: How it works
+  icon: design
+  purpose: A narrative that gives the problem, options, decision and risks, reviewed before build.
+  owner: Author, with reviewer
+  artifact: Narrative design document
+  link: 09-templates/design-document-template.md
+stage: ADRs and API specs
+  lane: How it works
+  icon: code
+  purpose: Record each significant decision and keep a machine-readable contract for every API.
+  owner: Decision owner and API owner
+  artifact: ADRs and API specs
+stage: Runbooks
+  lane: How we run it
+  icon: run
+  purpose: Every alarm that pages has a runbook with symptoms, impact, diagnosis, mitigations and escalation.
+  owner: On-call team
+  artifact: Runbooks
+stage: Dashboards, ORR and COE records
+  lane: How we run it
+  icon: chart
+  purpose: Evidence of launch readiness and lessons from incidents sit beside the runbooks.
+  owner: Service owner
+  artifact: ORR record and COEs
+stage: README
+  lane: How we run it
+  icon: check
+  purpose: The entry point that links purpose, owner, build and deploy steps, dashboards, runbooks and design docs.
+  owner: Service team
+  artifact: README at the repo root
 ```
+
+The table below lists each document's owner, location and review cadence.
 
 | Document | Purpose | Owner | Location | Review cadence |
 |---|---|---|---|---|

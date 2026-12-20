@@ -45,14 +45,65 @@ The [RFC template](09-templates/rfc-template.md) and the [Design Document templa
 
 ## Steps for a Must-level change
 
-1. **Write it down.** Use the [RFC template](09-templates/rfc-template.md). State the problem, the customer or risk it addresses, the proposed standard, the tenet it serves, the mechanism that will enforce it, and the cost of adopting it.
-2. **Check reversibility.** Classify it as one-way or two-way using [One-Way and Two-Way Doors](06-architecture-governance/one-way-and-two-way-doors.md). One-way changes need broader review.
-3. **Socialize early.** Share the draft with three affected team leads and one Bar Raiser. Capture objections in the document, not in side chats.
-4. **Submit to the committee.** Submit at least five business days before the meeting, after the comment period in the timings table. See [Architecture Committee (ARC)](08-operating-rhythm-and-metrics/architecture-committee.md).
-5. **Silent read and discussion.** The committee reads silently, then discusses. Outcome: approved, approved with conditions, deferred for information, or rejected, with reasons.
-6. **Record the decision.** An ADR is written within five business days and indexed in the [ADR Log](06-architecture-governance/adr-log.md).
-7. **Publish and enforce.** The handbook page is updated through a pull request, the enforcement mechanism is built (pipeline rule, SCP, Config rule), and a rollout date and adoption target are set.
-8. **Review adoption.** Adoption is tracked on the [Standards Adoption Tracking](08-operating-rhythm-and-metrics/standards-adoption-tracking.md) dashboard and reviewed at the quarterly standards review.
+A Must-level change follows eight steps, from writing the RFC (request for comments) to reviewing adoption, and each step has a record. Click a stage for its details.
+
+```flow
+title: Steps for a Must-level change
+caption: A Must-level change moves from a written RFC to a recorded decision and an enforced standard.
+stage: Write it down
+  icon: doc
+  purpose: Write the RFC using the template.
+  owner: Proposer
+  artifact: RFC
+  link: 09-templates/rfc-template.md
+  detail: State the problem, the customer or risk it addresses, the proposed standard, the tenet it serves, the mechanism that will enforce it, and the cost of adopting it.
+stage: Check reversibility
+  icon: flag
+  purpose: Classify the change as one-way or two-way.
+  owner: Proposer
+  artifact: Door classification
+  link: 06-architecture-governance/one-way-and-two-way-doors.md
+  detail: One-way changes need broader review.
+stage: Socialize early
+  icon: people
+  purpose: Share the draft with three affected team leads and one Bar Raiser.
+  owner: Proposer
+  artifact: Objections captured in the document
+  gate: Comment period of at least 10 business days for a standards change
+  detail: Capture objections in the document, not in side chats.
+stage: Submit to the committee
+  icon: inbox
+  purpose: Submit at least five business days before the meeting.
+  owner: Proposer
+  artifact: Submitted RFC
+  link: 08-operating-rhythm-and-metrics/architecture-committee.md
+stage: Silent read and discussion
+  icon: review
+  purpose: The committee reads silently, then discusses.
+  owner: Architecture Committee
+  artifact: Outcome with reasons
+  detail: The outcome is approved, approved with conditions, deferred for information, or rejected.
+stage: Record the decision
+  icon: check
+  purpose: Write an ADR and index it.
+  owner: Architecture Committee
+  artifact: ADR
+  gate: Filed and indexed within 5 business days of the decision
+  link: 06-architecture-governance/adr-log.md
+stage: Publish and enforce
+  icon: shield
+  purpose: Update the handbook page and build the enforcement mechanism.
+  owner: Standard owner
+  artifact: Pull request, pipeline rule, SCP or Config rule, rollout date and adoption target
+stage: Review adoption
+  icon: chart
+  purpose: Track adoption and review it at the quarterly standards review.
+  owner: Standard owner
+  artifact: Adoption dashboard
+  link: 08-operating-rhythm-and-metrics/standards-adoption-tracking.md
+```
+
+The timings table above owns the numbers, so check it before you submit.
 
 ## What makes a proposal strong
 

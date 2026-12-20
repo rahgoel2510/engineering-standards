@@ -50,49 +50,53 @@ The spec files are not new paperwork. They hold things we already create.
 | `design.md` | Architecture, interfaces, data flow | The SA or SE design document | [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md) |
 | `tasks.md` | Sequenced tasks and sub-tasks, linked to requirements | Work items under the capability | [Capabilities and Work Items](../00-delivery-workflow/capabilities-and-work-items.md) |
 
-**One EWR, three spec files, one pull request**
+The flow below follows one EWR through the engineering work plan (EWP), three spec files and a pull request, with a solution architect (SA) or SE and a reviewer approving at the gates.
 
-```mermaid
-flowchart TB
-  subgraph R2[" "]
-    direction LR
-    N1["<i>Program team</i><br/><b>EWR</b><br/>acceptance criteria"]
-    N2["<i>SA or SE</i><br/><b>EWP</b><br/>scope and ROM"]
-    N3["<i>Engineer with Kiro</i><br/><b>requirements.md</b><br/>human approves"]
-    N4["<i>Reviewer</i><br/><b>design.md</b><br/>human approves"]
-    N5["<i>Validation team</i><br/><b>tasks.md</b><br/>Kiro executes"]
-    N6["<b>Pull request</b><br/>human merges"]
-    N7["<b>Validation</b><br/>next quarter"]
-    N1 --> N2 --> N3 --> N4 --> N5 --> N6 --> N7
-  end
-  style R2 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  style N4 fill:#DEEBFF,stroke:#0052CC
-  style N5 fill:#DEEBFF,stroke:#0052CC
-  style N6 fill:#DEEBFF,stroke:#0052CC
-  style N7 fill:#DEEBFF,stroke:#0052CC
-  subgraph R3[" "]
-    direction LR
-    N8["<b>Gates sit before tasks run and before merge. AI drafts inside the gates, people decide at them.</b>"]
-  end
-  style R3 fill:none,stroke:none
-  style N8 fill:#172B4D,color:#fff,stroke:#172B4D
-  N1 ~~~ N8
-  subgraph R4[" "]
-    direction LR
-    N9["<b>Spec in repo</b>"]
-    N10["<b>Linked work items</b>"]
-    N11["<b>Tests mapped to requirements</b>"]
-  end
-  style R4 fill:none,stroke:none
-  style N9 fill:#F4F5F7,stroke:#B3BAC5
-  style N10 fill:#F4F5F7,stroke:#B3BAC5
-  style N11 fill:#F4F5F7,stroke:#B3BAC5
-  N8 ~~~ N9
+```flow
+title: One EWR, three spec files, one pull request
+caption: Gates sit before tasks run and before merge. AI drafts inside the gates, people decide at them.
+lanes: Program team | SA or SE | Engineer with Kiro | Reviewer | Validation team
+stage: EWR with acceptance criteria
+  lane: Program team
+  icon: inbox
+  purpose: The EWR arrives with acceptance criteria that later appear in the requirements file.
+  artifact: The EWR
+  link: 00-delivery-workflow/ewr-intake-and-triage.md
+stage: EWP with scope and ROM
+  lane: SA or SE
+  icon: plan
+  purpose: The EWP sets the scope and the rough order of magnitude estimate; it is the planning unit.
+  artifact: EWP and design document
+  link: 00-delivery-workflow/ewp-engineering-work-plan.md
+stage: requirements.md
+  lane: Engineer with Kiro
+  icon: doc
+  purpose: Kiro drafts user stories and acceptance criteria and the engineer edits all of them.
+  artifact: requirements.md
+  gate: A named human approves it before tasks run
+stage: design.md
+  lane: SA or SE
+  icon: design
+  purpose: Architecture, interfaces and data flow, matching the approved design document.
+  artifact: design.md
+  gate: A named human approves it before tasks run
+stage: tasks.md
+  lane: Engineer with Kiro
+  icon: tasks
+  purpose: Sequenced tasks, each linked to a requirement and including tests; Kiro executes them and the engineer reads each result.
+  artifact: tasks.md and the code
+stage: Pull request
+  lane: Reviewer
+  icon: review
+  purpose: The pull request carries the spec link, the AI label and a note on what was verified, and a human merges.
+  gate: Human review before merge
+  link: 07-ai-engineering/ai-adoption-policy.md
+stage: Validation
+  lane: Validation team
+  icon: test
+  purpose: Next quarter the validation team uses the spec in the repo as living documentation.
+  artifact: Spec in repo, linked work items, tests mapped to requirements
 ```
-
 
 The EWP is the planning unit. The spec is the build unit. One EWP can hold several specs, usually one per capability slice, for example one for UMB. Keep each spec small enough to review in one sitting.
 

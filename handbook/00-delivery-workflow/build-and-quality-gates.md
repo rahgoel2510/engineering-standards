@@ -38,43 +38,21 @@ Gates protect quality. Evidence protects the schedule.
 
 ## The gates and where the detail lives
 
-**Gates in the build stage**
+Every change walks through six gates, and each gate saves evidence that the work item and the release link to.
 
-```mermaid
-flowchart TB
-  subgraph R1[" "]
-    direction LR
-    N1["<b>Review</b><br/>second pair of eyes"]
-    N2["<b>Test</b><br/>unit, integration, contract"]
-    N3["<b>Pipeline</b><br/>build, scan, package, deploy"]
-    N4["<b>Secure</b><br/>scans, secrets, supply chain"]
-    N5["<b>Observe</b><br/>metrics, logs, alarms"]
-    N1 --> N2 --> N3 --> N4 --> N5
-  end
-  style R1 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  style N4 fill:#DEEBFF,stroke:#0052CC
-  style N5 fill:#DEEBFF,stroke:#0052CC
-  subgraph R2[" "]
-    direction LR
-    N6["<b>Evidence from each gate is saved and linked</b>"]
-  end
-  style R2 fill:none,stroke:none
-  style N6 fill:#172B4D,color:#fff,stroke:#172B4D
-  N1 ~~~ N6
-  subgraph R3[" "]
-    direction LR
-    N7["<b>Work item</b><br/>evidence link"]
-    N8["<b>Release</b><br/>evidence link"]
-  end
-  style R3 fill:none,stroke:none
-  style N7 fill:#F4F5F7,stroke:#B3BAC5
-  style N8 fill:#F4F5F7,stroke:#B3BAC5
-  N6 ~~~ N7
+```gates
+title: Gates in the build stage
+caption: A sample run: each gate must pass before the change moves on, and a pending gate has not run yet.
+gate: Code review | pass | A reviewer who is not the author approves; evidence is the approved pull request link.
+gate: Testing | pass | Behaviour matches the acceptance criteria; evidence is the test report from the pipeline.
+gate: CI/CD | pass | The build is repeatable and the deploy goes only through the pipeline; evidence is the pipeline run ID.
+gate: Security | pass | No known critical flaws and no secrets in code; evidence is the scan report.
+gate: Observability | pass | The change states how a failure would be seen; evidence is the dashboard and alarm links.
+gate: Documentation | pending | The runbook and design are current; evidence is the document links.
+outcome: The change moves on only when every gate has passed and its evidence is linked.
 ```
 
+The table below says where the detail for each gate lives.
 
 | Gate | What it checks | Standard page | Evidence to keep |
 |------|----------------|---------------|-------------------|

@@ -157,7 +157,20 @@ AWS Kiro and GitHub Copilot can draft design sections, suggest alternatives and 
 
 ## Worked example
 
-An SA drafts a design for the fare totals export. The classification is two-way with one one-way part: the format of the export file, which other teams will start reading. The SA asks a Bar Raiser to review only that part. The Bar Raiser asks for a version field in the file. The design is updated. The first ROM is 3 to 11 weeks (the sample table above), Medium confidence. After the design review, the extraction part is clearer, so the SE re-estimates its high value down from 4 to 3 weeks. The total high becomes 10, so the range is 3 to 10 weeks. Both versions are kept in the history log. The TPM sees the change in the next update.
+An SA drafts a design for the fare totals export. The classification is two-way with one one-way part: the format of the export file, which other teams will start reading. The SA asks a Bar Raiser to review only that part. The Bar Raiser asks for a version field in the file. The design is updated. The first ROM is 3 to 11 weeks (the sample table above), Medium confidence. After the design review, the extraction part is clearer, so the SE re-estimates its high value.
+
+The sample ROM estimate was re-estimated once after the design review, and the block below compares the two versions of its high values.
+
+```compare
+title: The same estimate before and after the design review
+caption: Example numbers from the sample table above, in engineer-weeks; the range narrowed from 3 to 11 down to 3 to 10.
+left: Before design review
+right: After design review
+item: Extraction job, high value | 4 | 3 | weeks
+item: Total, high value | 11 | 10 | weeks
+```
+
+Both versions are kept in the history log, and the TPM sees the change in the next update.
 
 ## Try it
 

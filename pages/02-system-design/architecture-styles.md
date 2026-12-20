@@ -55,6 +55,23 @@ Scenario: a six-person team decomposes a new product into 14 microservices on da
 | Event-driven | Components react to events via brokers | Decoupling in time, fan-out, integrations; see [Event-Driven Architecture and CQRS](event-driven-and-cqrs.md) | Need immediate consistent answer | Debugging flow, eventual consistency |
 | Cell-based | Many independent full copies of a stack, each serving a subset of customers | High blast-radius concern, large multi-tenant scale; see [Scaling Patterns](../03-scaling-and-reliability/scaling-patterns.md) | Small scale | Router, N deployments, rebalancing |
 
+The cards below give the shape of each style at a glance; the table above keeps the full rules.
+
+```compare
+title: Choose an architecture style
+caption: Start with the modular monolith and move to a more distributed style only when a listed strength is a real need.
+option: Monolith | One deployable and one database. | Small team, new product, unclear domain, high change rate across features | Many teams stepping on each other; build and release coupling; scaling is all-or-nothing
+option: Modular monolith | One deployable with enforced module boundaries. | Default starting point; clear seams without network cost | Teams that need separate release cadence; needs discipline; one failure domain
+option: Service-oriented or macro-services | A few coarse services aligned to business areas. | 20 to 100 engineers with a few clear domains | Small teams or unclear boundaries; cross-service contracts and ops overhead
+option: Microservices | Many small services, each owning its data. | Many autonomous teams; independent scaling and release | Small teams, chatty domains, weak platform; distributed systems complexity
+option: Serverless | Managed functions and glue that scale to zero. | Spiky or low-volume workloads, event processing, small teams | Steady high throughput, long-running work; vendor coupling and cold starts
+option: Containers | Long-running services in containers. | Steady load, rich runtimes, portability | Tiny workloads; cluster operations and idle capacity cost
+option: Event-driven | Components react to events through brokers. | Decoupling in time, fan-out, integrations | Needs an immediate consistent answer; harder debugging and eventual consistency
+option: Cell-based | Many independent full copies of a stack, each serving some customers. | High blast-radius concern, large multi-tenant scale | Small scale; needs a router, N deployments and rebalancing
+```
+
+The worked example later on this page shows the choice applied.
+
 ## Patterns
 
 ### Modular monolith

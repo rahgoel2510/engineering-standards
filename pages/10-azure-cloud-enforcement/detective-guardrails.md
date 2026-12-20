@@ -48,11 +48,47 @@ A Defender for Cloud dashboard with thousands of open recommendations is a liabi
 
 ### The detection stack
 
-```diagram
-title: Azure detection and routing
-stages: Sources ~ Activity Log, resource logs, Entra ID, Defender plans | Collect ~ diagnostic settings to central Log Analytics | Detect ~ Policy compliance, Defender for Cloud, Sentinel rules | Route ~ alert processing rules and action groups | Fix ~ owner ticket, auto-remediate, escalate
-band: Weekly findings-age report to the business review
+The flow below shows how a signal travels from an Azure source to a fixed finding, and how the weekly findings-age report closes the loop.
+
+```flow
+title: From signal to fixed finding
+caption: Every alert carries an owner, and the weekly report shows how old the findings are. Click a stage for details.
+lanes: Azure sources | Central workspace | People
+stage: Generate signals
+  lane: Azure sources
+  icon: cloud
+  purpose: The Activity Log, resource logs, Entra ID and Defender plans produce the raw signals.
+  owner: Azure platform
+stage: Collect
+  lane: Central workspace
+  icon: doc
+  purpose: Diagnostic settings send logs and metrics to the central Log Analytics workspace.
+  owner: Platform team
+stage: Detect
+  lane: Central workspace
+  icon: shield
+  purpose: Policy compliance, Defender for Cloud and Sentinel rules turn signals into findings and incidents.
+  owner: Platform security
+stage: Route
+  lane: Central workspace
+  icon: flag
+  purpose: Alert processing rules and action groups send each finding to its owner from the subscription registry.
+  owner: Platform team
+  gate: Critical and High alerts reach a human within 5 minutes
+stage: Fix
+  lane: People
+  icon: build
+  purpose: The owner works a ticket, the finding is auto-remediated, or it is escalated.
+  owner: Owning team
+stage: Report
+  lane: People
+  icon: chart
+  purpose: A weekly findings-age report goes to the business review.
+  owner: Platform team
+  link: 08-operating-rhythm-and-metrics/weekly-business-review.md
 ```
+
+The table below says which product answers which question.
 
 | Product | Answers the question | System of record for |
 |---------|----------------------|----------------------|

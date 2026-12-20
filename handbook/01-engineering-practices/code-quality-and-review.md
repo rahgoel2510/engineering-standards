@@ -78,43 +78,51 @@ Label comments so the author knows what blocks the merge:
 
 ### Automation before humans
 
-```mermaid
-flowchart TB
-  subgraph R0[" "]
-    direction LR
-    N1["<b>push</b>"]
-    N2["<b>format</b>"]
-    N3["<b>lint</b>"]
-    N4["<b>type check</b>"]
-    N5["<b>unit tests</b>"]
-    N6["<b>SAST + secrets scan</b>"]
-    N1 --> N2 --> N3 --> N4 --> N5 --> N6
-  end
-  style R0 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  style N4 fill:#DEEBFF,stroke:#0052CC
-  style N5 fill:#DEEBFF,stroke:#0052CC
-  style N6 fill:#DEEBFF,stroke:#0052CC
-  subgraph R1[" "]
-    direction LR
-    N7["<b>All green?</b>"]
-  end
-  style R1 fill:none,stroke:none
-  style N7 fill:#172B4D,color:#fff,stroke:#172B4D
-  N1 ~~~ N7
-  subgraph R2[" "]
-    direction LR
-    N8["<b>No: author fixes</b>"]
-    N9["<b>Yes: request review</b>"]
-  end
-  style R2 fill:none,stroke:none
-  style N8 fill:#F4F5F7,stroke:#B3BAC5
-  style N9 fill:#F4F5F7,stroke:#B3BAC5
-  N7 ~~~ N8
+The flow below follows a change from the author's self-review to merge, with automated checks (including static application security testing, SAST) running before any human is asked.
+
+```flow
+title: From push to merge
+caption: Automation runs first, so reviewer attention goes to design and correctness. Click a stage for details.
+lanes: Author | Automation | Reviewer
+stage: Describe and self-review
+  lane: Author
+  icon: doc
+  purpose: Read your own diff and write what changed, why, how it was tested and how to roll back.
+  owner: Author
+  artifact: Pull request description
+stage: Run automated checks
+  lane: Automation
+  icon: check
+  purpose: Format, lint, type check, unit tests, secret scan and SAST run on every push.
+  owner: CI pipeline
+  artifact: Required status checks
+  gate: All checks green before human review is requested
+stage: Fix and re-push
+  lane: Author
+  icon: code
+  purpose: If any check fails, the author fixes it and pushes again.
+  owner: Author
+stage: Review in order
+  lane: Reviewer
+  icon: review
+  purpose: Check the right change, then correct and safe, then operable, then maintainable; style is automated.
+  owner: Code owner who is not the author
+  artifact: Labelled comments (blocker, question, suggestion, nit)
+  gate: Blockers and questions resolved
+stage: Second reviewer for risky paths
+  lane: Reviewer
+  icon: shield
+  purpose: API, schema, IAM and infrastructure changes also need a domain-qualified reviewer.
+  owner: Domain-qualified reviewer
+stage: Merge
+  lane: Author
+  icon: launch
+  purpose: Merge through the pull request; direct pushes to the default branch are disabled.
+  owner: Author
+  artifact: Merged commit
 ```
 
+The reference CI fragment below shows the automated checks in one configuration.
 
 A reference CI configuration fragment (GitHub Actions syntax; the principle is tool-agnostic):
 

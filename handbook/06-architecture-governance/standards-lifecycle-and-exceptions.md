@@ -41,42 +41,56 @@ Conversely, a standard written three years ago for a technology no longer used s
 
 ### Lifecycle states
 
-```mermaid
-flowchart TB
-  subgraph R0[" "]
-    direction LR
-    N1["<b>Proposed</b>"]
-    N2["<b>Draft</b>"]
-    N3["<b>Approved</b>"]
-    N4["<b>Active</b>"]
-    N1 --> N2 --> N3 --> N4
-  end
-  style R0 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  style N4 fill:#DEEBFF,stroke:#0052CC
-  subgraph R1[" "]
-    direction LR
-    N5["<b>Under review</b>"]
-    N6["<b>Deprecated</b>"]
-    N7["<b>Retired</b>"]
-    N5 --> N6 --> N7
-  end
-  style R1 fill:none,stroke:none
-  style N5 fill:#DEEBFF,stroke:#0052CC
-  style N6 fill:#DEEBFF,stroke:#0052CC
-  style N7 fill:#DEEBFF,stroke:#0052CC
-  N1 ~~~ N5
-  subgraph R2[" "]
-    direction LR
-    N8["<b>Revise - Approved or Under review can return to Draft</b>"]
-  end
-  style R2 fill:none,stroke:none
-  style N8 fill:#172B4D,color:#fff,stroke:#172B4D
-  N5 ~~~ N8
+The flow below follows a standard from a one-page proposal to retirement, including the review loop that can send an approved standard back to draft.
+
+```flow
+title: The life of a standard
+caption: A standard moves forward only when its entry requirement is met; data can send it back for review. Click a state for details.
+lanes: Proposer and owner | Architecture Committee
+stage: Proposed
+  lane: Proposer and owner
+  icon: doc
+  purpose: Any engineer files a one-page proposal with the problem, evidence, proposed rule, verification and cost of compliance.
+  owner: Any engineer
+  artifact: One-page proposal
+  gate: ARC secretary accepts it for triage
+stage: Draft
+  lane: Proposer and owner
+  icon: plan
+  purpose: An owner writes the draft statement with its level and verification, and a consultation plan.
+  owner: Assigned owner
+  gate: ARC chair approves moving on
+stage: Approved
+  lane: Architecture Committee
+  icon: check
+  purpose: Review is complete and a migration or adoption plan exists; the effective date for a Must is at least 30 days out.
+  owner: ARC for Must, domain owner for Should, ARC chair for May
+  gate: Effective date reached
+stage: Active
+  lane: Architecture Committee
+  icon: shield
+  purpose: The standard is in force, its verification mechanism is live and adoption is tracked.
+  artifact: Adoption data
+stage: Under review
+  lane: Architecture Committee
+  icon: review
+  purpose: Data such as exceptions, an incident or a technology change triggers a review ticket with a named reviewer.
+  owner: ARC secretary
+  detail: An approved or under-review standard can return to Draft to be revised.
+stage: Deprecated
+  lane: Architecture Committee
+  icon: flag
+  purpose: The standard is superseded or no longer needed, but is still honored for existing systems until the sunset date.
+  owner: ARC
+  gate: Replacement identified and sunset date set
+stage: Retired
+  lane: Architecture Committee
+  icon: check
+  purpose: The standard is removed from the catalog, verification is removed and the ID is never reused.
+  owner: ARC secretary
 ```
 
+Quarterly, the ARC reviews adoption, exceptions and incidents to decide which standards enter review.
 
 | State | Meaning | Required to enter | Who approves |
 |-------|---------|-------------------|--------------|

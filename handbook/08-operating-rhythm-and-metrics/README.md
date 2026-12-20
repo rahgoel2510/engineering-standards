@@ -42,7 +42,18 @@ Only facts stated on the linked pages are shown. TBD means the page does not say
 
 ### How the metrics follow the quarter
 
-The quarter here is the program increment (PI) quarter described in [Quarterly Cadence and PI Planning](../00-delivery-workflow/quarterly-cadence-and-pi-planning.md).
+The quarter here is the program increment (PI) quarter described in [Quarterly Cadence and PI Planning](../00-delivery-workflow/quarterly-cadence-and-pi-planning.md), and the timeline shows the four rhythms from the shortest to the longest.
+
+```timeline
+title: Four rhythms, one quarter
+caption: The shortest loop inspects the scorecard and the longest resets it each program increment quarter.
+quarter: Every week | Inspect | Scorecard metrics against their bands in the weekly review, the weekly scorecard check and the weekly status report.
+quarter: Every two weeks | Decide | Project milestones, forecast, risks and decisions, plus architecture decisions and exceptions.
+quarter: Every month | Review | Monthly scorecard metrics, such as the DORA four, standards adoption and cost, in the 45-minute review.
+quarter: Each PI quarter | Reset | Team health pulse survey, and a scorecard reset with leadership using bands replaced from baseline.
+```
+
+The table below says where each rhythm is reviewed.
 
 | When | What is reviewed | Where |
 |---|---|---|

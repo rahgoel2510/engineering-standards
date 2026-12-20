@@ -198,13 +198,17 @@ Example OIDC trust policy for a deploy role that only the `main` branch of one r
 
 ## Trade-offs and decisions
 
-| Option | Use when | Avoid when | Cost |
-|--------|----------|-----------|------|
-| One account per workload per environment (default) | Almost always; strong isolation, clean cost attribution | Tiny tools with no data and no prod impact | Low per account; vending automation amortizes overhead |
-| One account per team, environments by VPC | Never for prod; tolerable for sandbox | Anything with production data | Cheap but blast radius spans environments |
-| Shared data account across workloads | Data lake, central analytics, cross-workload datasets | Operational datastores owned by one service | Cross-account access policy complexity |
-| Separate account per tenant | Regulated tenants needing hard isolation | Thousands of small tenants | Account quota and vending load |
-| Multiple AWS Organizations | Acquired company with regulatory separation, with an exit plan | Convenience | Duplicated landing zone, no shared SCPs |
+The cards below compare the five ways to divide accounts, with the first as the default.
+
+```compare
+title: How to divide AWS accounts
+caption: One account per workload per environment is the default; the others fit narrower cases. The strengths line says when to use an option and the limits line says when to avoid it and what it costs.
+option: One account per workload per environment (default) | Strong isolation and clean cost attribution. | Use when: almost always | Avoid when: tiny tools with no data and no prod impact; cost is low per account and vending automation amortizes the overhead
+option: One account per team, environments by VPC | Cheap, with the blast radius spanning environments. | Use when: never for prod; tolerable for sandbox | Avoid when: anything with production data
+option: Shared data account across workloads | One home for shared datasets. | Use when: data lake, central analytics, cross-workload datasets | Avoid when: operational datastores owned by one service; cost is cross-account access policy complexity
+option: Separate account per tenant | Hard isolation per tenant. | Use when: regulated tenants needing hard isolation | Avoid when: thousands of small tenants; cost is account quota and vending load
+option: Multiple AWS Organizations | A fully separate organization. | Use when: acquired company with regulatory separation, with an exit plan | Avoid when: for convenience; cost is a duplicated landing zone and no shared SCPs
+```
 
 Splitting accounts is a two-way door while data is small; merging resources across accounts later is closer to a one-way door. See [One-Way and Two-Way Doors](../06-architecture-governance/one-way-and-two-way-doors.md).
 

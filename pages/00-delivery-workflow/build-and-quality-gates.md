@@ -41,12 +41,21 @@ Gates protect quality. Evidence protects the schedule.
 
 ## The gates and where the detail lives
 
-```diagram
+Every change walks through six gates, and each gate saves evidence that the work item and the release link to.
+
+```gates
 title: Gates in the build stage
-stages: Review ~ second pair of eyes | Test ~ unit, integration, contract | Pipeline ~ build, scan, package, deploy | Secure ~ scans, secrets, supply chain | Observe ~ metrics, logs, alarms
-band: Evidence from each gate is saved and linked
-cols: Work item ~ evidence link | Release ~ evidence link
+caption: A sample run: each gate must pass before the change moves on, and a pending gate has not run yet.
+gate: Code review | pass | A reviewer who is not the author approves; evidence is the approved pull request link.
+gate: Testing | pass | Behaviour matches the acceptance criteria; evidence is the test report from the pipeline.
+gate: CI/CD | pass | The build is repeatable and the deploy goes only through the pipeline; evidence is the pipeline run ID.
+gate: Security | pass | No known critical flaws and no secrets in code; evidence is the scan report.
+gate: Observability | pass | The change states how a failure would be seen; evidence is the dashboard and alarm links.
+gate: Documentation | pending | The runbook and design are current; evidence is the document links.
+outcome: The change moves on only when every gate has passed and its evidence is linked.
 ```
+
+The table below says where the detail for each gate lives.
 
 | Gate | What it checks | Standard page | Evidence to keep |
 |------|----------------|---------------|-------------------|

@@ -102,7 +102,7 @@ Totals: 138 pages, 0 rule codes, 1316 numeric thresholds, 1012 acronyms that may
 | 06-architecture-governance/_index.md | 0 | 0 | ADR, BAR, COE, GOV, NNN, SLA |
 | 06-architecture-governance/adr-log.md | 0 | 3 | ARC, NNNN, README |
 | 06-architecture-governance/bar-raiser-practice-audits.md | 0 | 0 | COE, DORA, EWP, EWR, PI, ROM |
-| 07-ai-engineering/ai-adoption-policy.md | 0 | 0 | AGENTS, CLAUDE, DLP, PII, SCA, SDLC |
+| 07-ai-engineering/ai-adoption-policy.md | 0 | 0 | AGENTS, DLP, PII, SCA, SDLC |
 | 07-ai-engineering/ai-sdlc.md | 0 | 1 | ADR, COE, SAST, SCA, SDLC |
 | 10-azure-cloud-enforcement/account-and-subscription-strategy.md | 0 | 0 | ADR, FIDO2, RBAC, VPN, WAF, WAN |
 | 10-azure-cloud-enforcement/infrastructure-as-code.md | 0 | 1 | ADR, ARM, NSG, OIDC, ORR |
@@ -120,7 +120,7 @@ Totals: 138 pages, 0 rule codes, 1316 numeric thresholds, 1012 acronyms that may
 | 05-reference-architectures/_index.md | 0 | 4 |  |
 | 06-architecture-governance/bar-raiser-program-charter.md | 0 | 3 | DORA |
 | 07-ai-engineering/ai-agent-operating-model.md | 0 | 0 | ARC, LLM, MCP, SDLC |
-| 07-ai-engineering/kiro-and-copilot-operating-model.md | 0 | 0 | AGENTS, CLAUDE, EWP, MCP |
+| 07-ai-engineering/kiro-and-copilot-operating-model.md | 0 | 0 | AGENTS, EWP, MCP |
 | 08-operating-rhythm-and-metrics/_index.md | 0 | 1 | DORA, SLI, SRE |
 | 09-templates/_index.md | 0 | 0 | ADR, ARC, ORR, RFC |
 | 09-templates/ai-pilot-template.md | 0 | 1 | LLM, RFC, SDLC |

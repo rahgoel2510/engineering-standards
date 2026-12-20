@@ -43,13 +43,24 @@ A team deploys on Friday afternoon to all regions at once. A configuration chang
 
 ### Pipeline stages
 
-```diagram
-stages: commit | build | unit, static, SAST | package + sign | deploy to test
-stages: integration + contract | deploy to pre-prod (prod-like) | load / smoke
-caption: Bake 30 min | Bake 30 min | Bake 30 min | Bake 60 min
-stages: Prod one-box ~ 1 host or 1 cell, 1-5% traffic | Wave 1 ~ 1 region / 10% cells | Wave 2 ~ 25-50% cells | Wave 3 ~ remainder
-band: Any alarm triggers auto-rollback and a page
+Every change passes the gates below, from a merged commit to the last production wave; static application security testing (SAST) runs with the build, and any alarm during a bake triggers automatic rollback and a page.
+
+```gates
+title: A change on its way to production
+caption: Every gate is shown pending because this is the standard path, not a run. A failed gate or alarm stops promotion and rolls back.
+gate: Merged commit | pending | The change merges through a reviewed pull request; the pipeline starts from that commit only.
+gate: Build and static checks | pending | Build the artifact once, then run unit tests, static checks and SAST.
+gate: Package and sign | pending | The artifact is packaged, signed and promoted unchanged through every environment.
+gate: Test environment | pending | Deploy to test, then run integration and contract tests.
+gate: Pre-prod | pending | Deploy to a prod-like environment and run load and smoke tests.
+gate: Prod one-box | pending | One host or one cell, 1 to 5 percent of traffic, 30 minute bake.
+gate: Wave 1 | pending | One region or about 10 percent of cells, 30 minute bake.
+gate: Wave 2 | pending | 25 to 50 percent of cells, 30 minute bake.
+gate: Wave 3 | pending | The remainder, 60 minute bake before declaring done.
+outcome: Any alarm during a bake triggers automatic rollback and a page.
 ```
+
+The bake times and gating signals for each wave are in the table below.
 
 ### Default bake times and wave sizes
 

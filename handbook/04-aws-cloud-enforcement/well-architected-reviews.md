@@ -64,11 +64,46 @@ The service tier is the one defined in [Availability and Disaster Recovery](../0
 
 ### Review process (two weeks end to end)
 
-1. **Prepare (week 0):** The team creates or updates the workload in the Well-Architected Tool, attaches the architecture diagram, SLOs, data classification, last incident review and the previous review's open items. Pre-read: a 2 to 4 page narrative (what the workload does, customers, traffic, failure scenarios considered).
-2. **Facilitated session (week 1):** 2 to 3 hours per two pillars, never one long marathon. The facilitator reads questions aloud; the team answers with evidence (a dashboard, a runbook, a test result), not assertion. If an answer cannot be evidenced, it is marked as not met.
-3. **Risk triage (same day):** Classify each gap as High Risk Issue (HRI), Medium Risk Issue (MRI) or none, using the tool's rating and the rubric below. Disagreements go to the Bar Raiser; the team can disagree but the rating stands until evidence changes it (have a backbone, then commit).
-4. **Improvement plan (week 1):** Create Jira tickets from the plan. Each ticket names the pillar, the question ID, the risk level, the owner, the due date.
-5. **Read-out (week 2):** The owner presents the summary to the engineering director and the architecture committee: risks, plan, and asks. The milestone is saved in the tool.
+The flow below shows the two-week review from preparation to read-out, with the team, the facilitator and the directors in their own lanes; HRI means High Risk Issue.
+
+```flow
+title: A Well-Architected review, two weeks end to end
+caption: Answers need evidence, not assertion; the rating stands until evidence changes it. Click a stage for details.
+lanes: Workload team | Facilitator and Bar Raiser | Directors and architecture committee
+stage: Prepare
+  lane: Workload team
+  icon: doc
+  purpose: In week 0 the team updates the workload in the Well-Architected Tool and attaches the architecture diagram, SLOs, data classification, last incident review and previous open items, with a 2 to 4 page narrative as pre-read.
+  owner: Workload team
+  artifact: Workload record and narrative
+stage: Facilitated session
+  lane: Facilitator and Bar Raiser
+  icon: review
+  purpose: In week 1, sessions of 2 to 3 hours per two pillars; the facilitator reads questions aloud and the team answers with evidence such as a dashboard, runbook or test result.
+  owner: Facilitator
+  gate: An answer that cannot be evidenced is marked not met
+stage: Risk triage
+  lane: Facilitator and Bar Raiser
+  icon: shield
+  purpose: The same day, each gap is classified as High Risk Issue, Medium Risk Issue or none; disagreements go to the Bar Raiser and the rating stands until evidence changes it.
+  artifact: HRI and MRI counts per pillar
+stage: Improvement plan
+  lane: Workload team
+  icon: tasks
+  purpose: In week 1 Jira tickets are created, each naming the pillar, question ID, risk level, owner and due date.
+  owner: Risk owners
+  artifact: Jira tickets
+stage: Read-out
+  lane: Directors and architecture committee
+  icon: chart
+  purpose: In week 2 the owner presents risks, plan and asks to the engineering director and the architecture committee, and the milestone is saved in the tool.
+  owner: Workload owner
+stage: Track
+  lane: Directors and architecture committee
+  icon: run
+  purpose: A weekly report shows the age of open HRIs, and the workload is re-reviewed at its cadence or on a trigger.
+  gate: HRIs past SLA need an approved exception
+```
 6. **Track:** Weekly open HRI age report. Re-review at cadence or on trigger.
 
 ### Scoring rubric

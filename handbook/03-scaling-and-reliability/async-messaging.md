@@ -57,6 +57,20 @@ Scenario: an order service publishes `OrderPlaced` to SNS, which feeds SQS queue
 | Kinesis Data Streams | Stream | Per shard | 1 MB/s or 1 000 records/s write per shard; 2 MB/s read | 24 h to 365 days | Ordered, replayable, many consumers, real-time analytics | Simple queues; bursty tiny volumes (cost) |
 | MSK (Kafka) | Stream | Per partition | Very high, tunable | Configurable, tiered storage | Kafka ecosystem, very high throughput, long retention, exactly-once within Kafka | Small teams without Kafka ops appetite (consider MSK Serverless) |
 
+The cards below give the shape of each AWS messaging service; the table above keeps the numbers and limits.
+
+```compare
+title: Choose a messaging service
+caption: Match the service to ordering, replay and fan-out needs rather than to habit.
+option: SQS Standard or FIFO | A queue; FIFO orders per message group. | Work queues, buffering, decoupling, and per-entity ordering with deduplication on FIFO | Strict ordering on Standard; massive unordered throughput on FIFO
+option: SNS | Topic push with no retention beyond delivery retries. | Fan-out to SQS, Lambda, HTTP and email | Anything that needs replay
+option: EventBridge | An event bus with rules. | Routing by content, SaaS and AWS events, cross-account | Very high volume streaming and strict latency
+option: Kinesis Data Streams | A stream, ordered per shard, kept 24 hours to 365 days. | Ordered, replayable, many consumers and real-time analytics | Simple queues and bursty tiny volumes, for cost
+option: MSK (Kafka) | A stream, ordered per partition, with configurable retention. | Kafka ecosystem, very high throughput and long retention | Small teams without Kafka operations appetite
+```
+
+The decision rule below turns the cards into a short test.
+
 Decision rule: a single consumer group that needs buffering and retries is SQS. One event for many independent reactions is SNS to SQS fan-out, or EventBridge when routing by content or crossing accounts. Ordered, replayable and multi-consumer history is Kinesis or MSK. See [AWS Service Selection Guide](../04-aws-cloud-enforcement/aws-service-selection-guide.md).
 
 ## Patterns

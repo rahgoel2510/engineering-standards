@@ -18,6 +18,7 @@ import confluence_design as CD
 import site_landing as L
 import site_journey as JR
 import site_nav as N
+import site_anim as A
 import site_roadmap as RM
 import html
 import json
@@ -246,6 +247,8 @@ def post_process(h: str) -> str:
     def code_sub(m):
         if (m.group(1) or "") == "diagram":
             stash.append(diagram_html(html.unescape(m.group(2))))
+        elif (m.group(1) or "") in A.KINDS:
+            stash.append(A.render(m.group(1), html.unescape(m.group(2))))
         else:
             stash.append(code_macro(m.group(2), m.group(1) or "text"))
         return f"@@CODE{len(stash) - 1}@@"
@@ -279,7 +282,7 @@ def post_process(h: str) -> str:
 def rewrite_links(h: str, cur: Page, srcmap: dict, broken: list) -> str:
     def sub(m):
         href = m.group(1)
-        if re.match(r"^(https?:|mailto:|#)", href):
+        if re.match(r"^(https?:|mailto:|#|@@PAGE:)", href):
             return m.group(0)
         path, _, frag = href.partition("#")
         if not path or cur.src is None:
@@ -687,7 +690,7 @@ def build(out_dir: Path, review: bool = False) -> dict:
                     tenet_html = md_to_html("**Tenet:** " + m.group(1))[0]
                 md_text = ("## " + "\n## ".join(keep)) if keep else ""
             body, toc_tokens = md_to_html(md_text) if md_text.strip() else ("", [])
-            body = rewrite_links(post_process(body), p, srcmap, broken)
+            body = A.resolve_links(rewrite_links(post_process(body), p, srcmap, broken), p, nav.by_rel, rel_link)
             if p.kind == "handbook":
                 body = D.decorate_tables(body)
             if review and p.kind == "handbook":
@@ -732,7 +735,11 @@ def build(out_dir: Path, review: bool = False) -> dict:
 
     # Learning hub: the explainers, role paths, pillars and quiz, kept off the light home page
     learn = Page(id="g:learn", title="Learning hub", kind="learn", out="learn/index.html")
-    lbody = L.render_landing(home, pages, rows, lambda _frm, to: rel_link(learn, to), learn_rest[0], learn_rest[1], SPACE_NAME, learn=True)
+    def from_root(h: str) -> str:
+        """HTML written for the site root, reused one folder down: prefix its relative links with ../"""
+        return re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./|/|data:)([^"]+)"', r'\1="../\2"', h)
+
+    lbody = L.render_landing(home, pages, rows, lambda _frm, to: rel_link(learn, to), from_root(learn_rest[0]), from_root(learn_rest[1]), SPACE_NAME, learn=True)
     lfile = out_dir / learn.out
     lfile.parent.mkdir(parents=True, exist_ok=True)
     lfile.write_text(page_shell(learn, lbody, nav.menu(learn), review, "", " ", "", "", True, 0, nav.topbar(learn, learn.root_prefix())), encoding="utf-8")
@@ -741,8 +748,8 @@ def build(out_dir: Path, review: bool = False) -> dict:
 
     assets = out_dir / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    (assets / "site.css").write_text(D.CSS + L.CSS + JR.CSS + RM.CSS + N.CSS + theme_css(THEME), encoding="utf-8")
-    (assets / "site.js").write_text(JS + D.JS + L.JS + JR.JS + RM.JS + N.JS, encoding="utf-8")
+    (assets / "site.css").write_text(D.CSS + L.CSS + JR.CSS + RM.CSS + N.CSS + A.CSS + theme_css(THEME), encoding="utf-8")
+    (assets / "site.js").write_text(JS + D.JS + L.JS + JR.JS + RM.JS + N.JS + A.JS, encoding="utf-8")
     (assets / "index.js").write_text("window.SITE=" + json.dumps({"nodes": nodes}, ensure_ascii=False) + ";\n"
                                      "window.INDEX=" + json.dumps(index, ensure_ascii=False) + ";\n"
                                      + RM.roadmap_json({r: pg.out for r, pg in by_rel_all.items()}), encoding="utf-8")

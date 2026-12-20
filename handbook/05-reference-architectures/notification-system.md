@@ -190,6 +190,36 @@ flowchart TB
 ```
 
 
+The flow below follows one notification from the producer to the provider and back; the diagram above keeps the full component detail.
+
+```flow
+title: One notification, end to end
+caption: Priority queues and per-channel queues keep one slow provider from blocking the rest. Click a stage for details.
+lanes: Producer | Orchestrator | Channel workers | Status
+stage: Submit the request
+  lane: Producer
+  icon: inbox
+  purpose: The API validates, authenticates and checks idempotency, then publishes to the notification-requests topic.
+stage: Prepare the message
+  lane: Orchestrator
+  icon: plan
+  purpose: Load preferences and suppression, dedupe with a conditional put, choose channels and quiet hours, and render the template.
+stage: Queue per channel
+  lane: Orchestrator
+  icon: tasks
+  purpose: Enqueue to separate push, email and SMS queues, each with a dead-letter queue.
+stage: Send through a provider
+  lane: Channel workers
+  icon: launch
+  purpose: Workers apply a per-provider rate limiter and circuit breaker, trying the primary provider and then the fallback.
+stage: Track the outcome
+  lane: Status
+  icon: chart
+  purpose: Provider callbacks reach the status service, which updates DynamoDB and emits bounce and complaint events.
+```
+
+Bulk traffic uses its own orchestrator queue, apart from the high-priority one.
+
 ## Deep dives
 
 ### 1. Channel fan-out and priority isolation

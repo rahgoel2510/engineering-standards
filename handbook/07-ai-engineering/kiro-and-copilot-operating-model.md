@@ -39,6 +39,15 @@ A clear operating model prevents this drift. It also stops two tools from fighti
 
 This is guidance for today. Revisit it each quarter as the tools change.
 
+The cards below compare AWS Kiro and GitHub Copilot by the jobs each is preferred for today, and the table after them lists every job.
+
+```compare
+title: Kiro or GitHub Copilot, by job
+caption: Kiro is the main tool for planned work; Copilot is kept for inline help. One set of rules and the same gates apply to both.
+option: Kiro | The main tool for planned EWP work, built around specs. | Turns an EWP slice into requirements, design and tasks; builds multi-file features from approved tasks; records bugfix specs with a regression test; encodes team standards in steering files and hooks | Run only one tool for autocomplete to avoid noise; apply the same gates to its output
+option: GitHub Copilot | Inline help and quick questions. | Autocomplete while typing; quick questions about a line of code; pre-review of a pull request, advisory only (verify) | Items marked verify rest on GitHub features and need checking against current documentation; humans still approve every merge
+```
+
 | Job | Prefer | Why |
 |-----|--------|-----|
 | Turn an EWP slice into requirements, design and tasks | Kiro | Spec-driven development is its core feature. See [Kiro Spec-Driven Development](kiro-spec-driven-development.md) |
@@ -60,7 +69,7 @@ Each tool reads its own file.
 |------|--------------------|
 | Kiro | `.kiro/steering/*.md` (see [Kiro Steering, Hooks and MCP](kiro-steering-hooks-and-mcp.md)) |
 | GitHub Copilot | `.github/copilot-instructions.md` (repository custom instructions; verify against current GitHub documentation) |
-| Any other agent | `AGENTS.md` or `CLAUDE.md` ([AI Adoption Policy](ai-adoption-policy.md)) |
+| Any other agent | `AGENTS.md` ([AI Adoption Policy](ai-adoption-policy.md)) |
 
 Keep one source and derive the rest.
 

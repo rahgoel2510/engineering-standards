@@ -254,10 +254,19 @@ The role-creation guard attached to the team's pipeline role:
 
 ### Changing an SCP safely
 
-1. Pull request in the SCP repo with the policy diff, reason, and an IAM policy simulator or CloudTrail query showing affected callers in the last 90 days.
-2. Attach to the canary OU (a few non-critical accounts) and soak for 7 days; watch `AccessDenied` events with `errorMessage` containing "explicit deny in a service control policy".
-3. Two Platform Security reviewers approve; rollout to NonProd OU, then Prod OU, 48 hours apart.
-4. Keep a one-command rollback (detach policy) and test it.
+The gates below show the path a service control policy (SCP) change takes from pull request to production, shown here as one successful run.
+
+```gates
+title: A change to an SCP, gate by gate
+caption: Each gate must pass before the SCP reaches a wider set of accounts; a failure stops the rollout.
+gate: Pull request | pass | The SCP repo change carries the policy diff, the reason, and a policy simulator or CloudTrail query showing callers affected in the last 90 days.
+gate: Canary OU soak | pass | The policy is attached to the canary OU of a few non-critical accounts for 7 days while AccessDenied events from an explicit SCP deny are watched.
+gate: Two reviewers | pass | Two Platform Security reviewers approve.
+gate: NonProd OU | pass | The policy rolls out to the NonProd OU first.
+gate: Prod OU | pass | The policy rolls out to the Prod OU 48 hours after NonProd.
+gate: Rollback ready | pass | A one-command rollback (detach the policy) exists and has been tested.
+outcome: Rolled out. If a gate fails, detach the policy and fix the change before trying again.
+```
 
 ## Trade-offs and decisions
 

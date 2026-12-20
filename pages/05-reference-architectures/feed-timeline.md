@@ -92,6 +92,37 @@ stages: Client | 1. Read precomputed feed ~ Redis, returns post IDs | 2. Read fo
 band: Cold or inactive user: build on demand from follow graph, then cache
 ```
 
+The flow below follows a post from the author to a reader; the diagram above keeps the full component detail.
+
+```flow
+title: A post from write to read
+caption: The write path pushes to ordinary followers, and the read path merges celebrity posts at read time. Click a stage for details.
+lanes: Author | Write path | Reader
+stage: Publish a post
+  lane: Author
+  icon: doc
+  purpose: The post service stores the post in DynamoDB and an author timeline.
+stage: Fan out
+  lane: Write path
+  icon: tasks
+  purpose: Workers push the post ID into each follower feed in Redis when the author has no more followers than the threshold, for example 10,000.
+  gate: A celebrity author is not fanned out and is marked in a celebrity set
+stage: Read the precomputed feed
+  lane: Reader
+  icon: inbox
+  purpose: The feed service reads post IDs from Redis and adds recent posts from followed celebrities.
+stage: Merge and filter
+  lane: Reader
+  icon: review
+  purpose: Merge by ID and time, and filter out deleted, blocked and muted posts.
+stage: Hydrate and return
+  lane: Reader
+  icon: launch
+  purpose: Hydrate posts with a Redis or DAX multiget, falling back to DynamoDB, then return a page and a cursor.
+```
+
+A cold or inactive user has a feed built on demand from the follow graph and then cached.
+
 ## Deep dives
 
 ### 1. Fan-out on write vs fan-out on read vs hybrid

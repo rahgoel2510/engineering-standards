@@ -70,12 +70,50 @@ Distinguish signal from noise. A single week outside the band is a question; thr
 
 ### How to run it
 
-1. Start with the action log (5 minutes): each owner reports done, in progress or blocked. Do not re-explain done items.
-2. Walk the sections in fixed order. Skip metrics in band unless the owner flags something.
-3. For each outlier: owner states cause, impact and plan in under three minutes. Ask clarifying questions; take solutions offline unless a decision is needed.
-4. Capture actions live in the shared document: owner, due date, expected effect.
-5. Close with a two-minute recap of new actions and decisions read aloud.
-6. Publish notes within 4 hours.
+The flow below is the weekly loop, from the pre-read to the published notes and back to the action log.
+
+```flow
+title: The weekly review loop
+caption: The same loop runs every week, and the action log opens the next meeting. Click a stage for details.
+lanes: Metric owners | Facilitator and chair | Scribe
+stage: Publish the pre-read
+  lane: Metric owners
+  icon: doc
+  purpose: Owners write a two-sentence note per metric, and the deck is published 1 business day before the meeting.
+  owner: Metric owners
+  artifact: Metrics deck and commentary
+stage: Review the action log
+  lane: Facilitator and chair
+  icon: tasks
+  purpose: Each owner reports done, in progress or blocked in 5 minutes; done items are not re-explained.
+  owner: Facilitator
+  artifact: Action log
+stage: Walk the sections
+  lane: Facilitator and chair
+  icon: chart
+  purpose: Go through the sections in fixed order and skip metrics in band unless the owner flags something.
+  owner: Chair
+stage: Discuss each outlier
+  lane: Metric owners
+  icon: flag
+  purpose: The owner states cause, impact and plan in under three minutes; solutions are taken offline unless a decision is needed.
+  owner: Metric owner
+  gate: What happened, what do we know, what will you do by when
+stage: Capture actions
+  lane: Scribe
+  icon: check
+  purpose: Record each action live with one owner, a due date and the expected effect.
+  owner: Scribe
+  artifact: Updated action log
+stage: Recap and publish
+  lane: Scribe
+  icon: review
+  purpose: Read the new actions and decisions aloud in two minutes, then publish notes within 4 hours.
+  owner: Scribe
+  artifact: Published notes
+```
+
+The agenda and an example metric note follow.
 
 EXAMPLE agenda (60 minutes):
 

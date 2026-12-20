@@ -81,10 +81,19 @@ A credible ORR includes two executed experiments. The load test drives the servi
 
 ### Staged launch
 
-```diagram
-caption: Gate: no Sev2, SLO met | Gate: SLO met, error budget >50 percent | Gate: capacity headroom >30 percent | Gate: ORR closed, runbooks exercised
-stages: Stage 0 internal users ~ 1-3 days | Stage 1 1-5 percent customers ~ 3-7 days | Stage 2 25 percent ~ 3-7 days | Stage 3 GA ~ ongoing
+A staged launch moves from internal users to general availability (GA), and each stage must meet its gate before the next one starts.
+
+```gates
+title: Staged launch gates
+caption: Each stage lists the gate it must meet before the next stage; all are shown pending because this is the standard path, not a run.
+gate: Stage 0, internal users | pending | 1 to 3 days. Gate: no Sev2 and the SLO is met.
+gate: Stage 1, 1 to 5 percent of customers | pending | 3 to 7 days. Gate: the SLO is met and more than 50 percent of the error budget remains.
+gate: Stage 2, 25 percent of customers | pending | 3 to 7 days. Gate: capacity headroom above 30 percent.
+gate: Stage 3, general availability | pending | Ongoing. Gate: the ORR is closed and runbooks are exercised.
+outcome: Any Red item blocks launch unless the owning director approves an exception.
 ```
+
+Between stages the team checks the gate with SLO data, not with a calendar date.
 
 ## Trade-offs and decisions
 

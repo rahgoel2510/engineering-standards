@@ -81,12 +81,35 @@ Problem: the write model (normalized, invariant-heavy) is a poor read model (joi
 
 Store every state change as an immutable event; rebuild state by replay; snapshots every N events (for example 100) bound replay time. Gains: full audit, temporal queries ("state at 10:03"), easy new projections, debugging by replay. Costs: steep learning curve, event schema versioning forever (upcasting old events), eventual consistency of projections, difficult data deletion (privacy: crypto-shredding by per-subject keys), and ad hoc queries need projections. Use when: the audit trail is the product (ledgers, regulated workflows, trading), or domain is naturally event-shaped. When not: most CRUD services. Implementation options on AWS: DynamoDB as an event store with `PK = aggregateId`, `SK = sequence` and conditional write `attribute_not_exists(SK)` for optimistic concurrency, DynamoDB Streams to publish; Aurora append-only table; EventStoreDB or Kafka for dedicated needs. For money, an immutable ledger of double-entry postings is event sourcing in a form the business already knows; see [Reference: Payments and Ledger](../05-reference-architectures/payments-ledger.md).
 
-```diagram
-caption: Commands | Write side | Write side | Events | Read side
-stages: Client ~ PlaceOrder | Order service ~ validate invariants | orders + outbox ~ written in one tx | SNS/Kinesis | Projector A and Projector B
-cols: Projector A to DynamoDB view | Projector B to OpenSearch
-band: Client queries go straight to the read side views (DynamoDB view, OpenSearch)
+The flow below shows a command updating the write side and events updating the read side, which clients query directly.
+
+```flow
+title: Commands in, events out, views read
+caption: The write side protects invariants and the read side serves queries from its own views. Click a stage for details.
+lanes: Write side | Events | Read side
+stage: Place the order
+  lane: Write side
+  icon: inbox
+  purpose: The client sends the PlaceOrder command to the order service.
+stage: Validate and store
+  lane: Write side
+  icon: check
+  purpose: The order service validates invariants and writes the order and an outbox row in one transaction.
+stage: Publish the event
+  lane: Events
+  icon: flag
+  purpose: The event goes to SNS or Kinesis.
+stage: Project the views
+  lane: Read side
+  icon: build
+  purpose: Projector A builds a DynamoDB view and projector B builds an OpenSearch view.
+stage: Query the views
+  lane: Read side
+  icon: chart
+  purpose: Client queries go straight to the read-side views.
 ```
+
+The two sides are consistent eventually, so the read side can lag the write side.
 
 ### Process managers and workflow events
 

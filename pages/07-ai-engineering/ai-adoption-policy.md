@@ -5,7 +5,7 @@ status: draft
 owner: TBD
 ---
 
-This page sets the working agreements for using AI assistants and agents in day-to-day engineering: review depth for AI-assisted code, attribution in pull requests, test requirements, license and IP, and the handling of secrets and data. It also defines the repo instruction files (`CLAUDE.md` or `AGENTS.md`) that give assistants the context a new engineer would need. Where legal or contractual rules apply, Legal and Security own them; items marked TBD are for those owners to fill in.
+This page sets the working agreements for using AI assistants and agents in day-to-day engineering: review depth for AI-assisted code, attribution in pull requests, test requirements, license and IP, and the handling of secrets and data. It also defines the repo instruction files (`AGENTS.md`) that give assistants the context a new engineer would need. Where legal or contractual rules apply, Legal and Security own them; items marked TBD are for those owners to fill in.
 
 > **Tenet:** The person who merges AI-assisted code owns it exactly as if they had typed it, and no data goes into a tool that we have not approved for that data class.
 
@@ -17,7 +17,7 @@ This page sets the working agreements for using AI assistants and agents in day-
     2. Keep secrets and customer personal data out of prompts.
     3. Label AI-assisted pull requests and write what you verified.
     4. Review AI code like any code; risky areas get a second reviewer.
-    5. Keep a short `AGENTS.md` or `CLAUDE.md` instruction file in each repo.
+    5. Keep a short `AGENTS.md` instruction file in each repo.
 - **Try it:** Ask Kiro to draft an instruction file for one repo. Cut it to build commands, three conventions and three "do not" rules.
 - **Start with:** [AI Code Security and Data Rules](ai-code-security-and-data-rules.md), to see what may go to which tool.
 
@@ -35,7 +35,7 @@ An engineer pastes a stack trace containing a customer identifier and a connecti
 | Must | AI-assisted code receives the same review as any code; changes to auth, crypto, payments, data deletion or IAM receive a second reviewer | CODEOWNERS; branch protection |
 | Must | AI-assisted code meets the standard test bar: tests for new behavior, at least one human-verified test per requirement | CI coverage on changed lines; reviewer checklist |
 | Must | Generated code passes license and dependency scanning; code similar to public code with a restrictive license is rejected | SCA and code-similarity scan where available; Legal guidance TBD |
-| Should | Each active repo has an instruction file (`AGENTS.md` or `CLAUDE.md`) reviewed like code | Repo audit; Team Scorecard |
+| Should | Each active repo has an instruction file (`AGENTS.md`) reviewed like code | Repo audit; Team Scorecard |
 | Must | Model outputs used in production decisions are not trained on or retained by the vendor beyond what the approved agreement allows | Vendor review; contract terms (owner TBD) |
 | Should | Teams do not use AI to bypass a control (disabling a linter, suppressing a finding, widening an IAM policy) without the owner's approval | Review; audit of suppressions |
 
@@ -95,7 +95,7 @@ Practical rules: use synthetic data for debugging prompts; scrub logs before sha
 
 An instruction file tells an assistant how this repo works: build and test commands, conventions, boundaries, and things it must never do. Treat it as code: reviewed, versioned, short, and free of secrets. Put the same facts a new hire needs on day one.
 
-EXAMPLE `AGENTS.md` (also valid as `CLAUDE.md`):
+EXAMPLE `AGENTS.md`:
 
 ```markdown
 # Orders Service

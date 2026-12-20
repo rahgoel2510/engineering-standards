@@ -145,6 +145,36 @@ flowchart TB
 ```
 
 
+The flow below follows one payment from the client to the processor, the ledger and reconciliation; the diagram above keeps the full component detail.
+
+```flow
+title: One payment, end to end
+caption: The processor call happens outside the database transaction, driven from the outbox. Click a stage for details.
+lanes: Client and API | Ledger database | Outbox and adapters
+stage: Send the payment
+  lane: Client and API
+  icon: inbox
+  purpose: The payment API checks the idempotency key and takes a lock, then validates and runs the state machine.
+stage: Write in one transaction
+  lane: Ledger database
+  icon: doc
+  purpose: Aurora records the payment, ledger transactions and entries, balances, idempotency state and an outbox row in the same database transaction.
+stage: Relay the event
+  lane: Outbox and adapters
+  icon: flag
+  purpose: The outbox relay publishes the payment event to SQS or Kinesis.
+stage: Call the processor
+  lane: Outbox and adapters
+  icon: cloud
+  purpose: The processor adapter calls the payment provider with retries and idempotent requests.
+stage: Notify and reconcile
+  lane: Outbox and adapters
+  icon: check
+  purpose: Send webhooks to merchants, reconcile provider and bank files against the ledger daily, and export immutably to S3 with Object Lock.
+```
+
+No database transaction is held open across a network call.
+
 The processor call is made by an adapter driven from the outbox, not inside the database transaction, so we never hold a database transaction open across a network call.
 
 ## Deep dives

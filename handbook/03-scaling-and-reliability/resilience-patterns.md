@@ -142,6 +142,20 @@ A statically stable system keeps working during dependency impairment without ta
 | Load shedding | Overload possible | Never absent in a tier that can saturate | Customer-visible rejects |
 | Static stability | High availability tiers | Low-criticality batch | Extra standing capacity |
 
+The cards below summarise when to reach for each mechanism; the table above has the full guidance.
+
+```compare
+title: Choose a resilience mechanism
+caption: Timeouts and load shedding are never optional; the rest depend on the failure you expect.
+option: Timeout | Bound how long a call may take. | Always | Never omit; tune to p99.9 to avoid false failures
+option: Retry | Repeat a failed call. | Transient errors on idempotent calls | Non-idempotent calls without keys, or an overloaded dependency without a budget
+option: Circuit breaker | Stop calling a failing dependency. | Wholesale dependency failure and costly timeouts | Low-volume calls with noisy statistics; flapping
+option: Bulkhead | Isolate capacity per caller or feature. | Shared fate between callers or features | Tiny services
+option: Load shedding | Reject work when overloaded. | Any tier that can saturate | Customer-visible rejects
+```
+
+The numbers below give starting values for each mechanism.
+
 ## Numbers to know
 
 | Item | Value |

@@ -92,6 +92,37 @@ caption: Async: config pushes, metrics | Async: config pushes, metrics
 cols: DynamoDB (rules) | CloudWatch (allowed/denied per rule)
 ```
 
+The flow below follows one request through the layered limiter; the diagram above keeps the full component detail.
+
+```flow
+title: One request through the limiter
+caption: The edge stops gross abuse cheaply and the service limiter handles per-tenant fairness. Click a stage for details.
+lanes: Client | Edge and fleet | Limiter in the service | Shared state
+stage: Send the request
+  lane: Client
+  icon: inbox
+  purpose: The request arrives through CloudFront and the web application firewall, which apply coarse IP rate rules.
+stage: Reach the service
+  lane: Edge and fleet
+  icon: cloud
+  purpose: The load balancer and API Gateway pass it to the service fleet.
+stage: Check the local token cache
+  lane: Limiter in the service
+  icon: check
+  purpose: The limiter library or sidecar spends from a local lease of tokens, using rules cached locally and refreshed every 15 to 30 seconds.
+stage: Ask Redis when tokens run out
+  lane: Shared state
+  icon: code
+  purpose: On exhaustion, the limiter makes a Redis Lua call on the shard that owns the limit key.
+  gate: Allowed or denied
+stage: Record the outcome
+  lane: Shared state
+  icon: chart
+  purpose: Allowed and denied counts per rule go to CloudWatch, and rules live in DynamoDB.
+```
+
+Each Redis shard has one replica in another availability zone.
+
 Layering matters: AWS WAF rate-based rules stop gross abuse at the edge cheaply; the application limiter handles per-tenant fairness and business quotas.
 
 ## Deep dives

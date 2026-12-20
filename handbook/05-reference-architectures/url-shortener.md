@@ -163,6 +163,36 @@ flowchart TB
 ```
 
 
+The flow below follows a redirect from the visitor to the click-analytics store; the diagram above keeps the full component detail.
+
+```flow
+title: The redirect path
+caption: Protect the read path first: most redirects are answered by the edge or the cache. Click a stage for details.
+lanes: Visitor | Redirect service | Data and analytics
+stage: Request the short code
+  lane: Visitor
+  icon: inbox
+  purpose: The client asks CloudFront for the code, which can serve a cached 302 redirect for 60 seconds.
+stage: Look up in the cache
+  lane: Redirect service
+  icon: run
+  purpose: The stateless redirect service checks ElastiCache first.
+stage: Read the link on a miss
+  lane: Data and analytics
+  icon: code
+  purpose: On a cache miss, read the link from DynamoDB.
+stage: Redirect and emit a click
+  lane: Redirect service
+  icon: launch
+  purpose: Return the redirect, and emit the click event asynchronously.
+stage: Store clicks for analytics
+  lane: Data and analytics
+  icon: chart
+  purpose: Events flow through Kinesis Data Streams and Firehose to S3, where Athena queries them.
+```
+
+A create request takes a separate path through the create service, which validates, generates an ID and does a conditional put.
+
 ## Deep dives
 
 ### 1. ID generation and collisions

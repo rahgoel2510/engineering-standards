@@ -91,6 +91,19 @@ AZs are separate facilities in a region with low-latency (single-digit ms) links
 | Warm standby | Seconds to minutes | Minutes | Medium: scaled-down full stack running | Same plus a running small fleet, Route 53 or Global Accelerator failover | Tier 1 services |
 | Active-active (multi-site) | Near zero (conflict policy) | Seconds to minutes | Highest: full capacity in 2 or more regions | Global Tables, regional write ownership, Global Accelerator or latency routing | Tier 0 with justified need |
 
+The cards below compare the four multi-region strategies by recovery targets and cost; the table above has the mechanisms.
+
+```compare
+title: Choose a multi-region strategy
+caption: Recovery time shrinks as standing cost grows, so match the strategy to the service tier.
+option: Backup and restore | RPO of hours and RTO of hours to a day. | Lowest cost, storage only; fits Tier 3 internal tools | Slow recovery
+option: Pilot light | RPO of minutes and RTO of tens of minutes to hours. | Low cost with data replicated; fits Tier 2 where hours of downtime are tolerable | Compute must scale up on failover
+option: Warm standby | RPO of seconds to minutes and RTO of minutes. | Scaled-down full stack already running; fits Tier 1 | Medium standing cost
+option: Active-active | Near-zero RPO and RTO of seconds to minutes. | Full capacity in 2 or more regions; fits Tier 0 with a justified need | Highest cost; needs a conflict policy and doubles the operational surface
+```
+
+The warm standby diagram below shows one of these strategies in detail.
+
 ```diagram
 title: Warm standby
 band: Route 53 / Global Accelerator (health-based routing)

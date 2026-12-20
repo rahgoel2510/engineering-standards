@@ -105,6 +105,18 @@ flowchart TB
 ```
 
 
+The cards below compare the ways to keep a business transaction consistent across services.
+
+```compare
+title: Choose how to coordinate a multi-service transaction
+caption: Prefer a saga across services and keep two-phase commit inside one database engine.
+option: Orchestrated saga | A central workflow, such as Step Functions or Temporal, calls steps and compensations. | Many steps, branching, timeouts, and a need for audit and visibility | Trivial flows
+option: Choreographed saga | Services react to events and emit new events. | 2 to 4 steps and loose coupling | Complex flows, because the whole is hard to see
+option: Two-phase commit | A coordinator asks all participants to prepare, then commits if all agree. | Atomicity inside a single database engine or cluster that implements it natively | Across services; it blocks if the coordinator fails, holds locks and cuts availability
+```
+
+The next section explains why two-phase commit is rarely the right answer.
+
 ### Two-phase commit and why we avoid it
 
 2PC: a coordinator asks all participants to prepare, then commits if all agree. It gives atomicity but blocks if the coordinator fails after prepare, holds locks across network round trips (latency and contention), reduces availability to the product of participants', and is unsupported by most managed and NoSQL stores. Use it only inside a single database engine or cluster that implements it natively (for example DynamoDB transactions within one region, Aurora distributed within the cluster). Across services, use sagas.

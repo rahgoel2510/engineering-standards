@@ -51,6 +51,29 @@ The risks are real too. A Bar Raiser group can become a clique, a bottleneck or 
 | A way to see patterns across teams and feed standards changes | A ranking of people or teams |
 | Accountable to the ARC and leadership | A permanent title or an extra rung on the career ladder |
 
+The flow below shows the four duties of the Bar Raiser program as one repeating cycle of work.
+
+```flow
+title: What a Bar Raiser does for the program
+caption: The same independent, written bar is applied in four places. Click a duty for details.
+stage: Final-round interviews
+  icon: people
+  purpose: Take the final interview round for engineering hires and record a written vote on whether the candidate raises the bar.
+  artifact: Written vote with evidence
+  link: 06-architecture-governance/bar-raiser-interview-loop.md
+stage: Practice audits
+  icon: check
+  purpose: Review a team's practice against the handbook in a light and supportive way, on a quarterly rhythm.
+  artifact: Findings report
+  link: 06-architecture-governance/bar-raiser-practice-audits.md
+stage: Team-performance coaching
+  icon: chart
+  purpose: Read team metrics to coach teams and systems, never individuals, and never to rank people in public.
+stage: Subject-matter experts and role models
+  icon: learn
+  purpose: Be a known contact for an area of depth, write and review good examples, and mentor engineers outside their own team.
+```
+
 ### The four duties
 
 1. **Final-round interviews.** A Bar Raiser takes the final interview round for engineering hires and records a written vote on whether the candidate raises the bar. The vote is documented with evidence. Details are in [Bar Raiser Interview Loop](bar-raiser-interview-loop.md).

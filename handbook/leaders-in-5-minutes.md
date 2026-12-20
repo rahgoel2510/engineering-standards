@@ -30,30 +30,19 @@ Both land on a delivery flow that already runs by quarter. This handbook makes t
 
 Mechanics are **to confirm**. The wording below is as stated by the organisation.
 
-**What engineering does in CY26 Q4**
+The timeline below shows the three quarters that overlap for engineering in CY26 Q4, as stated by the organisation, where PI means program increment.
 
-```mermaid
-flowchart TB
-  subgraph R2[" "]
-    direction LR
-    N1["<i>Prove</i><br/><b>Validate CY26 Q3 work</b><br/>built by engineering, made ready for launch"]
-    N2["<i>Build</i><br/><b>Build CY27 Q1 work</b><br/>the engineering work for the next quarter"]
-    N3["<i>Plan</i><br/><b>PI planning</b><br/>agree scope for the quarter after"]
-    N1 --> N2 --> N3
-  end
-  style R2 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  subgraph R3[" "]
-    direction LR
-    N4["<b>Safe agile: build in one quarter, prove in the next. Details to confirm.</b>"]
-  end
-  style R3 fill:none,stroke:none
-  style N4 fill:#172B4D,color:#fff,stroke:#172B4D
-  N1 ~~~ N4
+```timeline
+title: What engineering does in CY26 Q4
+caption: In CY26 Q4, engineering validates CY26 Q3 work, builds CY27 Q1 work and plans the quarter after. Safe agile: build in one quarter, prove in the next. Details to confirm.
+now: CY26 Q4
+quarter: CY26 Q3 | Validate | Built by engineering and made ready for launch, which is the validation done in CY26 Q4.
+quarter: CY26 Q4 | Now | Engineering validates CY26 Q3 work, builds CY27 Q1 work and takes part in PI planning.
+quarter: CY27 Q1 | Build | The engineering work for the next quarter is built now.
+marker: CY26 Q4 | PI planning | Agree scope for the quarter after.
 ```
 
+The mechanics are still to confirm with the organisation.
 
 ## The ask: decisions needed
 

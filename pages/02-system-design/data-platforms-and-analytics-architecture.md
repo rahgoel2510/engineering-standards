@@ -74,12 +74,35 @@ Selection of the operational store is covered in [Data Storage and Modeling](dat
 
 Cloud mapping (verify current naming): AWS S3 plus Glue Data Catalog, Athena, Redshift, Lake Formation, EMR; Azure Data Lake Storage Gen2, Synapse, Microsoft Fabric, Purview, Databricks. Both clouds support open table formats; check current engine support before committing.
 
-```diagram
+The flow below follows data from the operational services through the platform layers to the people who query it.
+
+```flow
 title: Reference data platform flow
-caption: Services publish, the platform stores raw, transforms, and serves
-stages: Operational services ~ own OLTP stores | Change capture and events ~ CDC, versioned contracts | Raw zone ~ immutable object storage | Curated layers ~ cleaned then business-ready | Serving ~ warehouse, BI, ML features
-band: Catalog, lineage, access policy, quality checks and cost tags across every layer
+caption: Services publish, the platform stores raw, transforms, and serves. Click a stage for details.
+lanes: Producers | Platform | Consumers
+stage: Operational services
+  lane: Producers
+  icon: code
+  purpose: Each service owns its transactional (OLTP) stores.
+stage: Change capture and events
+  lane: Producers
+  icon: flag
+  purpose: Change data capture and versioned contracts publish data to the platform.
+stage: Raw zone
+  lane: Platform
+  icon: cloud
+  purpose: Keep an immutable copy in object storage.
+stage: Curated layers
+  lane: Platform
+  icon: build
+  purpose: Data is cleaned first, then made business-ready.
+stage: Serving
+  lane: Consumers
+  icon: chart
+  purpose: A warehouse and business intelligence (BI) tools serve the results.
 ```
+
+A catalog, lineage, access policy, quality checks and cost tags apply across every layer.
 
 Guidance:
 

@@ -61,6 +61,51 @@ A Bar Raiser:
 - Holds the author to conditions after approval and verifies them before launch.
 - Records patterns observed across reviews and feeds them into standards changes.
 
+The flow below shows what a Bar Raiser does on one R1 design review, from independent assignment by the Architecture Committee (ARC) secretary to verifying conditions before launch.
+
+```flow
+title: A Bar Raiser on one design review
+caption: The Bar Raiser owns the bar, not the design; the author owns the design. Click a stage for details.
+lanes: Author | Bar Raiser | Architecture Committee
+stage: Assigned as independent
+  lane: Architecture Committee
+  icon: people
+  purpose: The secretary assigns the lowest-load qualified Bar Raiser who is not on the team and has no dependency in either direction.
+  owner: ARC secretary
+  gate: Any possible conflict is disclosed and the Bar Raiser is reassigned if in doubt
+stage: Reads in silence and scores
+  lane: Bar Raiser
+  icon: review
+  purpose: The Bar Raiser reads the narrative with the committee, writes comments and scores the eight-dimension rubric from 1 to 5.
+  artifact: Rubric scores
+stage: Challenges and asks for evidence
+  lane: Bar Raiser
+  icon: shield
+  purpose: The Bar Raiser challenges the strongest assumptions on failure modes, operability and reversibility, and asks for evidence such as a load test or a threat model.
+  detail: A review can be declared not ready only by naming the rubric dimension and the evidence that would satisfy it.
+stage: Summarizes against the rubric
+  lane: Bar Raiser
+  icon: chart
+  purpose: At the end of the review the Bar Raiser summarizes against the rubric; an R1 design needs an average of at least 3.5 and no dimension below 3 to be approved without conditions.
+  gate: Any dimension at 2 or below needs a documented plan before approval
+stage: Decision and dissent
+  lane: Architecture Committee
+  icon: check
+  purpose: The ARC chair decides if the Bar Raiser and the owner disagree, and dissent is recorded.
+  owner: ARC chair
+stage: Verifies conditions
+  lane: Bar Raiser
+  icon: flag
+  purpose: The Bar Raiser holds the author to the approval conditions and verifies them before launch.
+  gate: Conditions are verifiable and owned
+stage: Feeds patterns back
+  lane: Bar Raiser
+  icon: learn
+  purpose: Patterns seen across reviews feed standards changes and the quarterly bar-health review.
+```
+
+A Bar Raiser may not decide the architecture, override a standard or change business priorities.
+
 ### Selection criteria
 
 | Criterion | Requirement |

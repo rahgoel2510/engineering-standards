@@ -46,6 +46,22 @@ A runbook with clear triggers and an owner would have caught the job in a rehear
 
 ## How it works
 
+The gates below are the cutover readiness checks that must be green before the switch, shown here as a run where every check has passed.
+
+```gates
+title: Cutover readiness checks
+caption: Each check must pass before traffic moves; a failure stops the cutover.
+gate: Runbook written | pass | Numbered steps, owners per step, timings, go criteria, rollback criteria and a communication plan.
+gate: Cutover owner named | pass | The owner can call rollback without further approval, and the deputy and contact route are listed.
+gate: Rehearsal done | pass | The full runbook, including rollback, was rehearsed within 30 days before cutover and the findings are fixed or accepted in writing.
+gate: Rollback triggers set | pass | Numeric triggers such as error rate, latency, reconciliation mismatch or time past plan are written in advance.
+gate: Parallel-run limit set | pass | The wave plan sets a maximum duration for running Azure and AWS together.
+gate: Go criteria green | pass | All go criteria are met and the owner says go.
+outcome: Ready. Switch in steps, watch the triggers, and roll back at once if one fires.
+```
+
+A cutover that cannot pass a gate waits; the wave exit check later requires the Azure resources to be off.
+
 ### The shape of a cutover runbook
 
 A good runbook is plain and short enough to follow under stress. Use this shape.

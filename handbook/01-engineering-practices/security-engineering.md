@@ -39,6 +39,22 @@ A developer commits an access key to a private repository "just for testing". A 
 
 ## How it works
 
+Security controls are layered so that one human mistake is not enough; the gates below show where each control sits from design to production, including identity and access management (IAM) checks, software composition analysis (SCA) and the software bill of materials (SBOM).
+
+```gates
+title: Security gates from design to production
+caption: Every layer is shown pending because this is the standard path, not a run. A critical or high finding stops the change until it is fixed within the SLA.
+gate: Threat model | pending | Reviewed before build for every new service or change to trust boundaries.
+gate: Secret scan | pending | Scans block commits that contain long-lived credentials.
+gate: IAM policy check | pending | Access Analyzer validates least privilege in CI; no wildcard action on a wildcard resource.
+gate: Dependency scan | pending | SCA runs on every build; critical and high findings are fixed within the SLA below.
+gate: Signed artifact | pending | The build produces an SBOM and a signed artifact; production accepts only signed images.
+gate: Runtime checks | pending | Encryption policy, authorization tests and central security logging verify the deployed service.
+outcome: One missed control is caught by the next layer.
+```
+
+The rest of this section covers each layer in turn.
+
 ### Threat modeling
 
 Run the model at design time with the people who understand the data flows. Four questions: what are we building, what can go wrong, what are we going to do about it, did we do a good job. Draw a data-flow diagram, mark trust boundaries, and apply STRIDE to each flow.

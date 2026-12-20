@@ -39,51 +39,64 @@ This page builds on the generic stages in [AI-SDLC](ai-sdlc.md) and ties them to
 
 ## The flow at a glance
 
-**AI-first path from EWR to operate**
+The flow below walks the delivery stages from the EWR to operating the service, showing at each one where AI drafts and which named person decides; PI means program increment.
 
-```mermaid
-flowchart TB
-  subgraph R2[" "]
-    direction LR
-    N1["<i>Program team</i><br/><b>EWR intake</b><br/>AI summarizes and checks gaps"]
-    N2["<i>SA and SE</i><br/><b>EWP</b><br/>AI drafts breakdown"]
-    N3["<i>SA and SE</i><br/><b>Design and ROM</b><br/>AI drafts options"]
-    N4["<i>Engineers</i><br/><b>Work items</b><br/>Kiro spec and tasks"]
-    N5["<i>Engineers</i><br/><b>Build</b><br/>Kiro builds, human reads"]
-    N6["<i>Reviewers</i><br/><b>Review and test</b><br/>AI pre-review"]
-    N7["<i>Validation</i><br/><b>Validate</b><br/>AI drafts test notes"]
-    N8["<i>Release owner</i><br/><b>Launch and operate</b><br/>AI summarizes alarms"]
-    N1 --> N2 --> N3 --> N4 --> N5 --> N6 --> N7 --> N8
-  end
-  style R2 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  style N4 fill:#DEEBFF,stroke:#0052CC
-  style N5 fill:#DEEBFF,stroke:#0052CC
-  style N6 fill:#DEEBFF,stroke:#0052CC
-  style N7 fill:#DEEBFF,stroke:#0052CC
-  style N8 fill:#DEEBFF,stroke:#0052CC
-  subgraph R3[" "]
-    direction LR
-    N9["<b>Gate at every step: a named person approves. Evidence: the artifact already produced, with one line on AI use.</b>"]
-  end
-  style R3 fill:none,stroke:none
-  style N9 fill:#172B4D,color:#fff,stroke:#172B4D
-  N1 ~~~ N9
-  subgraph R4[" "]
-    direction LR
-    N10["<b>PI planning sets the quarter</b>"]
-    N11["<b>Work for next quarter built now</b>"]
-    N12["<b>Last quarter's work validated now</b>"]
-  end
-  style R4 fill:none,stroke:none
-  style N10 fill:#F4F5F7,stroke:#B3BAC5
-  style N11 fill:#F4F5F7,stroke:#B3BAC5
-  style N12 fill:#F4F5F7,stroke:#B3BAC5
-  N9 ~~~ N10
+```flow
+title: AI-first path from EWR to operate
+caption: AI drafts first at every stage and a named person approves at every gate. PI planning sets the quarter, work for next quarter is built now, and last quarter's work is validated now.
+lanes: Program team | SA and SE | Engineers | Reviewers | Validation | Release owner
+stage: EWR intake and triage
+  lane: Program team
+  icon: inbox
+  purpose: AI summarizes the EWR, finds duplicates and lists missing information.
+  owner: Intake owner
+  gate: The intake owner decides the EWR is clear enough to plan
+  link: 00-delivery-workflow/ewr-intake-and-triage.md
+stage: EWP
+  lane: SA and SE
+  icon: plan
+  purpose: AI drafts the breakdown into slices, lists dependencies and suggests risks.
+  owner: SA or SE
+  gate: The SA or SE owns the plan and signs it
+  link: 00-delivery-workflow/ewp-engineering-work-plan.md
+stage: Design and ROM
+  lane: SA and SE
+  icon: design
+  purpose: AI drafts options, failure modes and data flow; a person owns the ROM estimate with its basis and confidence.
+  owner: SA or SE
+  gate: Design review; one-way doors go to the Architecture Committee
+  link: 00-delivery-workflow/design-documents-and-rom-estimates.md
+stage: Capability and work items
+  lane: Engineers
+  icon: tasks
+  purpose: Kiro turns approved requirements and design into tasks, and work items link to those tasks.
+  gate: Spec approval before tasks run
+  link: 07-ai-engineering/kiro-spec-driven-development.md
+stage: Build
+  lane: Engineers
+  icon: build
+  purpose: AI generates code, tests and docs from tasks, and hooks check tests and docs on save.
+  gate: The author reads every line before the pull request; no self-approval
+  link: 00-delivery-workflow/build-and-quality-gates.md
+stage: Review
+  lane: Reviewers
+  icon: review
+  purpose: AI does an advisory pre-review for style, obvious bugs and missing tests.
+  gate: A human reviewer approves; risky areas get a second reviewer
+stage: Validate
+  lane: Validation
+  icon: test
+  purpose: AI drafts validation test cases from the requirements and compares behaviour with the spec; work built last quarter is validated this quarter.
+  owner: Validation lead
+  gate: The validation lead signs readiness
+  link: 00-delivery-workflow/validation-and-launch-readiness.md
+stage: Launch and operate
+  lane: Release owner
+  icon: launch
+  purpose: AI summarizes alarms, correlates logs and drafts runbook updates and incident timelines.
+  owner: Release owner and on-call
+  gate: The release owner approves production; the on-call person decides and acts
 ```
-
 
 ## Stage by stage
 

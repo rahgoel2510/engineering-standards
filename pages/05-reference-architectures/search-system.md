@@ -93,6 +93,40 @@ stages: Client | CloudFront ~ optional, anonymous cacheable queries | API | Sear
 stages: 1. Parse + normalise query ~ spell/synonym expansion | 2. Rate limit ~ security filter from caller identity | 3. Result cache lookup ~ Redis, 30-60 s | 4. OpenSearch query ~ scatter-gather, 2-phase: query then fetch | 5. Rerank (optional) ~ top 100 only; build facets and snippets
 ```
 
+The flow below follows a change into the index and a query out of it; the diagram above keeps the full component detail.
+
+```flow
+title: Index a change, answer a query
+caption: Indexing runs asynchronously from the source of truth, and queries pass a cache and a security filter. Click a stage for details.
+lanes: Indexing | Query
+stage: Capture the change
+  lane: Indexing
+  icon: code
+  purpose: A change stream from DynamoDB Streams, change data capture or an outbox feeds Kinesis or SQS.
+stage: Index in batches
+  lane: Indexing
+  icon: build
+  purpose: Indexer workers transform and enrich documents and write batches of 500 to 1,000 through the OpenSearch bulk API, sending failures to a dead-letter queue for replay.
+stage: Parse the query
+  lane: Query
+  icon: inbox
+  purpose: The search service normalises the query and expands spelling and synonyms.
+stage: Limit and filter
+  lane: Query
+  icon: shield
+  purpose: Apply the rate limit and a security filter from the caller identity.
+stage: Check the result cache
+  lane: Query
+  icon: check
+  purpose: Look in Redis, where results live for 30 to 60 seconds.
+stage: Query OpenSearch
+  lane: Query
+  icon: run
+  purpose: Scatter-gather the query, then fetch, and optionally rerank the top 100 and build facets and snippets.
+```
+
+A rebuild writes a new versioned index from an S3 snapshot and flips the alias after verification.
+
 ## Deep dives
 
 ### 1. Inverted index and query execution

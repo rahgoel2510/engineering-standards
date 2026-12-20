@@ -43,11 +43,56 @@ Conversely, a standard written three years ago for a technology no longer used s
 
 ### Lifecycle states
 
-```diagram
-stages: Proposed | Draft | Approved | Active
-stages: Under review | Deprecated | Retired
-band: Revise - Approved or Under review can return to Draft
+The flow below follows a standard from a one-page proposal to retirement, including the review loop that can send an approved standard back to draft.
+
+```flow
+title: The life of a standard
+caption: A standard moves forward only when its entry requirement is met; data can send it back for review. Click a state for details.
+lanes: Proposer and owner | Architecture Committee
+stage: Proposed
+  lane: Proposer and owner
+  icon: doc
+  purpose: Any engineer files a one-page proposal with the problem, evidence, proposed rule, verification and cost of compliance.
+  owner: Any engineer
+  artifact: One-page proposal
+  gate: ARC secretary accepts it for triage
+stage: Draft
+  lane: Proposer and owner
+  icon: plan
+  purpose: An owner writes the draft statement with its level and verification, and a consultation plan.
+  owner: Assigned owner
+  gate: ARC chair approves moving on
+stage: Approved
+  lane: Architecture Committee
+  icon: check
+  purpose: Review is complete and a migration or adoption plan exists; the effective date for a Must is at least 30 days out.
+  owner: ARC for Must, domain owner for Should, ARC chair for May
+  gate: Effective date reached
+stage: Active
+  lane: Architecture Committee
+  icon: shield
+  purpose: The standard is in force, its verification mechanism is live and adoption is tracked.
+  artifact: Adoption data
+stage: Under review
+  lane: Architecture Committee
+  icon: review
+  purpose: Data such as exceptions, an incident or a technology change triggers a review ticket with a named reviewer.
+  owner: ARC secretary
+  detail: An approved or under-review standard can return to Draft to be revised.
+stage: Deprecated
+  lane: Architecture Committee
+  icon: flag
+  purpose: The standard is superseded or no longer needed, but is still honored for existing systems until the sunset date.
+  owner: ARC
+  gate: Replacement identified and sunset date set
+stage: Retired
+  lane: Architecture Committee
+  icon: check
+  purpose: The standard is removed from the catalog, verification is removed and the ID is never reused.
+  owner: ARC secretary
 ```
+
+Quarterly, the ARC reviews adoption, exceptions and incidents to decide which standards enter review.
 
 | State | Meaning | Required to enter | Who approves |
 |-------|---------|-------------------|--------------|

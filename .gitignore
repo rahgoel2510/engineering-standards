@@ -9,3 +9,6 @@ _site/
 site-cubic/
 tools/themes/assets/
 knowledge-base/
+
+# Private office setup notes: never commit
+OFFICE-SETUP.private.md

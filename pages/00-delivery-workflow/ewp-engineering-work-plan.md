@@ -68,18 +68,52 @@ Both are accountable for the quality of the EWP. Neither writes it alone. A seco
 
 ## Decomposition steps
 
-```diagram
+An EWP is built in six steps by the solution architect (SA) and the systems engineer (SE), ending in a plan review. Click a stage for its details.
+
+```flow
 title: From EWR to EWP
-stages: Read ~ understand the EWR and its outcome | Split ~ break into parts a team can build | Design ~ write the design document | Estimate ~ produce a ROM range | Map ~ place parts under capabilities | Review ~ plan review
-band: If a step uncovers a big unknown, stop and plan a spike
+caption: Six steps turn an accepted EWR into a reviewed plan; if a step uncovers a big unknown, stop and plan a spike.
+stage: Read the EWR
+  icon: inbox
+  purpose: Restate the outcome in your own words.
+  owner: SA and SE
+  artifact: One-sentence outcome
+  gate: If you cannot restate it, return to intake
+  link: 00-delivery-workflow/ewr-intake-and-triage.md
+stage: Split into parts
+  icon: tasks
+  purpose: Break the work into parts that one team can build in a quarter or less.
+  owner: SA and SE
+  artifact: Decomposition section of the EWP
+  detail: Prefer parts that deliver value alone.
+stage: Write the design
+  icon: design
+  purpose: Write the design document and link it from the EWP.
+  owner: SA writes; SE contributes
+  artifact: Design document
+  link: 00-delivery-workflow/design-documents-and-rom-estimates.md
+stage: Estimate
+  icon: estimate
+  purpose: Give a range with assumptions and a confidence level.
+  owner: SE and SA
+  artifact: ROM estimate
+  link: 00-delivery-workflow/design-documents-and-rom-estimates.md
+stage: Map to capabilities
+  icon: cloud
+  purpose: Decide which capability each part lands under.
+  owner: SA and SE
+  artifact: Capability mapping
+  link: 00-delivery-workflow/capabilities-and-work-items.md
+stage: Plan review
+  icon: review
+  purpose: Hold a short review with the engineering manager, the TPM, another SA and the SRE.
+  owner: SA is plan owner; SE is co-owner
+  artifact: Plan review record with an outcome of Approve, Approve with actions, or Rework
+  gate: Recorded before the EWP is marked ready for build
+  detail: If any piece is a one-way door, it goes on to the design review. Final sign-off is TBD: confirm with the Program team.
 ```
 
-1. **Read the EWR.** Restate the outcome in your own words. If you cannot, return to intake.
-2. **Split into parts.** Each part should be something one team can build in a quarter or less. Prefer parts that deliver value alone.
-3. **Write the design.** Follow [Design Documents and ROM Estimates](design-documents-and-rom-estimates.md).
-4. **Estimate.** Give a range with assumptions and a confidence level.
-5. **Map to capabilities.** Decide where the work lives. See [Capabilities and Work Items](capabilities-and-work-items.md).
-6. **Review.** Hold the plan review.
+Each step ends in something written down, and the EWP links to the design and the estimate instead of copying them.
 
 ## Dependencies
 

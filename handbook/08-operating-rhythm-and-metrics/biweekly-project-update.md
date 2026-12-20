@@ -109,10 +109,44 @@ Event delay p95: 6.1 s in dual-write (target under 5 s); duplicate rate 0.01 per
 
 ### How to publish
 
-1. Draft in the project's page using the template; keep one page per project and add a dated section per update.
-2. Review the forecast with the tech lead and the product partner before sending; no surprises in the first read.
-3. Publish by 3 pm Friday of the update week; notify the stakeholder list and the sponsor.
-4. Review comments within two business days; record any decisions in the Decisions section.
+The flow below shows one two-week publishing cycle, from the draft to the decisions recorded after stakeholders comment.
+
+```flow
+title: One bi-weekly update cycle
+caption: The forecast is reviewed before anyone else reads it, so the first read holds no surprises. Click a stage for details.
+lanes: Project owner | Tech lead and product partner | Stakeholders and sponsor
+stage: Draft the update
+  lane: Project owner
+  icon: doc
+  purpose: Use the template on the project's page, with one page per project and a dated section per update.
+  owner: Project owner
+  artifact: Dated update section
+stage: Review the forecast
+  lane: Tech lead and product partner
+  icon: review
+  purpose: Check the forecast, range and confidence before sending, so there are no surprises in the first read.
+  owner: Tech lead and product partner
+  gate: Forecast agreed before publishing
+stage: Publish
+  lane: Project owner
+  icon: launch
+  purpose: Publish by 3 pm Friday of the update week and notify the stakeholder list and the sponsor.
+  owner: Project owner
+  artifact: Published update
+stage: Comment
+  lane: Stakeholders and sponsor
+  icon: people
+  purpose: Stakeholders review and comment within two business days; the sponsor acknowledges an Amber or Red status.
+  owner: Stakeholders and sponsor
+stage: Record decisions
+  lane: Project owner
+  icon: check
+  purpose: Record any decisions in the Decisions section of the update.
+  owner: Project owner
+  artifact: Decisions section
+```
+
+Keep the cycle the same every fortnight so stakeholders know where to find the current truth.
 
 ## Trade-offs and decisions
 

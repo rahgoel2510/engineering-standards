@@ -3,7 +3,7 @@
 
 > **Status:** draft · **Owner:** TBD · **Labels:** ai, agents, sdlc, operating-model
 
-This page explains how to set up an agentic AI workflow for engineering work: who the agents are, how much freedom each gets, what limits surround them, how work is handed from one session to the next, and how a human stays accountable. The limits themselves are in [Agent and Tool Guardrails](agent-and-tool-guardrails.md). This page adds the operating model on top. It draws on Anthropic's published engineering articles, listed under Sources. These are examples of another vendor's guidance, optional reading: the tools we use today are Kiro and GitHub Copilot, and no Claude tooling is approved here. The article URLs were checked once (two of them resolved); re-check before relying on them. Their advice was written for their own tools and may change, so treat it as input to our decisions, not as our rules.
+This page explains how to set up an agentic AI workflow for engineering work: who the agents are, how much freedom each gets, what limits surround them, how work is handed from one session to the next, and how a human stays accountable. The limits themselves are in [Agent and Tool Guardrails](agent-and-tool-guardrails.md). This page adds the operating model on top. It draws on Anthropic's published engineering articles, listed under Sources. These are examples of another vendor's guidance, optional reading: the tools we use today are Kiro and GitHub Copilot,. The article URLs were checked once (two of them resolved); re-check before relying on them. Their advice was written for their own tools and may change, so treat it as input to our decisions, not as our rules.
 
 > **Tenet:** Start with the simplest setup that works, give each agent the least freedom it needs, write down every handoff, and keep a named human accountable for what ships.
 
@@ -91,11 +91,15 @@ flowchart TB
 
 This page owns the autonomy scale, A1 to A3: how much an agent may do on its own. It is separate from the approval paths P0 to P3 (what a single tool call needs; owned by [Agent and Tool Guardrails](agent-and-tool-guardrails.md)) and from maturity stages M1 to M3 (how far a team has adopted AI; owned by [AI-SDLC](ai-sdlc.md)).
 
-| Level | What the agent does | Use when | Human role |
-|-------|---------------------|----------|-----------|
-| A1. Suggest | Proposes text or a diff; changes nothing | New team, new task type, high stakes | Applies the change |
-| A2. Act with approval | Makes changes but each risky step waits for a person | Most day-to-day work | Approves the exact parameters |
-| A3. Act within sandbox | Runs on its own inside an isolated environment with caps | Reversible work with strong tests | Reviews the result before it leaves the sandbox |
+The cards below compare the three autonomy levels by what the agent does, when to use it and what the human still does; the strengths line lists when to use a level and the limits line lists the human role.
+
+```compare
+title: Choose the autonomy level
+caption: Each level fits a different kind of work; moving up needs a recorded decision with evidence from the level below.
+option: A1. Suggest | Proposes text or a diff and changes nothing. | Use when: new team; new task type; high stakes | Human role: applies the change
+option: A2. Act with approval | Makes changes, but each risky step waits for a person. | Use when: most day-to-day work | Human role: approves the exact parameters
+option: A3. Act within sandbox | Runs on its own inside an isolated environment with caps. | Use when: reversible work with strong tests | Human role: reviews the result before it leaves the sandbox
+```
 
 Moving up a level is a decision recorded with evidence from the lower level. Production writes, money and access changes stay at approval paths P2 and P3 per [Agent and Tool Guardrails](agent-and-tool-guardrails.md). Anthropic's account of building a compiler with parallel agents ran agents in a container and leaned on a strong test suite to keep them on track. That is A3 with tests as the safety net, and it only works where tests are trustworthy.
 
@@ -188,9 +192,8 @@ Read these for the reasoning behind the model. Check each for changes before rel
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents): fixed workflows versus agents; start simple.
 - [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents): setup step, one feature per session, clean state, handoff artifacts.
 - [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps): planner, builder and evaluator roles; written grading criteria.
-- [Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler): parallel agents in containers, tests as the guide.
+- [Building a C compiler with a team of parallel agents](https://www.anthropic.com/research/building-c-compiler): parallel agents in containers, tests as the guide.
 - [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents): keep context small and useful.
-- [Claude Code best practices](https://code.claude.com/docs/en/best-practices): explore, plan, then code; use a reviewer that has not seen the build.
 
 ## Related pages
 

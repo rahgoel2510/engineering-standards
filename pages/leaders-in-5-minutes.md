@@ -32,12 +32,19 @@ Both land on a delivery flow that already runs by quarter. This handbook makes t
 
 Mechanics are **to confirm**. The wording below is as stated by the organisation.
 
-```diagram
+The timeline below shows the three quarters that overlap for engineering in CY26 Q4, as stated by the organisation, where PI means program increment.
+
+```timeline
 title: What engineering does in CY26 Q4
-caption: Prove | Build | Plan
-stages: Validate CY26 Q3 work ~ built by engineering, made ready for launch | Build CY27 Q1 work ~ the engineering work for the next quarter | PI planning ~ agree scope for the quarter after
-band: Safe agile: build in one quarter, prove in the next. Details to confirm.
+caption: In CY26 Q4, engineering validates CY26 Q3 work, builds CY27 Q1 work and plans the quarter after. Safe agile: build in one quarter, prove in the next. Details to confirm.
+now: CY26 Q4
+quarter: CY26 Q3 | Validate | Built by engineering and made ready for launch, which is the validation done in CY26 Q4.
+quarter: CY26 Q4 | Now | Engineering validates CY26 Q3 work, builds CY27 Q1 work and takes part in PI planning.
+quarter: CY27 Q1 | Build | The engineering work for the next quarter is built now.
+marker: CY26 Q4 | PI planning | Agree scope for the quarter after.
 ```
+
+The mechanics are still to confirm with the organisation.
 
 ## The ask: decisions needed
 

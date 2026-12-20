@@ -65,11 +65,37 @@ review-trigger: write throttling above 1 percent for 7 days
 
 ### Lifecycle
 
-```diagram
-stages: Proposed | Accepted | Deprecated
-band: Accepted can become Superseded (by new ADR)
-cols: Proposed can become Rejected | Proposed can become Withdrawn
+The flow below shows how an ADR moves from a proposal to its end state, where only the status of an accepted ADR ever changes.
+
+```flow
+title: The life of an ADR
+caption: An accepted ADR is never rewritten; a change of direction becomes a new ADR that supersedes it.
+stage: Proposed
+  icon: doc
+  purpose: The author drafts the ADR with the next four-digit number and it is open for comment, with a target decision within 30 days.
+  owner: Author
+  artifact: ADR-NNNN file in the adr folder
+  gate: Decided by the named decider, or by the ARC for R1
+stage: Accepted
+  icon: check
+  purpose: The decision is in effect and the body of the ADR is immutable except for status, links and typo fixes.
+  owner: Decider named in the ADR
+  artifact: Accepted ADR in the index
+  detail: Proposed can instead end as Rejected (kept, to prevent re-litigating) or Withdrawn (reason recorded by the author).
+stage: Deprecated
+  icon: flag
+  purpose: The decision is no longer recommended and nothing replaces it; existing uses are tolerated per the migration plan.
+  owner: Decider or ARC
+  artifact: Updated status
+stage: Superseded
+  icon: review
+  purpose: A newer ADR replaces this one; both link to each other and the old ADR stays readable.
+  owner: ARC secretary
+  artifact: Two-way links between old and new ADR
+  gate: Every Deprecated or Superseded ADR links to its replacement or states why none exists
 ```
+
+Rejected and Withdrawn ADRs keep their numbers, because numbers are never reused.
 
 | Status | Meaning | Who sets it | Notes |
 |--------|---------|-------------|-------|

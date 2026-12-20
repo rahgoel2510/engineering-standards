@@ -109,23 +109,19 @@ A credible ORR includes two executed experiments. The load test drives the servi
 
 ### Staged launch
 
-```mermaid
-flowchart TB
-  subgraph R1[" "]
-    direction LR
-    N1["<i>Gate: no Sev2, SLO met</i><br/><b>Stage 0 internal users</b><br/>1-3 days"]
-    N2["<i>Gate: SLO met, error budget >50 percent</i><br/><b>Stage 1 1-5 percent customers</b><br/>3-7 days"]
-    N3["<i>Gate: capacity headroom >30 percent</i><br/><b>Stage 2 25 percent</b><br/>3-7 days"]
-    N4["<i>Gate: ORR closed, runbooks exercised</i><br/><b>Stage 3 GA</b><br/>ongoing"]
-    N1 --> N2 --> N3 --> N4
-  end
-  style R1 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  style N4 fill:#DEEBFF,stroke:#0052CC
+A staged launch moves from internal users to general availability (GA), and each stage must meet its gate before the next one starts.
+
+```gates
+title: Staged launch gates
+caption: Each stage lists the gate it must meet before the next stage; all are shown pending because this is the standard path, not a run.
+gate: Stage 0, internal users | pending | 1 to 3 days. Gate: no Sev2 and the SLO is met.
+gate: Stage 1, 1 to 5 percent of customers | pending | 3 to 7 days. Gate: the SLO is met and more than 50 percent of the error budget remains.
+gate: Stage 2, 25 percent of customers | pending | 3 to 7 days. Gate: capacity headroom above 30 percent.
+gate: Stage 3, general availability | pending | Ongoing. Gate: the ORR is closed and runbooks are exercised.
+outcome: Any Red item blocks launch unless the owning director approves an exception.
 ```
 
+Between stages the team checks the gate with SLO data, not with a calendar date.
 
 ## Trade-offs and decisions
 

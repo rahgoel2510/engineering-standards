@@ -59,6 +59,23 @@ Governance obligations (proposal, tiering, go and rollback criteria, decommissio
 | Rewrite from scratch | Build anew | Highest | Clean slate | Most migrations that fail are rewrites; lost behavior, moving target | Almost never; prefer strangler |
 | Retain | Leave it | Zero | No risk | Debt compounds | Low value, low risk, planned end-of-life |
 
+The cards below show the eight strategies with their fit and risk; the table above has effort and benefit.
+
+```compare
+title: Choose a migration strategy
+caption: Pick the smallest change that meets the driver, and treat a rewrite as the last resort.
+option: Retire | Switch it off. | Usage data shows little or no use; saves all running cost | Hidden consumers
+option: Rehost | Move as-is to new infrastructure. | A hard deadline with no time to change | Carries old problems and often costs more
+option: Replatform | Small changes to use managed services. | Good code with expensive operations; less operating burden | Version and compatibility surprises
+option: Repurchase | Replace with a commercial product. | Non-differentiating domains; offloads a commodity capability | Fit gaps, vendor dependence and data migration
+option: Refactor | Improve internals and keep external behavior. | Code is the problem and the architecture is acceptable | Needs strong tests
+option: Re-architect | Change the structure of the system. | The business needs a new capability that the old shape blocks | Highest cost and risk
+option: Rewrite from scratch | Build anew. | A clean slate, almost never; prefer the strangler fig | Most migrations that fail are rewrites
+option: Retain | Leave it alone. | Low value, low risk or a planned end-of-life | Debt compounds
+```
+
+The decision method below says how to choose between them.
+
 Decision method:
 
 1. **Start with the driver.** End of support date, cost, reliability, speed of change, compliance, acquisition. Different drivers imply different strategies.
@@ -108,15 +125,42 @@ flowchart TB
 ```
 
 
-Steps:
+The flow below walks one slice through the strangler fig, then loops back for the next slice.
 
-1. **Install the facade.** A gateway, reverse proxy or application-level router in front of the legacy system. Initially it forwards everything. Verify it adds no more than a few milliseconds and is itself highly available.
-2. **Pick a first slice.** Choose a capability that is small, self-contained, valuable and low risk (read-only endpoints are a good start). Avoid starting with the hardest piece.
-3. **Build it behind the seam.** Implement in the new system; keep data synchronization explicit (see below).
-4. **Shadow, then canary.** Mirror traffic to the new slice and compare; then route 1 percent, 10 percent, 50 percent, 100 percent, or by tenant, with automated rollback on error-rate or parity thresholds.
-5. **Retire the old slice.** Remove the legacy code path and data after a defined soak period. Do not leave dead code.
-6. **Repeat.** Re-plan after every slice with real velocity data.
-7. **Remove the facade or keep it deliberately.** A routing layer can become the permanent gateway; or it can be removed. Decide in the plan.
+```flow
+title: One strangler fig slice
+caption: Each slice follows the same path, and the loop repeats until the legacy system is gone. Click a stage for details.
+lanes: Routing facade | New system | Legacy system
+stage: Install the facade
+  lane: Routing facade
+  icon: cloud
+  purpose: Put a gateway, reverse proxy or application-level router in front of the legacy system; at first it forwards everything.
+  detail: Verify it adds no more than a few milliseconds and is itself highly available.
+stage: Pick a first slice
+  lane: New system
+  icon: plan
+  purpose: Choose a capability that is small, self-contained, valuable and low risk; read-only endpoints are a good start.
+  detail: Avoid starting with the hardest piece.
+stage: Build it behind the seam
+  lane: New system
+  icon: build
+  purpose: Implement the slice in the new system and keep data synchronization explicit.
+stage: Shadow, then canary
+  lane: Routing facade
+  icon: test
+  purpose: Mirror traffic to the new slice and compare, then route 1, 10, 50 and 100 percent, or by tenant.
+  gate: Automated rollback on error-rate or parity thresholds
+stage: Retire the old slice
+  lane: Legacy system
+  icon: flag
+  purpose: Remove the legacy code path and data after a defined soak period, and leave no dead code.
+stage: Repeat and re-plan
+  lane: New system
+  icon: learn
+  purpose: Re-plan after every slice with real velocity data, then decide whether to keep or remove the facade.
+```
+
+The facade can become the permanent gateway or be removed; decide that in the plan.
 
 Variations: an anti-corruption layer translates between the legacy model and the new domain model so the new system is not polluted with legacy concepts (see [Service Boundaries and Domain Design](service-boundaries-and-domain-design.md)); event interception streams legacy changes into the new system (see [Event-Driven Architecture and CQRS](event-driven-and-cqrs.md)); branch by abstraction swaps implementations inside one codebase behind an interface.
 

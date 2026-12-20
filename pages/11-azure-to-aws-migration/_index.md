@@ -32,13 +32,50 @@ This programme avoids that pattern with three habits. First, every workload gets
 
 ## The journey
 
-```diagram
+The flow below is the master view of the programme: five phases, where the first two happen once and the last three repeat for each wave, with governance running across all of them.
+
+```flow
 title: The Azure to AWS journey
-caption: Five phases, repeated per wave
-stages: Assess ~ list workloads, pick a disposition, rank risk | Mobilise ~ landing zone, guardrails, identity, network, skills | Migrate in waves ~ move data and code, test, rehearse | Cut over ~ shift traffic, watch, roll back if needed | Decommission ~ switch off Azure, keep evidence, delete data on time
-band: Every wave loops from Migrate to Decommission. Governance runs across all five phases.
-cols: Strategy and waves | Landing zone first | Data and identity | Cutover and exit | Cost and reporting
+caption: Five phases, repeated per wave from Migrate to Decommission. A workload is done only when Azure is switched off for it. Click a phase for details.
+lanes: Once for the programme | Repeated for each wave
+stage: Assess
+  lane: Once for the programme
+  icon: chart
+  purpose: List workloads, pick a disposition for each and rank risk.
+  owner: Programme lead and architect
+  artifact: Migration inventory and wave plan
+  link: 11-azure-to-aws-migration/migration-strategy-and-waves.md
+stage: Mobilise
+  lane: Once for the programme
+  icon: cloud
+  purpose: Build the landing zone, guardrails, identity, network and skills before anything moves.
+  owner: Platform team
+  gate: Landing zone readiness checklist passed
+  link: 11-azure-to-aws-migration/landing-zone-and-guardrails-first.md
+stage: Migrate in waves
+  lane: Repeated for each wave
+  icon: build
+  purpose: Move data and code, test and rehearse.
+  owner: Workload team
+  gate: Wave entry criteria met and ARC review done
+  link: 11-azure-to-aws-migration/data-and-database-migration.md
+stage: Cut over
+  lane: Repeated for each wave
+  icon: launch
+  purpose: Shift traffic, watch, and roll back if the triggers fire.
+  owner: Cutover owner
+  gate: Go criteria all met
+  link: 11-azure-to-aws-migration/cutover-rollback-and-decommission.md
+stage: Decommission
+  lane: Repeated for each wave
+  icon: check
+  purpose: Switch off Azure, keep the evidence and delete data on time.
+  owner: Workload team
+  gate: Exit check: Azure is off for the workload
+  link: 11-azure-to-aws-migration/cutover-rollback-and-decommission.md
 ```
+
+Governance, cost and reporting run across all five phases, as the table below shows.
 
 Phases one and two happen once for the programme and are refreshed as you learn. Phases three to five repeat for each wave. A small wave might loop in a few weeks. The exact length is TBD per wave.
 

@@ -62,12 +62,41 @@ Non-goals:
 
 ### Shape of the tool
 
-```diagram
+The flow below shows how a document becomes a cited answer or draft and reaches a human for approval; EWP means engineering work plan.
+
+```flow
 title: Requirements and design assistant
-caption: Sources | Index | Assistant | Human
-stages: Source documents ~ EWRs, EWPs, designs, runbooks, ADRs, glossary | Ingestion ~ owner, class, date, access | Search index ~ chunks with source metadata | Assistant ~ answers and drafts, cited | Human review ~ SE or SA approves
-band: Every answer shows its sources and their dates. No source means "I do not know".
-cols: Access mirrors the source | Drafts are labelled AI draft | Feedback goes to the source owner
+caption: Every answer shows its sources and their dates; no source means I do not know. Click a stage for details.
+lanes: Sources | Assistant | Human
+stage: Source documents
+  lane: Sources
+  icon: doc
+  purpose: Past EWRs, EWPs, design documents, runbooks, ADRs and the glossary are the only material the assistant may use.
+  owner: Named source owners
+stage: Ingestion
+  lane: Sources
+  icon: check
+  purpose: A document enters only if it has an owner, a recorded data class, a last-reviewed date and no secrets or customer data.
+  gate: Access mirrors the source
+stage: Search index
+  lane: Assistant
+  icon: code
+  purpose: Chunks keep their source metadata and each document's permissions.
+stage: Cited answer or draft
+  lane: Assistant
+  icon: ai
+  purpose: The assistant answers and drafts from retrieved sources with title, link and date, and says I do not know when no source supports an answer.
+  artifact: Draft labelled AI draft, with sources and assumptions
+stage: Human review
+  lane: Human
+  icon: people
+  purpose: A named SE or SA reads, edits and approves the draft before it becomes an EWP.
+  owner: SE or SA
+  gate: Only an approved draft enters the EWP
+stage: Feedback to the source owner
+  lane: Human
+  icon: learn
+  purpose: A wrong or out of date flag goes to the source owner, who fixes the source; the failed question is added to the evaluation set.
 ```
 
 ### Architecture options

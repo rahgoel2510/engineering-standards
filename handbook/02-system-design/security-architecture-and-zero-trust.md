@@ -57,34 +57,35 @@ Zero trust is not a product. It is a set of design properties:
 | Assume breach | Segment, encrypt internal traffic, log everything, limit lateral movement, rehearse containment |
 | No implicit network trust | Same controls for internal and external callers; a VPN or private subnet is a layer, not an identity |
 
-**Identity-first request flow**
+The flow below follows one request through an identity-first design, where each hop checks identity and policy and none trusts the network.
 
-```mermaid
-flowchart TB
-  subgraph R2[" "]
-    direction LR
-    N1["<i>Each hop verifies identity and policy; none trusts the network</i><br/><b>User or device</b><br/>strong authentication"]
-    N2["<b>Edge and gateway</b><br/>token check, coarse policy"]
-    N3["<b>Service A</b><br/>workload identity, fine-grained authZ"]
-    N4["<b>Service B</b><br/>mTLS, own authZ"]
-    N5["<b>Data store</b><br/>role scoped to service"]
-    N1 --> N2 --> N3 --> N4 --> N5
-  end
-  style R2 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  style N4 fill:#DEEBFF,stroke:#0052CC
-  style N5 fill:#DEEBFF,stroke:#0052CC
-  subgraph R3[" "]
-    direction LR
-    N6["<b>Central identity provider, policy engine, audit log and secret store</b>"]
-  end
-  style R3 fill:none,stroke:none
-  style N6 fill:#172B4D,color:#fff,stroke:#172B4D
-  N1 ~~~ N6
+```flow
+title: Identity-first request flow
+caption: Each hop verifies identity and policy; none trusts the network. Click a stage for details.
+lanes: Caller | Edge | Services and data
+stage: User or device
+  lane: Caller
+  icon: people
+  purpose: The caller authenticates strongly.
+stage: Edge and gateway
+  lane: Edge
+  icon: shield
+  purpose: Check the token and apply coarse policy.
+stage: Service A
+  lane: Services and data
+  icon: code
+  purpose: Use a workload identity and apply fine-grained authorization.
+stage: Service B
+  lane: Services and data
+  icon: check
+  purpose: Connect with mutual TLS and apply its own authorization.
+stage: Data store
+  lane: Services and data
+  icon: doc
+  purpose: Use a role scoped to the calling service.
 ```
 
+A central identity provider, policy engine, audit log and secret store support every hop.
 
 Practical building blocks:
 

@@ -112,14 +112,75 @@ Slice and build the work. Write tests. Review each other's code. Keep evidence. 
 
 ## Working across roles
 
-Use short, clear handoffs.
+The solution architect (SA), the systems engineer (SE), the engineering manager, the site reliability engineer (SRE) and the Program team each hold the accountable seat at different stages, and the flow below shows who holds it where.
 
-- **Intake to EWP.** The SA receives a ready EWR with the door flag.
-- **EWP to build.** The EM receives a reviewed EWP with named dependencies.
-- **Build to validation.** The SRE receives linked evidence.
-- **Validation to launch.** The decider receives the launch checklist.
+```flow
+title: Who is accountable at each stage
+caption: Each stage sits in the lane of its accountable role; the go-live lane is TBD because no role is assigned yet.
+lanes: Program team | SA | SE | Engineering manager | SRE | Go-live decider (TBD)
+stage: PI planning
+  lane: Engineering manager
+  icon: flag
+  purpose: Agree scope, capacity and risks for the quarter.
+  owner: Engineering manager is accountable; SA, SE and TPM do the work
+  artifact: PI plan
+  link: 00-delivery-workflow/quarterly-cadence-and-pi-planning.md
+stage: EWR intake
+  lane: Program team
+  icon: inbox
+  purpose: Send a clear EWR and answer questions about it.
+  owner: Program team is accountable; SA and TPM do the work
+  artifact: Triaged EWR
+  gate: The SA receives a ready EWR with the door flag
+  link: 00-delivery-workflow/ewr-intake-and-triage.md
+stage: EWP and design
+  lane: SA
+  icon: plan
+  purpose: Decompose the requirement, shape the design and name the door type.
+  owner: SA is accountable; SE does the work
+  artifact: EWP and design document
+  gate: The engineering manager receives a reviewed EWP with named dependencies
+  link: 00-delivery-workflow/ewp-engineering-work-plan.md
+stage: ROM estimate
+  lane: SE
+  icon: estimate
+  purpose: Produce the estimate with the SA and update it when a trigger fires.
+  owner: SE is accountable; SA does the work
+  artifact: ROM estimate
+  link: 00-delivery-workflow/design-documents-and-rom-estimates.md
+stage: Capability work items and build gates
+  lane: Engineering manager
+  icon: build
+  purpose: Own team capacity and the commitment while engineers slice, build and test.
+  owner: Engineering manager is accountable; engineers do the work
+  artifact: Work items and linked evidence
+  link: 00-delivery-workflow/build-and-quality-gates.md
+stage: Validation
+  lane: SRE
+  icon: test
+  purpose: Review operational readiness and own the readiness review.
+  owner: SRE is accountable; engineering manager, TPM and engineers do the work
+  artifact: Linked evidence and readiness review
+  gate: The SRE receives linked evidence from build
+  link: 00-delivery-workflow/validation-and-launch-readiness.md
+stage: Launch decision
+  lane: Go-live decider (TBD)
+  icon: launch
+  purpose: Decide on evidence whether to go live.
+  owner: TBD: confirm with the Program team and engineering leads
+  artifact: Decision record on the launch checklist
+  gate: The decider receives the launch checklist
+  link: 00-delivery-workflow/validation-and-launch-readiness.md
+stage: Post-launch review
+  lane: Engineering manager
+  icon: learn
+  purpose: Learn from the launch and write actions with owners and dates.
+  owner: Engineering manager is accountable; TPM, SRE and engineers do the work
+  artifact: Review record
+  link: 00-delivery-workflow/workflow-metrics.md
+```
 
-Each handoff is a record, not a conversation. Put the link in the tracker.
+Each handoff is a record, not a conversation, so put the link in the tracker.
 
 ## Worked example
 

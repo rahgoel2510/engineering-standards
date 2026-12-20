@@ -69,6 +69,20 @@ Layering: put the cheapest, farthest-from-origin cache first. A two-level scheme
 | Write-behind (write-back) | Write to cache, flush to DB asynchronously | High write rate coalescing (counters, telemetry), tolerates loss of last seconds | Money, orders, anything that cannot be lost | Data loss on cache failure; ordering; complex recovery |
 | Refresh-ahead | Reload hot keys before expiry | Predictable hot keys, expensive loads | Large sparse key space | Wasted loads for keys no longer hot |
 
+The cards below summarise the five ways to populate and write a cache; the table above keeps the full rules.
+
+```compare
+title: Choose a cache write strategy
+caption: Cache-aside is the default; the others trade freshness, latency and durability.
+option: Cache-aside | The app reads the cache and fills it from the database on a miss. | Default; read-heavy and tolerant of a cold start | Strong freshness needs; stale after a database write unless invalidated, and stampede risk
+option: Read-through | The cache library loads from the origin on a miss. | Uniform loader and central policy | Heterogeneous sources; the loader becomes a shared dependency
+option: Write-through | A write goes to the cache and the database synchronously. | Reads must see recent writes and the write rate is moderate | Write-heavy data rarely read; write latency doubles
+option: Write-behind | Write to the cache, then flush to the database asynchronously. | High write rate coalescing, such as counters and telemetry | Money, orders or anything that cannot be lost; data loss on cache failure
+option: Refresh-ahead | Reload hot keys before they expire. | Predictable hot keys and expensive loads | Large sparse key space; wasted loads for keys no longer hot
+```
+
+Whichever strategy you pick, update the database first and then delete the cache key.
+
 For correctness with cache-aside on writes: update the database first, then delete (not update) the cache key. Updating the cache races with concurrent writers and can leave stale data; deleting lets the next read repopulate. To tighten the race, delay-delete (delete again after about 500 ms) or version the value (`SET` only if version is newer, using Lua or compare-and-set).
 
 ## Invalidation

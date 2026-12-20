@@ -52,12 +52,52 @@ The spec files are not new paperwork. They hold things we already create.
 | `design.md` | Architecture, interfaces, data flow | The SA or SE design document | [Design Documents and ROM Estimates](../00-delivery-workflow/design-documents-and-rom-estimates.md) |
 | `tasks.md` | Sequenced tasks and sub-tasks, linked to requirements | Work items under the capability | [Capabilities and Work Items](../00-delivery-workflow/capabilities-and-work-items.md) |
 
-```diagram
+The flow below follows one EWR through the engineering work plan (EWP), three spec files and a pull request, with a solution architect (SA) or SE and a reviewer approving at the gates.
+
+```flow
 title: One EWR, three spec files, one pull request
-caption: Program team | SA or SE | Engineer with Kiro | Reviewer | Validation team
-stages: EWR ~ acceptance criteria | EWP ~ scope and ROM | requirements.md ~ human approves | design.md ~ human approves | tasks.md ~ Kiro executes | Pull request ~ human merges | Validation ~ next quarter
-band: Gates sit before tasks run and before merge. AI drafts inside the gates, people decide at them.
-cols: Spec in repo | Linked work items | Tests mapped to requirements
+caption: Gates sit before tasks run and before merge. AI drafts inside the gates, people decide at them.
+lanes: Program team | SA or SE | Engineer with Kiro | Reviewer | Validation team
+stage: EWR with acceptance criteria
+  lane: Program team
+  icon: inbox
+  purpose: The EWR arrives with acceptance criteria that later appear in the requirements file.
+  artifact: The EWR
+  link: 00-delivery-workflow/ewr-intake-and-triage.md
+stage: EWP with scope and ROM
+  lane: SA or SE
+  icon: plan
+  purpose: The EWP sets the scope and the rough order of magnitude estimate; it is the planning unit.
+  artifact: EWP and design document
+  link: 00-delivery-workflow/ewp-engineering-work-plan.md
+stage: requirements.md
+  lane: Engineer with Kiro
+  icon: doc
+  purpose: Kiro drafts user stories and acceptance criteria and the engineer edits all of them.
+  artifact: requirements.md
+  gate: A named human approves it before tasks run
+stage: design.md
+  lane: SA or SE
+  icon: design
+  purpose: Architecture, interfaces and data flow, matching the approved design document.
+  artifact: design.md
+  gate: A named human approves it before tasks run
+stage: tasks.md
+  lane: Engineer with Kiro
+  icon: tasks
+  purpose: Sequenced tasks, each linked to a requirement and including tests; Kiro executes them and the engineer reads each result.
+  artifact: tasks.md and the code
+stage: Pull request
+  lane: Reviewer
+  icon: review
+  purpose: The pull request carries the spec link, the AI label and a note on what was verified, and a human merges.
+  gate: Human review before merge
+  link: 07-ai-engineering/ai-adoption-policy.md
+stage: Validation
+  lane: Validation team
+  icon: test
+  purpose: Next quarter the validation team uses the spec in the repo as living documentation.
+  artifact: Spec in repo, linked work items, tests mapped to requirements
 ```
 
 The EWP is the planning unit. The spec is the build unit. One EWP can hold several specs, usually one per capability slice, for example one for UMB. Keep each spec small enough to review in one sitting.

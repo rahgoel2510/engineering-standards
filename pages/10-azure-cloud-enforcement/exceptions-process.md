@@ -78,18 +78,50 @@ The API version above is an example. Use the current one.
 
 ### Request to expiry
 
-```diagram
-title: Exception lifecycle
-stages: Request ~ pull request plus registry record | Review ~ Platform Security and approver tier | Control ~ compensating control deployed and verified | Exemption ~ created in IaC with expiry | Expire ~ notice at 30 and 7 days, then resume
-band: Renewal is a new request with a new review
+The flow below takes an exception from the pull request to expiry, with the team, the reviewers and the pipeline each in their own lane.
+
+```flow
+title: Exception lifecycle, from request to expiry
+caption: The control comes first, the exemption always has an expiry, and renewal is a new request with a new review. Click a stage for details.
+lanes: Requesting team | Platform Security and approvers | Pipeline and Azure Policy
+stage: Request
+  lane: Requesting team
+  icon: inbox
+  purpose: Open a pull request in the exceptions repository with the standard ID, scope, justification, risk assessment, compensating control, remediation plan and requested expiry.
+  owner: Requesting team
+  artifact: Pull request and registry record
+stage: Review
+  lane: Platform Security and approvers
+  icon: review
+  purpose: Platform Security checks scope and controls, and the approver tier defined on the AWS owner page signs off.
+  owner: Platform Security
+  gate: High-risk exceptions to Security Musts go to the same risk forum as AWS
+stage: Deploy the control first
+  lane: Requesting team
+  icon: shield
+  purpose: The compensating control is deployed before the exemption is merged, and the reviewer checks it by evidence, not by promise.
+  owner: Requesting team
+  artifact: Verified compensating control
+stage: Create the exemption
+  lane: Pipeline and Azure Policy
+  icon: code
+  purpose: The pipeline creates the exemption resource with an expiry, tags the affected resources with the exception ID and updates the registry.
+  owner: Exceptions pipeline
+  artifact: Policy exemption in infrastructure as code
+stage: Monitor
+  lane: Pipeline and Azure Policy
+  icon: chart
+  purpose: The compliance view shows the resource as exempt, and the findings dashboard counts exemptions by category, owner and age.
+  owner: Platform team
+stage: Expire
+  lane: Pipeline and Azure Policy
+  icon: flag
+  purpose: Notices go out at 30 and 7 days; on expiry Azure Policy resumes evaluation.
+  owner: Platform team
+  gate: The team has remediated, or files a new request
 ```
 
-1. **Request.** The team opens a pull request in the exceptions repository with the standard ID, scope (resource or resource group), justification, risk assessment, compensating control, remediation plan and requested expiry. The registry record is created from the pull request.
-2. **Review.** Platform Security checks scope and controls, and the approver tier defined on the AWS owner page signs off. High-risk exceptions to Security Musts go to the same risk forum as AWS.
-3. **Control first.** The compensating control is deployed before the exemption is merged. The reviewer checks it by evidence, not by promise.
-4. **Create the exemption.** The pipeline creates the exemption resource, adds the `exception-id` tag to the affected resources and updates the registry.
-5. **Monitor.** The Policy compliance view shows the resource as exempt, and the findings dashboard counts exemptions by category, owner and age.
-6. **Expire.** Notices at 30 and 7 days. On expiry Azure Policy resumes evaluation. The team has either remediated, or filed a new request.
+Expiry is not the end of the process: the team either fixes the finding or starts again at the request.
 
 ### Exemption versus other tools
 

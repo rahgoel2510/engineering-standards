@@ -126,38 +126,58 @@ For work that is validated one quarter later, "done" means ready for validation.
 
 ## Traceability
 
-**The trace from request to release**
+A request can be traced from the Program team's EWR to a release in six links, and each link is a field in a tool.
 
-```mermaid
-flowchart TB
-  subgraph R1[" "]
-    direction LR
-    N1["<b>EWR</b><br/>ID"]
-    N2["<b>EWP</b><br/>ID"]
-    N3["<b>Capability</b><br/>name"]
-    N4["<b>Work item</b><br/>ID"]
-    N5["<b>Pull request</b><br/>link"]
-    N6["<b>Release</b><br/>version"]
-    N1 --> N2 --> N3 --> N4 --> N5 --> N6
-  end
-  style R1 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  style N4 fill:#DEEBFF,stroke:#0052CC
-  style N5 fill:#DEEBFF,stroke:#0052CC
-  style N6 fill:#DEEBFF,stroke:#0052CC
-  subgraph R2[" "]
-    direction LR
-    N7["<b>Every link is a field in a tool, not a memory</b>"]
-  end
-  style R2 fill:none,stroke:none
-  style N7 fill:#172B4D,color:#fff,stroke:#172B4D
-  N1 ~~~ N7
+```flow
+title: The trace from request to release
+caption: Start at any stage and you can walk both ways, because every link is a field or an ID.
+lanes: Program team | Systems engineers and solution architects | Engineering
+stage: EWR
+  lane: Program team
+  icon: inbox
+  purpose: The request, with its ID.
+  owner: Program team
+  artifact: EWR ID
+  link: 00-delivery-workflow/ewr-intake-and-triage.md
+stage: EWP
+  lane: Systems engineers and solution architects
+  icon: plan
+  purpose: The plan for the request, linked both ways to the EWR.
+  owner: SA and SE
+  artifact: EWP ID
+  link: 00-delivery-workflow/ewp-engineering-work-plan.md
+stage: Capability
+  lane: Engineering
+  icon: cloud
+  purpose: The stable area of ability the work lands under, such as UMB.
+  owner: Capability team
+  artifact: Capability name
+stage: Work item
+  lane: Engineering
+  icon: tasks
+  purpose: A piece of work with a clear result, linked to its capability and EWP.
+  owner: Engineer
+  artifact: Work item ID
+  gate: Acceptance criteria written before work starts
+stage: Pull request
+  lane: Engineering
+  icon: code
+  purpose: The change, with the work item ID in its title.
+  owner: Engineer
+  artifact: Pull request link
+  gate: References one or more work item IDs
+  link: 00-delivery-workflow/build-and-quality-gates.md
+stage: Release
+  lane: Engineering
+  icon: launch
+  purpose: The release notes list the work items and the EWRs they came from.
+  owner: Engineering team
+  artifact: Release version
+  link: 00-delivery-workflow/validation-and-launch-readiness.md
+  detail: Where tools do not support links, put the work item ID at the start of the branch name and the pull request title.
 ```
 
-
-Each arrow is a field or a link. A reader should be able to start at any box and walk both ways. Where tools do not support links, use IDs in names. For example, put the work item ID at the start of the branch name and the pull request title.
+Each stage is a field or a link in a tool, not a memory.
 
 Traceability pays off at three moments. When a defect appears in production, you find the change and its reason. When a launch is questioned, you show what was asked and what was proven. When an auditor asks who approved a change, you have the record.
 

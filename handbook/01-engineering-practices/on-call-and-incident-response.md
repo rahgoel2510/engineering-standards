@@ -51,30 +51,56 @@ When in doubt, declare higher and downgrade later; it costs minutes, whereas und
 
 ### Roles
 
-```mermaid
-flowchart TB
-  subgraph R0[" "]
-    direction LR
-    N1["<b>Incident Commander</b><br/>decides, delegates, owns timeline"]
-    N1
-  end
-  style R0 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  subgraph R1[" "]
-    direction LR
-    N2["<b>Ops lead (hands on)</b>"]
-    N3["<b>Comms lead (status, customers)</b>"]
-    N4["<b>Scribe (timeline, decisions)</b>"]
-    N5["<b>Subject-matter experts (pulled in)</b>"]
-  end
-  style R1 fill:none,stroke:none
-  style N2 fill:#F4F5F7,stroke:#B3BAC5
-  style N3 fill:#F4F5F7,stroke:#B3BAC5
-  style N4 fill:#F4F5F7,stroke:#B3BAC5
-  style N5 fill:#F4F5F7,stroke:#B3BAC5
-  N1 ~~~ N2
+The flow below shows an incident from detection to review, with each role in its own lane; the incident commander coordinates and does not debug.
+
+```flow
+title: An incident, from alarm to review
+caption: Mitigate before you diagnose, and every Sev1 or Sev2 ends in a written review. Click a stage for details.
+lanes: On-call engineer | Incident commander | Ops lead and experts | Comms lead and scribe
+stage: Detect
+  lane: On-call engineer
+  icon: chart
+  purpose: An alarm or a customer report shows something is wrong.
+  owner: On-call engineer
+  artifact: Alarm linked to a runbook
+stage: Page
+  lane: On-call engineer
+  icon: flag
+  purpose: The primary acknowledges (5 minutes for Sev1), declares a severity and escalates to the secondary if needed.
+  owner: Primary on-call
+  gate: Severity declared; anyone can declare, and you can downgrade later
+stage: Triage
+  lane: Incident commander
+  icon: people
+  purpose: Assign roles in under 5 minutes, open one channel and one video bridge, and keep a UTC timeline.
+  owner: Incident commander
+  artifact: Timeline and named roles
+stage: Mitigate
+  lane: Ops lead and experts
+  icon: shield
+  purpose: Stop the bleeding first by rolling back, failing over, shedding load, disabling a flag or scaling out.
+  owner: Ops lead
+  gate: Customer recovery confirmed with SLO metrics
+stage: Communicate
+  lane: Comms lead and scribe
+  icon: doc
+  purpose: Send stakeholder updates on the severity cadence and record decisions in the timeline.
+  owner: Comms lead and scribe
+stage: Resolve
+  lane: Incident commander
+  icon: check
+  purpose: Investigate the cause once customers are safe, then close the incident.
+  owner: Incident commander
+stage: Review
+  lane: Comms lead and scribe
+  icon: review
+  purpose: Write a blameless Correction of Errors within 5 business days for Sev1 and Sev2, with owned, dated actions.
+  owner: Owning team
+  artifact: COE with action items
+  link: 09-templates/coe-template.md
 ```
 
+Communicate in one channel, state the current hypothesis and next action every 10 to 15 minutes, and mitigate before diagnosing root cause.
 
 The incident commander does not debug; they coordinate. Communicate in one channel and one video bridge. Keep a running timeline with timestamps in UTC. A typical rhythm: declare, assign roles in under 5 minutes, state the current hypothesis and next action every 10 to 15 minutes, and mitigate before diagnosing root cause.
 

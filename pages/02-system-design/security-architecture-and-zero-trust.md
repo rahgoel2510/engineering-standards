@@ -59,12 +59,35 @@ Zero trust is not a product. It is a set of design properties:
 | Assume breach | Segment, encrypt internal traffic, log everything, limit lateral movement, rehearse containment |
 | No implicit network trust | Same controls for internal and external callers; a VPN or private subnet is a layer, not an identity |
 
-```diagram
+The flow below follows one request through an identity-first design, where each hop checks identity and policy and none trusts the network.
+
+```flow
 title: Identity-first request flow
-caption: Each hop verifies identity and policy; none trusts the network
-stages: User or device ~ strong authentication | Edge and gateway ~ token check, coarse policy | Service A ~ workload identity, fine-grained authZ | Service B ~ mTLS, own authZ | Data store ~ role scoped to service
-band: Central identity provider, policy engine, audit log and secret store
+caption: Each hop verifies identity and policy; none trusts the network. Click a stage for details.
+lanes: Caller | Edge | Services and data
+stage: User or device
+  lane: Caller
+  icon: people
+  purpose: The caller authenticates strongly.
+stage: Edge and gateway
+  lane: Edge
+  icon: shield
+  purpose: Check the token and apply coarse policy.
+stage: Service A
+  lane: Services and data
+  icon: code
+  purpose: Use a workload identity and apply fine-grained authorization.
+stage: Service B
+  lane: Services and data
+  icon: check
+  purpose: Connect with mutual TLS and apply its own authorization.
+stage: Data store
+  lane: Services and data
+  icon: doc
+  purpose: Use a role scoped to the calling service.
 ```
+
+A central identity provider, policy engine, audit log and secret store support every hop.
 
 Practical building blocks:
 

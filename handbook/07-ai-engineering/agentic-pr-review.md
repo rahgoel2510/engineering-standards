@@ -50,16 +50,47 @@ Anthropic's long-running agent work describes a planner, a generator and an eval
 | Clean handoffs | The reviewer reads the spec, the diff and the rubric. It does not need chat history. |
 | Not proof | A review with no findings is not proof the code is correct. |
 
-Anthropic's Claude Code docs describe the same pattern for review: use a reviewer that has not seen how the code was written, and do not let AI review by itself approve or block a PR. Check the current doc before copying details: it may have changed.
+Use a reviewer that has not seen how the code was written, and do not let AI review by itself approve or block a PR.
 
-```text
-PR opened
-  -> CI starts reviewer (fresh session)
-  -> inputs: diff, spec folder (intent, requirements, design), rubric, repo steering
-  -> reviewer drafts findings against rubric
-  -> verifier re-checks each finding against code; drops unsupported ones
-  -> post: one summary + ranked inline comments
-  -> human owner reviews, resolves or overrides comments, approves or not
+The flow below follows one pull request (PR) through the AI reviewer, its verification pass and the human owner, who alone approves.
+
+```flow
+title: One pull request through the AI reviewer
+caption: The reviewer is advisory and fresh; every finding is verified, and a named human approves the merge.
+lanes: CI | AI reviewer | Human owner
+stage: PR opened
+  lane: CI
+  icon: code
+  purpose: A pull request opens and CI starts the reviewer as a fresh session apart from the agent that wrote the code.
+  owner: CI
+  gate: Data rules allow this PR to be sent to the tool
+  link: 07-ai-engineering/ai-code-security-and-data-rules.md
+stage: Gather inputs
+  lane: CI
+  icon: doc
+  purpose: The reviewer receives the diff, the spec folder (intent, requirements, design), the written rubric and the repo steering.
+  artifact: Diff, spec, rubric
+stage: Draft findings
+  lane: AI reviewer
+  icon: ai
+  purpose: The reviewer drafts findings against the rubric, each with a severity and a file and line.
+  artifact: Draft findings
+stage: Verify each finding
+  lane: AI reviewer
+  icon: check
+  purpose: A verifier re-checks each finding against the code and drops the ones it cannot support.
+  gate: Unsupported findings are dropped
+stage: Post the review
+  lane: AI reviewer
+  icon: chart
+  purpose: One summary comment plus inline comments ranked by severity; no findings is shown as no findings, never as approved.
+  artifact: Summary and inline comments
+stage: Human decides
+  lane: Human owner
+  icon: people
+  purpose: The human owner reviews the comments, resolves or overrides them, and approves the merge or not.
+  owner: Named human owner
+  gate: Only a human approves the merge
 ```
 
 ## The rubric
@@ -149,7 +180,6 @@ Each review costs tokens, and a second verification pass costs more. Cost grows 
 
 | Option | What it is | Notes |
 |--------|------------|-------|
-| Claude Code review and GitHub Actions (example of another tool, optional; not an approved tool today) | Anthropic's documented review feature and CI integration | See [Code review](https://code.claude.com/docs/en/code-review). Check which features are available for your plan and setup. |
 | Kiro | Agentic IDE with specs, steering and hooks | Use to give the reviewer the same steering and spec context. Whether Kiro offers a PR-review feature in CI: verify against current Kiro docs. |
 | GitHub Copilot code review | Copilot can be asked to review a PR | Verify: availability, plan, whether custom instructions or rubrics are supported, whether it can be required or left advisory. |
 | Custom job | Our own CI step that calls an approved model with our rubric | Most control; we own the maintenance. |
@@ -194,31 +224,6 @@ jobs:
           MODEL_API_KEY: ${{ secrets.AI_REVIEW_KEY }}  # scoped, rotated; owner TBD
       - name: Verify findings and post
         run: ./scripts/verify-and-post.sh            # drops unsupported findings; posts summary + inline
-```
-
-Anthropic's Claude Code GitHub Action is an example of another tool, optional. Today the handbook names only Kiro and GitHub Copilot as in use, and no page approves Claude tooling (approval is TBD). Illustrative, verify against current docs:
-
-```yaml
-# .github/workflows/claude-review.yml  (illustrative, verify against current docs)
-name: claude-review
-on:
-  pull_request:
-    types: [opened, synchronize]
-permissions:
-  contents: read
-  pull-requests: write
-jobs:
-  review:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: anthropics/claude-code-action@v1     # verify action name, version and inputs
-        with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          prompt: |
-            Review this pull request against .github/review-rubric.md.
-            Cite file and line for every finding. Verify each finding against the code
-            before reporting it. Rank by severity. Do not approve or request changes.
 ```
 
 Kiro and Copilot options (illustrative, verify against current docs):
@@ -272,7 +277,6 @@ Measures to keep: precision from human labels, share of comments acted on, share
 
 ## Sources
 
-- Claude Code docs, Code review: https://code.claude.com/docs/en/code-review
 - Anthropic, Harness design for long-running application development: https://www.anthropic.com/research/harness-design-long-running-apps
 - Anthropic, Demystifying evals for AI agents: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
 - Anthropic, Effective harnesses for long-running agents: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents

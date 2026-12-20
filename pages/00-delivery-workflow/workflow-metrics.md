@@ -37,12 +37,44 @@ A team feels slow. Leaders ask for faster delivery. Without metrics, the team gu
 
 ## The five metrics
 
-```diagram
+The five metrics each watch a different point on the path from EWR to production, and lead time spans all of it.
+
+```flow
 title: Where each metric sits in the flow
-stages: EWR ~ intake | EWP ~ design and ROM | Build ~ work items | Validate ~ next quarter | Live ~ production
-band: Lead time spans the whole flow
-cols: ROM accuracy ~ EWP vs actual | Carry-over rate ~ planned vs finished | Validation pass rate ~ first time | Escaped defects ~ found in production
+caption: Lead time runs across the whole flow, and each of the other four metrics is read at one stage.
+stage: EWR accepted
+  icon: inbox
+  purpose: EWR-to-launch lead time starts when an EWR is accepted.
+  owner: Program team and triage
+  artifact: Date on the EWR record
+  link: 00-delivery-workflow/ewr-intake-and-triage.md
+stage: EWP and ROM
+  icon: estimate
+  purpose: ROM accuracy compares the final effort with the estimated low-to-high range.
+  owner: SA and SE
+  artifact: Share of EWPs inside the range
+  link: 00-delivery-workflow/design-documents-and-rom-estimates.md
+stage: Build under a capability
+  icon: build
+  purpose: Carry-over rate is the share of committed work not finished by quarter end.
+  owner: Engineering manager and TPM
+  artifact: Open items divided by committed items
+  link: 00-delivery-workflow/quarterly-cadence-and-pi-planning.md
+stage: Validate
+  icon: test
+  purpose: Validation pass rate is the share of work items that pass validation the first time.
+  owner: SRE and validation owner
+  artifact: Items passed without being sent back
+  link: 00-delivery-workflow/validation-and-launch-readiness.md
+stage: Live
+  icon: run
+  purpose: Escaped defects are production defects that validation should have caught.
+  owner: Engineering team
+  artifact: Count of defects traced to a release, with the stage that could have caught each
+  detail: Lead time ends when the work goes live. Break it into stage times to see where the time goes.
 ```
+
+Read each number with a note on what changed, and report by team and capability, never by person.
 
 ### 1. EWR-to-launch lead time
 

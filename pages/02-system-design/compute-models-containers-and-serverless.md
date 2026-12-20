@@ -54,6 +54,19 @@ Scenario: a team of eight adopts a self-managed Kubernetes cluster for three int
 | Kubernetes | EKS (with managed node groups or Fargate) | AKS | Manifests, ingress, policies, add-ons, node pools (unless fully serverless nodes) | Many teams on a shared platform, portability needs, rich scheduling, existing Kubernetes skills |
 | Functions | Lambda | Azure Functions | Code, configuration, concurrency limits | Event processing, glue, spiky or low-volume APIs, scheduled jobs |
 
+The cards below summarise the four models, with what each is best for and where it hurts.
+
+```compare
+title: Choose a compute model
+caption: More abstraction means less you run and fewer knobs, so pick the least you need to operate.
+option: Virtual machines | You operate the OS, patching, runtime, scaling and agents. | Lift-and-shift, licensed software, special kernels or GPUs, stateful legacy | Highest operating load; use with a dated plan to move when the application can be repackaged
+option: Containers on a managed platform | You operate the image, the app definition and scaling rules. | Steady or moderately spiky services, most web APIs and workers | Not for work that needs a custom kernel module or specialized licensed software
+option: Kubernetes | You operate manifests, ingress, policies, add-ons and node pools. | Many teams on a shared platform, portability needs, rich scheduling | Not yet for a team with no production Kubernetes experience; run by a platform team
+option: Functions | You operate only code, configuration and concurrency limits. | Event processing, glue, spiky or low-volume APIs, scheduled jobs | Work longer than the platform maximum duration; cold starts for latency-critical paths
+```
+
+The next section turns this choice into questions to answer in the design document.
+
 ```diagram
 title: Who operates what, by compute model
 caption: More abstraction means less you run, and fewer knobs

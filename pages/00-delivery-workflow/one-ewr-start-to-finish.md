@@ -21,13 +21,103 @@ The other pages in this section explain each stage on its own. This page follows
 
 ## The story at a glance
 
-```diagram
+The 11 stages below follow the made-up fare-estimate request from PI (program increment) planning to a go-live decision; click a stage for details.
+
+```flow
 title: One EWR through the flow (a made-up example)
-caption: Plan | Intake | Plan | Design | Build | Build | Prove | Launch
-stages: PI planning ~ CY26 Q4 | EWR and triage ~ ready or returned | EWP ~ SA and SE decompose | Design and ROM ~ range, not a date | Work items ~ under the capability | Build with specs ~ Kiro and gates | Validate ~ next quarter, to confirm | Launch ~ staged, with rollback
-band: Each stage has one gate. Evidence is saved at every gate.
-cols: Program team asks | Engineering plans | Engineering builds | Engineering proves
+caption: Follow the invented fare-estimate request through 11 stages; each has an owner, an artifact and a gate.
+lanes: Program team | Systems engineers and solution architects | Engineering | DevOps and SRE
+stage: PI planning
+  lane: Program team
+  icon: flag
+  purpose: The quarter plan names three streams and commits only what capacity allows.
+  owner: TPM runs it; engineering manager states capacity; Program team brings ranked requests
+  artifact: PI plan with three streams
+  gate: Committed work does not exceed stated capacity
+  link: 00-delivery-workflow/quarterly-cadence-and-pi-planning.md
+stage: EWR and triage
+  lane: Program team
+  icon: inbox
+  purpose: Riders cannot see what a trip will cost before they tap in, and the EWR asks for an estimate on the trip screen.
+  owner: Program team owner writes; SA triages
+  artifact: EWR with a triage record, a priority and a door flag
+  gate: Definition of ready, seven ticks
+  link: 00-delivery-workflow/ewr-intake-and-triage.md
+stage: The EWP
+  lane: Systems engineers and solution architects
+  icon: plan
+  purpose: Each accepted EWR gets one EWP holding scope, decomposition, links, dependencies, risks and capability mapping.
+  owner: SA owns; SE co-owns; engineering manager joins the plan review
+  artifact: EWP with a recorded plan review
+  gate: Plan review held and recorded before any work item exists
+  link: 00-delivery-workflow/ewp-engineering-work-plan.md
+stage: Decomposition
+  lane: Systems engineers and solution architects
+  icon: tasks
+  purpose: Split the request into a fare lookup, an estimate endpoint and a rider screen, plus review, test and handoff.
+  owner: SA and SE
+  artifact: Parts and a dependency on the rider app team
+  gate: Each dependency names the team, the need, the date and who confirmed it
+  link: 00-delivery-workflow/ewp-engineering-work-plan.md
+stage: Design document
+  lane: Systems engineers and solution architects
+  icon: design
+  purpose: Classify the design as two-way with one one-way part, the estimate format, and review that part.
+  owner: SA writes; SE contributes; Bar Raiser reviews the one-way part
+  artifact: Design document linked from the EWP
+  gate: Minimum sections present and one-way door reviewed before build
+  link: 00-delivery-workflow/design-documents-and-rom-estimates.md
+stage: ROM estimate
+  lane: Systems engineers and solution architects
+  icon: estimate
+  purpose: Size each part as a range; the illustrative total is 3 to 11 weeks with Medium confidence.
+  owner: SE sizes; SA reviews; TPM records
+  artifact: Range with assumptions, confidence and triggers
+  gate: A range, not a date
+  link: 00-delivery-workflow/design-documents-and-rom-estimates.md
+stage: Work items under a capability
+  lane: Engineering
+  icon: tasks
+  purpose: Cut small work items with acceptance criteria first, under a capability whose real name is to confirm.
+  owner: SE and engineers create items; TPM checks traceability
+  artifact: Linked work items such as Add fare lookup
+  gate: Acceptance criteria before work starts
+  link: 00-delivery-workflow/capabilities-and-work-items.md
+stage: Build with Kiro specs
+  lane: Engineering
+  icon: ai
+  purpose: Open a Design-First spec, approve requirements and design, then let Kiro run the tasks.
+  owner: Engineers and Kiro
+  artifact: Spec and pull request
+  gate: A named person approves requirements and design before tasks run
+  link: 07-ai-engineering/kiro-spec-driven-development.md
+stage: Quality gates
+  lane: Engineering
+  icon: shield
+  purpose: Every pull request passes review, tests, scans and a pipeline-only deploy.
+  owner: Engineers
+  artifact: Evidence linked from the work item
+  gate: All gates pass and failure is observable
+  link: 00-delivery-workflow/build-and-quality-gates.md
+stage: Validation
+  lane: DevOps and SRE
+  icon: test
+  purpose: Collect test, scan and performance evidence in the following quarter; exact timing is to confirm.
+  owner: Validation owner
+  artifact: Evidence mapped to acceptance criteria
+  gate: Criteria mapped to tests
+  link: 00-delivery-workflow/validation-and-launch-readiness.md
+stage: Launch decision
+  lane: DevOps and SRE
+  icon: launch
+  purpose: Run the readiness review, a staged rollout and a rollback tried outside production, then record the decision.
+  owner: SRE; the deciding role is TBD
+  artifact: Launch checklist and decision record
+  gate: Rollback tried
+  link: 00-delivery-workflow/validation-and-launch-readiness.md
 ```
+
+Every stage has one gate, and the story below adds what the flow cannot show.
 
 ## The made-up request
 
@@ -35,31 +125,21 @@ The Program team wants riders to see a fare estimate on the phone before they ta
 
 ## Stage 1: PI planning
 
-- **Who:** The TPM runs the session. The engineering manager states capacity. The Program team brings its ranked requests.
-- **Artifact:** The PI plan with three streams. In CY26 Q4, engineering does the engineering work for CY27 Q1 and validates the CY26 Q3 work that engineering already built, making it ready for launch. This is the safe agile way. How the quarters overlap in detail is **to confirm**.
-- **Gate:** Committed work does not exceed stated capacity.
+The PI plan has three streams. In CY26 Q4, engineering does the engineering work for CY27 Q1 and validates the CY26 Q3 work that engineering already built, making it ready for launch. This is the safe agile way. How the quarters overlap in detail is **to confirm**.
+
 - **Where AI helps:** Summarising last quarter's carry-over and drafting the risk list. A person edits both.
-- **Standard:** [Quarterly Cadence and PI Planning](quarterly-cadence-and-pi-planning.md).
 
 ## Stage 2: The EWR arrives and is triaged
 
 The Program team sends the EWR. It says: "Riders cannot see what a trip will cost before they tap in. Outcome: an estimate shown on the trip screen. Out of scope: payments, new fare rules." An SA reads it against the definition of ready. One question comes back: "Is the estimate allowed to be wrong, and by how much?" The Program team answers in writing. Triage marks the EWR accepted and "Ready to size". The SA also flags a door: the estimate format will be read by other teams later, so that part is a one-way door.
 
-- **Who:** Program team owner writes. SA triages.
-- **Artifact:** The EWR with a triage record, a priority and a door flag.
-- **Gate:** Definition of ready, seven ticks.
 - **Where AI helps:** Kiro or Copilot can list missing questions. It cannot decide "ready".
-- **Standard:** [EWR Intake and Triage](ewr-intake-and-triage.md).
 
 ## Stage 3: The EWP
 
 Each accepted EWR gets one EWP. The SA owns it and an SE co-owns it. The EWP holds scope, the decomposition, links to the design and ROM, dependencies, risks and the capability mapping.
 
-- **Who:** SA and SE. The engineering manager joins the plan review.
-- **Artifact:** The EWP with a recorded plan review.
-- **Gate:** Plan review held and recorded before any work item exists.
 - **Where AI helps:** Drafting the first dependency list from the codebase. People confirm each one with the other team.
-- **Standard:** [EWP: Engineering Work Plan](ewp-engineering-work-plan.md).
 
 ## Stage 4: SE and SA decomposition
 
@@ -69,11 +149,7 @@ The SA and SE split the request into three parts: a fare lookup, an estimate end
 
 The SA writes a short design using the [Design Document Template](../09-templates/design-document-template.md). Door classification: two-way, with one one-way part, which is the estimate format. A Bar Raiser reviews only that part and asks for a version field. Alternatives include computing the estimate on the phone, which lost because fare rules would be copied into the app.
 
-- **Who:** SA writes. SE contributes. Bar Raiser reviews the one-way part.
-- **Artifact:** The design document, linked from the EWP.
-- **Gate:** Minimum sections present. One-way door reviewed before build.
 - **Where AI helps:** Drafting alternatives and spotting missing sections. The SA checks every line.
-- **Standard:** [Design Documents and ROM Estimates](design-documents-and-rom-estimates.md).
 
 ## Stage 6: The ROM estimate
 
@@ -89,18 +165,12 @@ All numbers below are illustrative.
 
 Arithmetic: lows 1 + 0.5 + 0.5 + 1 = 3. Expected 2 + 1 + 1 + 1.5 = 5.5. Highs 4 + 2 + 2 + 3 = 11. Confidence is Medium. Assumptions: fare rules are readable through an existing interface; the rider app slot is ready. Triggers: the interface changes; the slot slips by more than one week; any part passes its high value. The ranges follow the sample in [Design Documents and ROM Estimates](design-documents-and-rom-estimates.md), which owns the method and the example numbers. Use the [ROM Estimate Template](../09-templates/rom-estimate-template.md).
 
-- **Who:** SE sizes. SA reviews. TPM records.
-- **Gate:** A range with assumptions, confidence and triggers. No single date.
 - **Where AI helps:** Sanity-checking that no part was forgotten. AI output is never the estimate.
 
 ## Stage 7: Work items under a capability
 
 Engineering work starts under a capability. UMB is the example name; the real name is to confirm. Work items are cut small, each with acceptance criteria written first and a link to the EWP.
 
-- **Who:** SE and engineers create items. The TPM checks traceability.
-- **Artifact:** Work items such as "Add fare lookup", each linked to capability and EWP.
-- **Gate:** Acceptance criteria before work starts.
-- **Standard:** [Capabilities and Work Items](capabilities-and-work-items.md).
 
 ## Stage 8: Build with Kiro specs
 

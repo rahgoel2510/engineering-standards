@@ -44,37 +44,54 @@ A team needs an S3 bucket readable by a partner and flips Block Public Access of
 
 ### Lifecycle
 
-```mermaid
-flowchart TB
-  subgraph R0[" "]
-    direction LR
-    N1["<b>Request</b><br/>PR or form"]
-    N2["<b>Triage</b><br/>2 business days"]
-    N3["<b>Risk review</b>"]
-    N4["<b>Approval</b>"]
-    N5["<b>Registry entry + exception-id</b>"]
-    N1 --> N2 --> N3 --> N4 --> N5
-  end
-  style R0 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  style N4 fill:#DEEBFF,stroke:#0052CC
-  style N5 fill:#DEEBFF,stroke:#0052CC
-  subgraph R1[" "]
-    direction LR
-    N6["<b>Apply scoped relaxation</b><br/>SCP exemption, Config rule exclusion, suppression with expiry"]
-    N7["<b>Active, monitored</b><br/>30 d and 7 d reminders to requester"]
-    N8["<b>Expire</b><br/>remediate OR renew (new review)"]
-    N6 --> N7 --> N8
-  end
-  style R1 fill:none,stroke:none
-  style N6 fill:#DEEBFF,stroke:#0052CC
-  style N7 fill:#DEEBFF,stroke:#0052CC
-  style N8 fill:#DEEBFF,stroke:#0052CC
-  N1 ~~~ N6
-```
+The flow below follows one cloud exception from the request to its expiry, including the scoped relaxation of a service control policy (SCP) or a Config rule that the registry entry makes possible.
 
+```flow
+title: Life of a cloud exception
+caption: No expiry, no exception: every exception ends in remediation or a new review. Click a stage for details.
+lanes: Requester | Platform Security and approvers | Automation
+stage: Request
+  lane: Requester
+  icon: inbox
+  purpose: The requester files a pull request or form, with the justification, risk, narrow scope and compensating controls, before the deviation reaches production.
+  owner: Requester
+  artifact: Request with exception ID
+stage: Triage
+  lane: Platform Security and approvers
+  icon: review
+  purpose: The request is triaged within 2 business days.
+  owner: Platform Security
+stage: Risk review
+  lane: Platform Security and approvers
+  icon: shield
+  purpose: Reviewers check the risk rating and that compensating controls are implemented and verified, not promised.
+  gate: Controls verified with evidence
+stage: Approval
+  lane: Platform Security and approvers
+  icon: check
+  purpose: An approver who is not the requester signs, with authority that scales with risk; turnaround is 2 business days for Low, 5 for Medium and 10 for High.
+  owner: Approver by risk rating
+stage: Registry entry
+  lane: Automation
+  icon: doc
+  purpose: The exception is recorded with its exception-id and expiry date, and the affected resources are tagged.
+  artifact: Registry entry
+stage: Apply scoped relaxation
+  lane: Automation
+  icon: cloud
+  purpose: The narrowest relaxation is applied, such as an SCP exemption, a Config rule exclusion or a suppression with an expiry.
+  gate: The registry entry is unexpired
+stage: Active and monitored
+  lane: Automation
+  icon: run
+  purpose: Reminders go to the requester at 30 and 7 days before expiry.
+stage: Expire
+  lane: Requester
+  icon: flag
+  purpose: On expiry findings reopen and the resource is flagged; the requester remediates, or files a new request that gets a new review.
+  owner: Requester
+  gate: Renewal is a new request, not an extension
+```
 
 Target turnaround: Low in 2 business days, Medium in 5, High in 10. An exception request that sits unreviewed is a platform failure, tracked as a metric.
 

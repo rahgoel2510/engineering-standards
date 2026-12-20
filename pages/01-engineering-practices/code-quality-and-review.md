@@ -81,11 +81,51 @@ Label comments so the author knows what blocks the merge:
 
 ### Automation before humans
 
-```diagram
-stages: push | format | lint | type check | unit tests | SAST + secrets scan
-band: All green?
-cols: No: author fixes | Yes: request review
+The flow below follows a change from the author's self-review to merge, with automated checks (including static application security testing, SAST) running before any human is asked.
+
+```flow
+title: From push to merge
+caption: Automation runs first, so reviewer attention goes to design and correctness. Click a stage for details.
+lanes: Author | Automation | Reviewer
+stage: Describe and self-review
+  lane: Author
+  icon: doc
+  purpose: Read your own diff and write what changed, why, how it was tested and how to roll back.
+  owner: Author
+  artifact: Pull request description
+stage: Run automated checks
+  lane: Automation
+  icon: check
+  purpose: Format, lint, type check, unit tests, secret scan and SAST run on every push.
+  owner: CI pipeline
+  artifact: Required status checks
+  gate: All checks green before human review is requested
+stage: Fix and re-push
+  lane: Author
+  icon: code
+  purpose: If any check fails, the author fixes it and pushes again.
+  owner: Author
+stage: Review in order
+  lane: Reviewer
+  icon: review
+  purpose: Check the right change, then correct and safe, then operable, then maintainable; style is automated.
+  owner: Code owner who is not the author
+  artifact: Labelled comments (blocker, question, suggestion, nit)
+  gate: Blockers and questions resolved
+stage: Second reviewer for risky paths
+  lane: Reviewer
+  icon: shield
+  purpose: API, schema, IAM and infrastructure changes also need a domain-qualified reviewer.
+  owner: Domain-qualified reviewer
+stage: Merge
+  lane: Author
+  icon: launch
+  purpose: Merge through the pull request; direct pushes to the default branch are disabled.
+  owner: Author
+  artifact: Merged commit
 ```
+
+The reference CI fragment below shows the automated checks in one configuration.
 
 A reference CI configuration fragment (GitHub Actions syntax; the principle is tool-agnostic):
 

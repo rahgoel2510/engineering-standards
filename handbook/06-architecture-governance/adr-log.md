@@ -63,37 +63,37 @@ review-trigger: write throttling above 1 percent for 7 days
 
 ### Lifecycle
 
-```mermaid
-flowchart TB
-  subgraph R0[" "]
-    direction LR
-    N1["<b>Proposed</b>"]
-    N2["<b>Accepted</b>"]
-    N3["<b>Deprecated</b>"]
-    N1 --> N2 --> N3
-  end
-  style R0 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  subgraph R1[" "]
-    direction LR
-    N4["<b>Accepted can become Superseded (by new ADR)</b>"]
-  end
-  style R1 fill:none,stroke:none
-  style N4 fill:#172B4D,color:#fff,stroke:#172B4D
-  N1 ~~~ N4
-  subgraph R2[" "]
-    direction LR
-    N5["<b>Proposed can become Rejected</b>"]
-    N6["<b>Proposed can become Withdrawn</b>"]
-  end
-  style R2 fill:none,stroke:none
-  style N5 fill:#F4F5F7,stroke:#B3BAC5
-  style N6 fill:#F4F5F7,stroke:#B3BAC5
-  N4 ~~~ N5
+The flow below shows how an ADR moves from a proposal to its end state, where only the status of an accepted ADR ever changes.
+
+```flow
+title: The life of an ADR
+caption: An accepted ADR is never rewritten; a change of direction becomes a new ADR that supersedes it.
+stage: Proposed
+  icon: doc
+  purpose: The author drafts the ADR with the next four-digit number and it is open for comment, with a target decision within 30 days.
+  owner: Author
+  artifact: ADR-NNNN file in the adr folder
+  gate: Decided by the named decider, or by the ARC for R1
+stage: Accepted
+  icon: check
+  purpose: The decision is in effect and the body of the ADR is immutable except for status, links and typo fixes.
+  owner: Decider named in the ADR
+  artifact: Accepted ADR in the index
+  detail: Proposed can instead end as Rejected (kept, to prevent re-litigating) or Withdrawn (reason recorded by the author).
+stage: Deprecated
+  icon: flag
+  purpose: The decision is no longer recommended and nothing replaces it; existing uses are tolerated per the migration plan.
+  owner: Decider or ARC
+  artifact: Updated status
+stage: Superseded
+  icon: review
+  purpose: A newer ADR replaces this one; both link to each other and the old ADR stays readable.
+  owner: ARC secretary
+  artifact: Two-way links between old and new ADR
+  gate: Every Deprecated or Superseded ADR links to its replacement or states why none exists
 ```
 
+Rejected and Withdrawn ADRs keep their numbers, because numbers are never reused.
 
 | Status | Meaning | Who sets it | Notes |
 |--------|---------|-------------|-------|

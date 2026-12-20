@@ -73,6 +73,53 @@ An EWR is ready for planning when all of these are true.
 
 Seven ticks mean ready. Fewer means return with questions.
 
+## The intake path
+
+An EWR (the work request from the Program team) moves through five steps before an SA and SE (solution architect and systems engineer roles in the handbook) plan it, and any step can send it back. Click a stage to see its details.
+
+```flow
+title: From a new EWR to a triage outcome
+caption: Intake is the cheapest place in the flow to fix a problem, so every step is written on the EWR.
+stage: Request arrives
+  icon: inbox
+  purpose: The Program team sends an EWR with a unique ID, a named owner, a one-sentence problem and an outcome.
+  owner: Program team
+  artifact: The EWR
+  gate: Required fields are filled in
+  link: 00-delivery-workflow/ewr-intake-and-triage.md
+stage: Check it is ready
+  icon: check
+  purpose: Run the seven checks in the definition of ready.
+  owner: SA, with the Program team owner
+  artifact: Definition of ready checklist on the EWR
+  gate: Seven ticks mean ready; fewer means return with questions
+  link: 00-delivery-workflow/ewr-intake-and-triage.md
+stage: Push back
+  icon: people
+  purpose: Ask, offer, explain, and escalate only if the disagreement remains.
+  owner: Engineering manager and the Program team owner decide together if it escalates
+  artifact: Written questions and answers on the EWR
+  gate: Every step is written on the EWR, not in chat
+  detail: Who has the final word on escalation is TBD: confirm with the Program team.
+stage: Flag door and size
+  icon: flag
+  purpose: Mark the work one-way, two-way or mixed, give a priority, and mark sizing readiness.
+  owner: SA
+  artifact: Door flag, priority with a reason, sizing mark
+  gate: Sizing mark is Ready to size, Needs discovery or Too big to size
+  link: 00-delivery-workflow/design-documents-and-rom-estimates.md
+stage: Record the outcome
+  icon: doc
+  purpose: Record one of four outcomes with a written reason.
+  owner: Triage
+  artifact: Triage record
+  gate: Every outcome has a written reason
+  link: 00-delivery-workflow/ewp-engineering-work-plan.md
+  detail: Accept goes to an SA and SE for an EWP. Return with questions goes back to the Program team with the list. Defer places a ready EWR in the backlog for a later PI. Decline gives a written reason to the owner.
+```
+
+The four outcomes are accept, return with questions, defer and decline, and only an accepted EWR moves on to the plan.
+
 ## How to push back
 
 Pushing back is part of the job. It is not rudeness. Use this order.
@@ -83,15 +130,6 @@ Pushing back is part of the job. It is not rudeness. Use this order.
 4. **Escalate.** If the disagreement remains, the engineering manager and the Program team owner decide together. Who has the final word is TBD: confirm with the Program team.
 
 Write each step on the EWR. Verbal agreements get forgotten by the next PI planning.
-
-## The four triage outcomes
-
-| Outcome | When | What happens next |
-|---------|------|-------------------|
-| Accept | Passes definition of ready | Goes to an SA and SE for an EWP |
-| Return with questions | Fails one or more checks | Back to the Program team with the list |
-| Defer | Ready, but not this quarter | Placed in the backlog for a later PI |
-| Decline | Not something engineering will do | Written reason, shared with the owner |
 
 ## Priority and the one-way door flag
 

@@ -46,12 +46,39 @@ Scenario: a mobile API serves users on three continents from one region. Median 
 
 ## The request path
 
-```diagram
+The flow below follows one request from the client to the data store, with a latency allowance, a timeout and a failure behavior at every hop; below the gateway there are no public addresses.
+
+```flow
 title: Request path from client to data
-caption: Each hop has a latency allowance, a timeout and a failure behavior
-stages: Client ~ resolver, TLS | DNS ~ health-aware answers | CDN and WAF ~ cache, filter, terminate TLS | API gateway ~ authN, throttle, route | Load balancer ~ L7 to services | Service and data ~ private subnets
-band: Private network, no public IPs below the gateway
+caption: Each hop has a latency allowance, a timeout and a failure behavior. Click a stage for details.
+lanes: Internet | Edge | Private network
+stage: Client
+  lane: Internet
+  icon: inbox
+  purpose: The client resolves the name and sets up TLS.
+stage: DNS
+  lane: Internet
+  icon: cloud
+  purpose: Health-aware answers send the client to a healthy endpoint.
+stage: CDN and WAF
+  lane: Edge
+  icon: shield
+  purpose: Cache, filter malicious requests and terminate TLS at the edge.
+stage: API gateway
+  lane: Edge
+  icon: flag
+  purpose: Authenticate, throttle and route the request.
+stage: Load balancer
+  lane: Private network
+  icon: tasks
+  purpose: Spread layer 7 traffic across healthy services.
+stage: Service and data
+  lane: Private network
+  icon: code
+  purpose: Services and data stores sit in private subnets, with no public IPs below the gateway.
 ```
+
+The table below names the AWS and Azure product for each hop.
 
 | Hop | What it does | AWS | Azure |
 |-----|--------------|-----|-------|

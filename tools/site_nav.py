@@ -10,6 +10,8 @@ from __future__ import annotations
 import html
 import re
 
+import site_anim as A
+
 AWAIT = "Awaiting input from the owning team"
 PROPOSED = "Proposed, not yet approved by Cubic"
 
@@ -200,6 +202,35 @@ a.gl:hover::after,a.gl:focus::after{opacity:1;transform:none}
 .aud-steps label{display:flex;gap:10px;align-items:center;cursor:pointer}
 .aud-steps input{width:18px;height:18px;accent-color:#132b5a}
 .aud-steps input:checked+a{text-decoration:line-through;color:#6b778c}
+.an-here{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;font-size:12.5px;font-weight:700;color:#132b5a;background:#eaf6c9;border-radius:14px;padding:3px 12px}
+.an-here i{width:9px;height:9px;border-radius:50%;background:#2e9d4a;animation:an-ping 1.8s infinite}
+@keyframes an-ping{0%{box-shadow:0 0 0 0 rgba(46,157,74,.55)}100%{box-shadow:0 0 0 9px rgba(46,157,74,0)}}
+.an-map{margin:6px 0 12px}.an-map ol{list-style:none;margin:0;padding:0;display:flex;align-items:center;position:relative}
+.an-map li{flex:1;position:relative;display:flex;justify-content:center;opacity:0;animation:an-pop .4s ease forwards;animation-delay:calc(var(--i)*60ms)}
+.an-map li::before{content:"";position:absolute;left:-50%;right:50%;top:50%;height:3px;background:#dfe1e6;z-index:0}
+.an-map li:first-child::before{display:none}
+.an-map a{position:relative;z-index:1;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #c7d3ea;color:#6b778c;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s}
+.an-map a i{font-style:normal}.an-map a:hover{transform:scale(1.2);text-decoration:none}
+.an-map a.done{background:var(--navy,#132b5a);border-color:var(--navy,#132b5a);color:#fff}
+.an-map li:has(a.done)::before,.an-map li:has(a.cur)::before{background:var(--navy,#132b5a)}
+.an-map a.cur{background:var(--hl,#aadc24);border-color:var(--navy,#132b5a);color:var(--navy,#132b5a);transform:scale(1.3);animation:an-pulse 1.8s infinite}
+.an-map-t{display:block;margin-top:6px;font-size:12.5px;color:#5e6c84;font-weight:600}
+@keyframes an-pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.an-rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:15;padding:8px 0}
+.an-rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;position:relative;z-index:1}
+.an-rail::before{content:"";position:absolute;left:50%;top:14px;bottom:14px;width:3px;margin-left:-1.5px;background:#dfe1e6;border-radius:2px}
+.an-rail-fill{position:absolute;left:50%;top:14px;width:3px;margin-left:-1.5px;background:var(--hl,#aadc24);border-radius:2px;height:calc((100% - 28px)*var(--p,0));transition:height .25s}
+.an-rail a{display:flex;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #c7d3ea;color:#6b778c;font-size:10px;font-weight:700;align-items:center;justify-content:center;transition:transform .2s}
+.an-rail a:hover{transform:scale(1.25);text-decoration:none}.an-rail a.done{background:var(--navy,#132b5a);border-color:var(--navy,#132b5a);color:#fff}
+.an-rail a.cur{background:var(--hl,#aadc24);border-color:var(--navy,#132b5a);color:var(--navy,#132b5a);transform:scale(1.35)}
+.an-rail b{font-weight:700}
+@media(max-width:1250px){.an-rail{display:none}}
+body.an-enter-fwd main{animation:an-fwd .32s ease}body.an-enter-back main{animation:an-back .32s ease}body.an-enter main{animation:an-fade .3s ease}
+body.an-leave main{opacity:0;transform:translateX(-14px);transition:opacity .2s,transform .2s}body.an-leave-back main{transform:translateX(14px)}
+@keyframes an-fwd{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes an-back{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes an-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.an-map li{opacity:1;animation:none}body main{animation:none!important}}
 """
 
 JS = r"""
@@ -218,6 +249,15 @@ document.querySelectorAll(".aud-steps input").forEach(function(c){c.onchange=fun
  if(c.checked&&k<0)v.push(i);if(!c.checked&&k>=0)v.splice(k,1);put(a,v);paint(a)}});
 document.querySelectorAll(".aud-steps a").forEach(function(l){l.addEventListener("click",function(){var a=l.dataset.a,v=get(a),i=+l.dataset.i;if(v.indexOf(i)<0){v.push(i);put(a,v)}})});
 var first=document.querySelector(".aud-tab"),last=st.getItem(K+"last");show(last&&document.querySelector('.aud-tab[data-a="'+last+'"]')?last:(first&&first.dataset.a))})();
+(function(){var d=document,st=window.sessionStorage;var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var rail=d.querySelector(".an-rail"),map=d.querySelector(".an-map"),cur=+((rail||map||{dataset:{}}).dataset.cur||0);
+var last=0;try{last=+(st.getItem("an-step")||0);if(cur)st.setItem("an-step",String(cur))}catch(e){}
+if(!reduce){d.body.classList.add(cur&&last&&cur>last?"an-enter-fwd":cur&&last&&cur<last?"an-enter-back":"an-enter")}
+if(rail){var fill=function(){var h=d.documentElement,max=h.scrollHeight-h.clientHeight;rail.style.setProperty("--p",max>0?Math.min(1,h.scrollTop/max):0)};
+ window.addEventListener("scroll",fill,{passive:true});fill()}
+if(!reduce){d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".an-map a,.an-rail a,.nv-nav a,.nv-next a");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||a.target==="_blank")return;
+ var n=+(a.dataset.n||0),back=n&&cur&&n<cur||a.classList.contains("prev");e.preventDefault();d.body.classList.add("an-leave");if(back)d.body.classList.add("an-leave-back");
+ setTimeout(function(){window.location.href=a.href},200)})}})();
 """
 
 
@@ -354,6 +394,8 @@ class Nav:
         self.t = mk("n:teams", "Teams", "teams/index.html", True)
         self.team_pages = [mk(f"n:team:{t['slug']}", t["name"], f"teams/{t['slug']}.html") for t in TEAMS]
         self.std = mk("n:standards", "Standards by stage", "standards/index.html", True)
+        self.comp = mk("n:components", "Animated components", "components/index.html")
+        self.comp.html_body = self._components_html()
         self.j.html_body = self._journey_html()
         for i, pg in enumerate(self.stage_pages):
             pg.html_body = self._stage_html(i, pg)
@@ -387,8 +429,7 @@ class Nav:
 
     def _stage_html(self, i, pg) -> str:
         s = STAGES[i]
-        ribbon = '<div class="ribbon"><span class="lbl">Step</span>' + "".join(
-            f'<a href="{self.rel_link(pg, sp.out)}"{" class=on" if j == i else ""}>{j+1}</a>' for j, sp in enumerate(self.stage_pages)) + "</div>"
+        ribbon = self.rail(pg, i) + self.here(pg) + self.minimap(pg, i)
         confirmed = [tm["slug"] for tm in TEAMS if s["slug"] in tm["stages"]]
         teams = ", ".join(f'<a href="{self.rel_link(pg, self.team_pages[[t["slug"] for t in TEAMS].index(k)].out)}">{esc(TEAM_BY[k]["name"])}</a>' for k in confirmed)
         read = "".join(f"<li>{self.link(pg, r)}</li>" for r in s["pages"] if r in self.by_rel)
@@ -466,6 +507,13 @@ class Nav:
             + (f"<h2>Which steps the team works in</h2><ul>{stg}</ul>" if stg else "")
             + f"<h2>How AI helps the team</h2><p>AI is proposed for every step on the <a href=\"{self.rel_link(pg, self.j.out)}\">journey page</a>. <span class='nv-prop'>{PROPOSED}</span></p>")
 
+    def _components_html(self) -> str:
+        out = ("<p>This page shows the four animated blocks that authors can use in any page. Each example below is an illustration of the syntax and is not a statement about Cubic. "
+               "The full syntax is in the file docs/animated-blocks.md in the repository.</p>")
+        for kind, title, spec in A.SAMPLES:
+            out += f"<h2>{esc(title)}</h2>" + A.render(kind, spec) + f"<details><summary>The text that produces it</summary><pre>{esc(kind + chr(10) + spec)}</pre></details>"
+        return out
+
     def _standards_html(self) -> str:
         pg = self.std
         out = ("<p>Every engineering rule protects one step of the journey. This page lists the rules step by step, so an engineer who is working on a step finds all its rules in one place. "
@@ -483,6 +531,29 @@ class Nav:
                 f'<li><a href="{self.rel_link(pg, p.out)}">{esc(p.title)}</a></li>' for p in rest) + "</ul>"
         return out
 
+
+    # ------------------------------------------------------------------ animated navigation
+    def minimap(self, cur, i) -> str:
+        nodes = "".join(
+            f'<li style="--i:{k}"><a href="{self.rel_link(cur, sp.out)}" data-n="{k + 1}" title="{esc(STAGES[k]["name"])}" aria-label="Step {k + 1}: {esc(STAGES[k]["name"])}"'
+            f'{" aria-current=step" if k == i else ""} class="{"cur" if k == i else ("done" if k < i else "")}"><i>{k + 1}</i></a></li>'
+            for k, sp in enumerate(self.stage_pages))
+        return (f'<nav class="an-map" aria-label="The ten journey steps" data-cur="{i + 1}"><ol>{nodes}</ol>'
+                f'<span class="an-map-t">Step {i + 1} of {len(STAGES)}: {esc(STAGES[i]["name"])}</span></nav>')
+
+    def rail(self, cur, i) -> str:
+        dots = "".join(f'<li><a href="{self.rel_link(cur, sp.out)}" data-n="{k + 1}" title="{k + 1}. {esc(STAGES[k]["name"])}" aria-label="Step {k + 1}: {esc(STAGES[k]["name"])}"'
+                       f' class="{"cur" if k == i else ("done" if k < i else "")}"><b>{k + 1}</b></a></li>' for k, sp in enumerate(self.stage_pages))
+        return f'<aside class="an-rail" aria-label="Journey progress" data-cur="{i + 1}"><i class="an-rail-fill"></i><ol>{dots}</ol></aside>'
+
+    def here(self, cur) -> str:
+        sec = self.section_of(cur)
+        label = next((l for k, l, q in TOP if k == sec), "")
+        step = ""
+        if cur.kind == "handbook" and cur.id[2:] in self.stage_of:
+            k = self.stage_of[cur.id[2:]][0]
+            step = f" &middot; Step {k + 1} of {len(STAGES)}: {esc(STAGES[k]['name'])}"
+        return f'<span class="an-here"><i></i>You are here: {esc(label)}{step}</span>'
 
     # ------------------------------------------------------------------ site-wide additions
     def _glossary_terms(self):
@@ -568,11 +639,11 @@ class Nav:
         if cur.kind != "handbook" or cur.is_index:
             return ""
         mins = f'<p class="nv-read">About {read_minutes(cur.md)} min read</p>'
+        here = self.here(cur)
         if cur.id[2:] not in self.stage_of:
-            return mins + self.DRAFT
-        idx = self.stage_of[cur.id[2:]]
-        chips = "".join(f'<a href="{self.rel_link(cur, self.stage_pages[i].out)}">{i+1}. {esc(STAGES[i]["name"])}</a>' for i in idx)
-        return mins + self.DRAFT + f'<div class="ribbon"><span class="lbl">Journey step</span>{chips}</div>'
+            return here + mins + self.DRAFT
+        i = self.stage_of[cur.id[2:]][0]
+        return self.rail(cur, i) + here + self.minimap(cur, i) + mins + self.DRAFT
 
     def menu(self, cur) -> str:
         sec = self.section_of(cur)

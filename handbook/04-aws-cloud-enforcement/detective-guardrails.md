@@ -44,62 +44,45 @@ A Security Hub dashboard with 14,000 open findings is not a control, it is a lia
 
 ### Detection pipeline
 
-```mermaid
-flowchart TB
-  subgraph R1[" "]
-    direction LR
-    N1["<i>Sources</i><br/><b>CloudTrail org trail, VPC Flow Logs, DNS logs</b>"]
-    N2["<i>Detection</i><br/><b>GuardDuty</b>"]
-    N3["<i>Aggregation (Audit account)</i><br/><b>Security Hub</b>"]
-    N1 --> N2 --> N3
-  end
-  style R1 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  subgraph R2[" "]
-    direction LR
-    N4["<b>AWS Config in all accounts</b>"]
-    N5["<b>Config rules</b>"]
-    N6["<b>Security Hub</b>"]
-    N4 --> N5 --> N6
-  end
-  style R2 fill:none,stroke:none
-  style N4 fill:#DEEBFF,stroke:#0052CC
-  style N5 fill:#DEEBFF,stroke:#0052CC
-  style N6 fill:#DEEBFF,stroke:#0052CC
-  N1 ~~~ N4
-  subgraph R3[" "]
-    direction LR
-    N7["<b>Inspector, Macie, Access Analyzer</b>"]
-    N8["<b>Security Hub</b>"]
-    N7 --> N8
-  end
-  style R3 fill:none,stroke:none
-  style N7 fill:#DEEBFF,stroke:#0052CC
-  style N8 fill:#DEEBFF,stroke:#0052CC
-  N4 ~~~ N7
-  subgraph R4[" "]
-    direction LR
-    N9["<b>EventBridge rule (severity >= MEDIUM)</b>"]
-  end
-  style R4 fill:none,stroke:none
-  style N9 fill:#172B4D,color:#fff,stroke:#172B4D
-  N7 ~~~ N9
-  subgraph R6[" "]
-    direction LR
-    N10["<i>Routing Lambda</i><br/><b>Routing Lambda</b><br/>owner tag to Jira + chat"]
-    N11["<i>SSM auto-remediation</i><br/><b>SSM auto-remediation</b><br/>allow-listed classes"]
-    N12["<i>Pager</i><br/><b>Pager</b><br/>Critical"]
-    N10 --> N11 --> N12
-  end
-  style R6 fill:none,stroke:none
-  style N10 fill:#DEEBFF,stroke:#0052CC
-  style N11 fill:#DEEBFF,stroke:#0052CC
-  style N12 fill:#DEEBFF,stroke:#0052CC
-  N9 ~~~ N10
-```
+The flow below follows a signal from the AWS source that records it, through Security Hub in the Audit account, to a ticket, an automatic fix or a page.
 
+```flow
+title: From a signal to a fix
+caption: Everything lands in Security Hub in the Audit account; severity Medium and above is routed to the owning team. Click a stage for details.
+lanes: Sources | Detection and aggregation | Response
+stage: Collect signals
+  lane: Sources
+  icon: cloud
+  purpose: The organization CloudTrail trail, VPC Flow Logs, DNS logs and AWS Config in all accounts record what happens.
+stage: Detect
+  lane: Detection and aggregation
+  icon: shield
+  purpose: GuardDuty, Config rules, Inspector, Macie and Access Analyzer turn signals into findings.
+stage: Aggregate in Security Hub
+  lane: Detection and aggregation
+  icon: chart
+  purpose: All findings land in Security Hub in the Audit account, in a single home Region through cross-Region aggregation.
+  artifact: Findings with a first-observed time
+stage: Route by severity
+  lane: Detection and aggregation
+  icon: flag
+  purpose: An EventBridge rule passes findings of severity Medium and above to the routing Lambda.
+  gate: Severity is Medium or higher
+stage: Route to the owner
+  lane: Response
+  icon: tasks
+  purpose: The routing Lambda uses the owner tag to open a Jira ticket and a chat message.
+  owner: Owning team
+stage: Auto-remediate
+  lane: Response
+  icon: run
+  purpose: Systems Manager automation fixes allow-listed classes of finding.
+stage: Page for Critical
+  lane: Response
+  icon: launch
+  purpose: Critical findings page the on-call engineer.
+  gate: Critical SLA of 24 hours
+```
 
 All findings land in the Audit account in a single home Region (TBD) through cross-Region aggregation. Teams read their findings through a filtered view per account, and a read-only role is assigned to every engineer by group.
 

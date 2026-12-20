@@ -46,34 +46,47 @@ A Defender for Cloud dashboard with thousands of open recommendations is a liabi
 
 ### The detection stack
 
-**Azure detection and routing**
+The flow below shows how a signal travels from an Azure source to a fixed finding, and how the weekly findings-age report closes the loop.
 
-```mermaid
-flowchart TB
-  subgraph R1[" "]
-    direction LR
-    N1["<b>Sources</b><br/>Activity Log, resource logs, Entra ID, Defender plans"]
-    N2["<b>Collect</b><br/>diagnostic settings to central Log Analytics"]
-    N3["<b>Detect</b><br/>Policy compliance, Defender for Cloud, Sentinel rules"]
-    N4["<b>Route</b><br/>alert processing rules and action groups"]
-    N5["<b>Fix</b><br/>owner ticket, auto-remediate, escalate"]
-    N1 --> N2 --> N3 --> N4 --> N5
-  end
-  style R1 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  style N4 fill:#DEEBFF,stroke:#0052CC
-  style N5 fill:#DEEBFF,stroke:#0052CC
-  subgraph R2[" "]
-    direction LR
-    N6["<b>Weekly findings-age report to the business review</b>"]
-  end
-  style R2 fill:none,stroke:none
-  style N6 fill:#172B4D,color:#fff,stroke:#172B4D
-  N1 ~~~ N6
+```flow
+title: From signal to fixed finding
+caption: Every alert carries an owner, and the weekly report shows how old the findings are. Click a stage for details.
+lanes: Azure sources | Central workspace | People
+stage: Generate signals
+  lane: Azure sources
+  icon: cloud
+  purpose: The Activity Log, resource logs, Entra ID and Defender plans produce the raw signals.
+  owner: Azure platform
+stage: Collect
+  lane: Central workspace
+  icon: doc
+  purpose: Diagnostic settings send logs and metrics to the central Log Analytics workspace.
+  owner: Platform team
+stage: Detect
+  lane: Central workspace
+  icon: shield
+  purpose: Policy compliance, Defender for Cloud and Sentinel rules turn signals into findings and incidents.
+  owner: Platform security
+stage: Route
+  lane: Central workspace
+  icon: flag
+  purpose: Alert processing rules and action groups send each finding to its owner from the subscription registry.
+  owner: Platform team
+  gate: Critical and High alerts reach a human within 5 minutes
+stage: Fix
+  lane: People
+  icon: build
+  purpose: The owner works a ticket, the finding is auto-remediated, or it is escalated.
+  owner: Owning team
+stage: Report
+  lane: People
+  icon: chart
+  purpose: A weekly findings-age report goes to the business review.
+  owner: Platform team
+  link: 08-operating-rhythm-and-metrics/weekly-business-review.md
 ```
 
+The table below says which product answers which question.
 
 | Product | Answers the question | System of record for |
 |---------|----------------------|----------------------|

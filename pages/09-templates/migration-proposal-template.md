@@ -38,6 +38,44 @@ For a move of Azure workloads to AWS, also fill in the table below and follow [A
 | Cutover and rollback | Link the Cutover plan and Rollback sections below |
 | Owner | TBD |
 
+The flow below shows the order in which a migration proposal is written and carried out, from assessing what exists to decommissioning the old system; the sections of the template follow the same order.
+
+```flow
+title: Migration proposal, from assess to decommission
+caption: Assess before you design, and set the decommission date up front. Click a stage for details.
+stage: Assess
+  icon: chart
+  purpose: Record the current state, the behaviors to preserve and the consumer inventory, using log analysis of the last 90 days.
+  artifact: Consumer inventory and risks
+  gate: Undocumented callers have been searched for
+stage: Approach
+  icon: plan
+  purpose: Choose an incremental pattern and justify any big-bang move in writing; sequence the waves.
+  artifact: Pattern, waves and routing design
+stage: Data migration
+  icon: cloud
+  purpose: Choose the method, test throughput at representative volume and plan reconciliation with counts, checksums and a mismatch threshold.
+  gate: Reconciliation method and mismatch threshold exist
+stage: Dual run
+  icon: test
+  purpose: Run old and new together for a planned duration, compare outputs against a parity target and include the stability window.
+stage: Cutover
+  icon: launch
+  purpose: Ramp traffic in steps with hold times, against go and no-go criteria in numbers, with named roles and a point of no return.
+  gate: Go criteria met
+stage: Rollback
+  icon: flag
+  purpose: Numeric triggers with a decider, an action and a time to execute, rehearsed before cutover and kept open for a rollback window.
+  gate: Triggers, thresholds, decider and rehearsal date are written
+stage: Decommission
+  icon: check
+  purpose: Shut down writes, reads, compute and storage in order, archive data, remove DNS, alarms, roles, secrets and pipelines, and verify the cost reclaimed on the invoice.
+  gate: A decommission date is set, within 90 days of cutover
+  link: 06-architecture-governance/migration-playbook.md
+```
+
+The template below has a section for each stage.
+
 ## Template
 
 ```markdown

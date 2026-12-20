@@ -42,6 +42,22 @@ The name is `CY`, then two digits for the year, then `Q` and the quarter number.
 
 Use the name exactly. Do not write "Q4" alone. Teams that mix fiscal and calendar quarters lose weeks to mix-ups.
 
+Three quarters overlap, and in CY26 Q4 engineering validates the CY26 Q3 build and works on CY27 Q1 scope while PI (program increment) planning runs once each quarter.
+
+```timeline
+title: The quarters overlap
+caption: In CY26 Q4, engineering validates CY26 Q3 and works on CY27 Q1.
+now: CY26 Q4
+quarter: CY26 Q3 | Proven | Its build is validated and made ready for launch in CY26 Q4.
+quarter: CY26 Q4 | Now | Engineering validates CY26 Q3, does the work planned for CY27 Q1 and holds PI planning.
+quarter: CY27 Q1 | Prepare | Its scope is worked on in CY26 Q4, from the EWPs agreed at the last PI planning.
+marker: CY26 Q3 | PI planning | One planning event per quarter. Its timing inside the quarter is TBD.
+marker: CY26 Q4 | PI planning | One planning event per quarter. Its timing inside the quarter is TBD.
+marker: CY27 Q1 | PI planning | One planning event per quarter. Its timing inside the quarter is TBD.
+```
+
+Each quarter holds three streams, so plan validation capacity before you promise build capacity.
+
 ## Three things in every quarter
 
 **What CY26 Q4 holds**

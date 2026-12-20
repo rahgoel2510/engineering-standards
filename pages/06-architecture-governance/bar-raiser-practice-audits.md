@@ -160,11 +160,28 @@ Each action has one named owner on the team (or an outside owner if the fix is a
 
 ### Rollout in three steps
 
-| Step | What happens | Exit signal |
-|------|--------------|-------------|
-| 1. Pilot | Two volunteer teams are audited by two Bar Raisers from other teams. Checklist and template are tried and fixed. Timing TBD. | Both teams say the audit was useful; checklist is updated |
-| 2. Widen | More teams opt in; Bar Raisers calibrate across reports; the first ARC theme review is held. | Reports are consistent across Bar Raisers; follow-up actions are closing |
-| 3. Regular rhythm | Every team has a quarterly audit; themes feed ARC and PI planning; the program is reviewed annually. | Annual review (see the charter) confirms the audits are worth their cost |
+The flow below shows the three-step rollout of practice audits, from a two-team pilot to a regular quarterly rhythm.
+
+```flow
+title: Rolling out practice audits
+caption: Each step moves on only when its exit signal is met. Click a step for details.
+stage: Pilot
+  icon: test
+  purpose: Two volunteer teams are audited by two Bar Raisers from other teams, and the checklist and template are tried and fixed.
+  owner: Bar Raisers
+  gate: Both teams say the audit was useful and the checklist is updated
+stage: Widen
+  icon: people
+  purpose: More teams opt in, Bar Raisers calibrate across reports, and the first ARC theme review is held.
+  owner: Bar Raisers
+  gate: Reports are consistent across Bar Raisers and follow-up actions are closing
+stage: Regular rhythm
+  icon: run
+  purpose: Every team has a quarterly audit, themes feed ARC and PI planning, and the program is reviewed annually.
+  owner: Bar Raisers
+  gate: The annual review confirms the audits are worth their cost
+  link: 06-architecture-governance/bar-raiser-program-charter.md
+```
 
 ## Trade-offs and decisions
 

@@ -41,6 +41,47 @@ A service shows CPU at 40 percent, zero 5xx errors and green health checks while
 
 ## How it works
 
+The flow below follows a service objective (SLO) from the definition of a customer-facing signal (the service level indicator, SLI) to the weekly budget review.
+
+```flow
+title: From a customer signal to a budget decision
+caption: A page comes from the budget burning, not from a cause such as high CPU. Click a stage for details.
+lanes: Service team | Monitoring | On-call
+stage: Define the SLI and SLO
+  lane: Service team
+  icon: plan
+  purpose: Pick the ratio of good events to valid events, then set a target, window and owner in the SLO registry.
+  owner: Service owner
+  artifact: SLO registry entry
+stage: Measure
+  lane: Monitoring
+  icon: chart
+  purpose: Emit the four golden signals as metrics, with traces and structured logs to locate and explain problems.
+  owner: Service team
+  artifact: Dashboards and alarms as code
+stage: Detect burn
+  lane: Monitoring
+  icon: flag
+  purpose: Multi-window burn-rate alarms page fast on severe burn and open a ticket on gentle burn.
+  owner: Monitoring
+  artifact: Burn-rate alarm
+stage: Respond
+  lane: On-call
+  icon: run
+  purpose: A human acts on an actionable page, following the linked runbook.
+  owner: On-call engineer
+  artifact: Runbook
+stage: Review the budget
+  lane: Service team
+  icon: review
+  purpose: Review error-budget burn weekly and apply the policy for the budget remaining.
+  owner: Service team
+  gate: Reliability work takes priority below 25 percent budget remaining
+  link: 08-operating-rhythm-and-metrics/weekly-business-review.md
+```
+
+Metrics detect, traces locate and logs explain, as the next section details.
+
 ### Three pillars, and what each is for
 
 | Signal | Answers | Cost profile | Default retention |

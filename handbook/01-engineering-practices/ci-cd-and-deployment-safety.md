@@ -40,58 +40,24 @@ A team deploys on Friday afternoon to all regions at once. A configuration chang
 
 ### Pipeline stages
 
-```mermaid
-flowchart TB
-  subgraph R0[" "]
-    direction LR
-    N1["<b>commit</b>"]
-    N2["<b>build</b>"]
-    N3["<b>unit, static, SAST</b>"]
-    N4["<b>package + sign</b>"]
-    N5["<b>deploy to test</b>"]
-    N1 --> N2 --> N3 --> N4 --> N5
-  end
-  style R0 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  style N4 fill:#DEEBFF,stroke:#0052CC
-  style N5 fill:#DEEBFF,stroke:#0052CC
-  subgraph R1[" "]
-    direction LR
-    N6["<b>integration + contract</b>"]
-    N7["<b>deploy to pre-prod (prod-like)</b>"]
-    N8["<b>load / smoke</b>"]
-    N6 --> N7 --> N8
-  end
-  style R1 fill:none,stroke:none
-  style N6 fill:#DEEBFF,stroke:#0052CC
-  style N7 fill:#DEEBFF,stroke:#0052CC
-  style N8 fill:#DEEBFF,stroke:#0052CC
-  N1 ~~~ N6
-  subgraph R3[" "]
-    direction LR
-    N9["<i>Bake 30 min</i><br/><b>Prod one-box</b><br/>1 host or 1 cell, 1-5% traffic"]
-    N10["<i>Bake 30 min</i><br/><b>Wave 1</b><br/>1 region / 10% cells"]
-    N11["<i>Bake 30 min</i><br/><b>Wave 2</b><br/>25-50% cells"]
-    N12["<i>Bake 60 min</i><br/><b>Wave 3</b><br/>remainder"]
-    N9 --> N10 --> N11 --> N12
-  end
-  style R3 fill:none,stroke:none
-  style N9 fill:#DEEBFF,stroke:#0052CC
-  style N10 fill:#DEEBFF,stroke:#0052CC
-  style N11 fill:#DEEBFF,stroke:#0052CC
-  style N12 fill:#DEEBFF,stroke:#0052CC
-  N6 ~~~ N9
-  subgraph R4[" "]
-    direction LR
-    N13["<b>Any alarm triggers auto-rollback and a page</b>"]
-  end
-  style R4 fill:none,stroke:none
-  style N13 fill:#172B4D,color:#fff,stroke:#172B4D
-  N9 ~~~ N13
+Every change passes the gates below, from a merged commit to the last production wave; static application security testing (SAST) runs with the build, and any alarm during a bake triggers automatic rollback and a page.
+
+```gates
+title: A change on its way to production
+caption: Every gate is shown pending because this is the standard path, not a run. A failed gate or alarm stops promotion and rolls back.
+gate: Merged commit | pending | The change merges through a reviewed pull request; the pipeline starts from that commit only.
+gate: Build and static checks | pending | Build the artifact once, then run unit tests, static checks and SAST.
+gate: Package and sign | pending | The artifact is packaged, signed and promoted unchanged through every environment.
+gate: Test environment | pending | Deploy to test, then run integration and contract tests.
+gate: Pre-prod | pending | Deploy to a prod-like environment and run load and smoke tests.
+gate: Prod one-box | pending | One host or one cell, 1 to 5 percent of traffic, 30 minute bake.
+gate: Wave 1 | pending | One region or about 10 percent of cells, 30 minute bake.
+gate: Wave 2 | pending | 25 to 50 percent of cells, 30 minute bake.
+gate: Wave 3 | pending | The remainder, 60 minute bake before declaring done.
+outcome: Any alarm during a bake triggers automatic rollback and a page.
 ```
 
+The bake times and gating signals for each wave are in the table below.
 
 ### Default bake times and wave sizes
 

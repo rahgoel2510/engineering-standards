@@ -133,6 +133,41 @@ flowchart TB
 ```
 
 
+The flow below follows one file from upload to availability; the diagram above keeps the full component detail.
+
+```flow
+title: One file, from upload to available
+caption: The client writes straight to S3, and nothing is served until the scan says clean. Click a stage for details.
+lanes: Client | Upload API and S3 | Processing workflow
+stage: Start the upload
+  lane: Client
+  icon: inbox
+  purpose: The client posts to the upload API, which returns pre-signed URLs and keeps a session in DynamoDB.
+stage: Upload parts directly
+  lane: Upload API and S3
+  icon: cloud
+  purpose: The client puts the file or its parts straight into the encrypted staging bucket, which has no public access.
+stage: Validate
+  lane: Processing workflow
+  icon: check
+  purpose: Check the size and the magic bytes against the claimed type.
+stage: Scan for malware
+  lane: Processing workflow
+  icon: shield
+  purpose: An isolated worker with no network egress scans the file.
+  gate: Clean files are copied to the clean bucket; others are quarantined and marked rejected
+stage: Process variants
+  lane: Processing workflow
+  icon: build
+  purpose: Create thumbnails, previews and video transcodes, then write the variants and set the status to available.
+stage: Announce and serve
+  lane: Upload API and S3
+  icon: launch
+  purpose: Emit a file-available event, and serve downloads from the clean bucket through CloudFront.
+```
+
+The client can use the file only once its status reads available.
+
 ## Deep dives
 
 ### 1. Pre-signed URLs and multipart upload

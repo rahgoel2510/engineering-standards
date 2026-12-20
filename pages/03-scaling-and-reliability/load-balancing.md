@@ -72,6 +72,20 @@ Decision rule: HTTP or gRPC means ALB. Anything else, or a hard need for static 
 | Ring hash (Envoy) | Consistent hash with many virtual nodes per host | Smooth distribution with weights | Slower to rebuild; imbalance at small host counts | Session affinity without cookies |
 | Maglev | Lookup table built by permutation preference | Very even spread, fast lookup, minimal disruption | Table rebuild cost; not exact minimal reshuffle | High-throughput L4 and Envoy maglev policy |
 
+The cards below pick out the algorithms most teams choose between; the table above lists all eight.
+
+```compare
+title: Choose a balancing algorithm
+caption: Start from the request shape: short and uniform, long-lived, or tied to a key.
+option: Round robin | The next target in rotation. | Simple and even for uniform short requests | Ignores request cost and host speed
+option: Least outstanding requests | The fewest in-flight requests. | Naturally avoids slow or failing hosts; default for ALB HTTP services | Needs per-request accounting
+option: Least connections | The fewest open connections. | Adapts to long-lived connections such as TCP and WebSocket | Counts connections, not work
+option: Power of two choices | Sample two targets at random and send to the less loaded. | Near-optimal with little state; good for client-side and mesh balancing | Needs a load signal
+option: Consistent hashing | A hash of the key maps to a node on a ring. | Cache and shard affinity with minimal reshuffle | Hot keys and uneven arcs unless virtual nodes are used
+```
+
+The two paragraphs below explain why the last two algorithms work.
+
 Why P2C works: if you choose a random target, the maximum load on any server is about log n / log log n times the average. If you sample two and pick the lesser, it drops to about log log n, an exponential improvement, with almost no state. This is the algorithm to reach for when you cannot see global load.
 
 Consistent hashing detail: map each node to many points (100 to 200 virtual nodes) on a ring. A key goes to the first node clockwise. Adding or removing a node moves only about 1/N of keys, versus nearly all with `hash(key) mod N`. Bounded-load variants cap any node at (1 + epsilon) times the average to survive hot keys.

@@ -40,6 +40,52 @@ A team's deploys slow from 20 minutes to 3 hours over two years as the build acc
 
 ## How it works
 
+The flow below shows how one debt item travels from the pull request that creates it to the weekly business review (WBR) where its paydown is tracked.
+
+```flow
+title: The life of a debt item
+caption: Debt is logged when it is created, scored, funded from reserved capacity and reviewed every quarter. Click a stage for details.
+lanes: Engineer | Team | Leadership
+stage: Log the shortcut
+  lane: Engineer
+  icon: code
+  purpose: Any shortcut taken knowingly becomes a debt item with a repayment date at the time of the PR.
+  owner: Author of the change
+  artifact: Debt register item
+stage: Score it
+  lane: Team
+  icon: estimate
+  purpose: Score impact, frequency, risk and effort on a 1 to 5 scale and compute priority.
+  owner: Team
+  artifact: Scored register
+stage: Prioritize
+  lane: Team
+  icon: tasks
+  purpose: The top 5 items are always staffed or explicitly deferred with a reason.
+  owner: Team
+  gate: Top 5 staffed or deferred with a reason
+stage: Fund from reserved capacity
+  lane: Leadership
+  icon: people
+  purpose: At least 20 percent of capacity is reserved for debt, operational work and reliability and is visible in planning.
+  owner: Manager
+  artifact: Capacity allocation
+stage: Pay down
+  lane: Engineer
+  icon: build
+  purpose: Fix the item in the reserved capacity or alongside related feature work; large efforts go through design review.
+  owner: Owning engineer
+stage: Review quarterly
+  lane: Leadership
+  icon: review
+  purpose: Review the register each quarter and track the top items in the WBR.
+  owner: Team and manager
+  artifact: Quarterly review record
+  link: 08-operating-rhythm-and-metrics/weekly-business-review.md
+```
+
+The sections below define the debt types, the scoring rubric, capacity allocation and the metrics.
+
 ### Types of debt
 
 | Type | Example | Interest paid as |

@@ -77,6 +77,33 @@ flowchart TB
 ```
 
 
+## The gates a fast lane change still passes
+
+A fast lane change drops the heavy paperwork but still walks through these gates, so the speed comes with a record.
+
+```gates
+title: A fast lane change on its way to production
+caption: A sample hotfix: every gate stays, and the review after the fact is the one still pending.
+gate: Work item | pass | A work item exists, even if it is created after the fix.
+gate: Review | pass | A reviewer who is not the author approves, and the approver is never the author.
+gate: Tests and scans | pass | The same automated tests and security scans as any other change.
+gate: Rollback stated | pass | A hotfix states how to roll it back before it is deployed.
+gate: Pipeline deploy | pass | The change goes out through the deployment pipeline.
+gate: Review after the fact | pending | Every hotfix gets a short review within a time limit that is TBD.
+outcome: The fix is live with a record, and the review after the fact closes the loop.
+```
+
+The next block compares the two routes, so you can see what the fast lane gives up.
+
+```compare
+title: Full flow or fast lane
+caption: The fast lane buys speed for small work, and doubt always moves work back to the full flow.
+option: Full flow | Triage, EWP, design and estimate, then build under a capability. | The Program team owns the outcome; Covers new behaviour, shared contracts, one-way doors and data migrations; Leaves a full trace from EWR to release | Reads as slow for small work; A flow that is too slow gets bypassed
+option: Fast lane | Keeps the safety gates and drops the heavy paperwork. | Speed with a record; Every pipeline gate still applies; Hotfixes get a review afterwards | Not for one-way doors, shared contracts, data migrations or new customer-visible behaviour; Size limit is TBD, an illustrative start is 3 engineer-days; Cap per team per quarter is TBD
+```
+
+Use the fast lane only for work that qualifies, and use the full flow when unsure.
+
 ## Minimum evidence for each type
 
 | Type | Minimum evidence |

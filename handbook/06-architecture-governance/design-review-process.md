@@ -70,16 +70,71 @@ Production Readiness Reviews and Correction of Errors reviews are separate and f
 
 ### Timeline from submission to decision
 
-```text
-T-10  Author drafts; early feedback from peers and sponsor (optional "pre-read")
-T-5   Submission deadline (complete narrative + review level + door classification)
-T-5   Secretary checks completeness within 1 business day; incomplete = returned
-T-4   Reviewers assigned; Bar Raiser assigned for R1
-T-4..T-1  Async comments permitted (reviewers may comment before the meeting)
-T0    ARC meeting: silent read, discussion, outcome
-T+2   Decision note published (outcome, conditions, owners, dissent)
-T+5   ADR(s) filed; conditions tracked in the register
-T+10  Next ARC meeting after T0: where a design that missed T-5, or was deferred, is heard
+The flow below follows one design from its review level to its filed Architecture Decision Record (ADR), across the author, the reviewers and the Architecture Committee (ARC); R0 and R3 changes leave the path early.
+
+```flow
+title: One design, from review level to ADR
+caption: Follow the design across three lanes; days count from the ARC meeting day (T0). Click a stage for details.
+lanes: Author | Reviewers | Architecture Committee
+stage: Set the review level
+  lane: Author
+  icon: flag
+  purpose: The author sets the review level R0 to R3 using the one-way and two-way door rubric; R0 goes to normal code review and R3 to peer review in the team.
+  owner: Author
+  artifact: Review level and door classification
+  gate: R1 and R2 changes are reviewed before build starts
+  link: 06-architecture-governance/one-way-and-two-way-doors.md
+stage: Draft and pre-read
+  lane: Author
+  icon: doc
+  purpose: The author writes the narrative of at most 6 pages and may ask peers and the sponsor for early feedback.
+  owner: Author
+  artifact: Written narrative from the design document template
+  gate: Complete narrative with review level and door classification
+  link: 09-templates/design-document-template.md
+  detail: Optional pre-read happens around T-10. Slide-only submissions are rejected.
+stage: Submit and intake check
+  lane: Architecture Committee
+  icon: inbox
+  purpose: The narrative is submitted at least 5 business days before the meeting; the ARC secretary checks completeness within 1 business day.
+  owner: ARC secretary
+  artifact: Entry in the review register
+  gate: Incomplete submissions are returned
+stage: Assign reviewers
+  lane: Architecture Committee
+  icon: people
+  purpose: Reviewers are assigned around T-4, and an independent Bar Raiser is assigned for R1.
+  owner: ARC secretary
+  artifact: Named reviewers
+  link: 06-architecture-governance/bar-raising.md
+stage: Comment in writing
+  lane: Reviewers
+  icon: review
+  purpose: Reviewers may comment asynchronously from T-4 to T-1; R2 reviews are decided this way within 5 business days.
+  owner: Reviewers
+  artifact: Inline comments in the document
+  detail: Each comment ends as Resolved, Accepted, Declined or Noted.
+stage: Silent read and discussion
+  lane: Architecture Committee
+  icon: design
+  purpose: At T0 the meeting opens with at least 15 minutes of silent reading, then discusses concern by concern; the Bar Raiser summarizes against the rubric.
+  owner: ARC chair
+  artifact: Rubric scores and dissent
+  gate: One outcome is recorded with an owner for each condition
+stage: Decision note
+  lane: Architecture Committee
+  icon: check
+  purpose: The outcome (approved, approved with conditions, deferred, rejected) is published with conditions, owners and dissent at T+2.
+  owner: ARC secretary
+  artifact: Decision note
+stage: File the ADR
+  lane: Author
+  icon: doc
+  purpose: The author links the ADR from the ADR Log by T+5 and the conditions are tracked in the register.
+  owner: Author
+  artifact: ADR
+  link: 06-architecture-governance/adr-log.md
+  detail: A design that missed the T-5 deadline, or was deferred, is heard at the next ARC meeting after T0.
 ```
 
 T0 is the next bi-weekly meeting at least 5 business days after submission. If it misses T-5, the design waits for the following meeting unless the chair grants an expedite (see SLA).

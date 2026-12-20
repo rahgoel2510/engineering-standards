@@ -34,47 +34,44 @@ A team feels slow. Leaders ask for faster delivery. Without metrics, the team gu
 
 ## The five metrics
 
-**Where each metric sits in the flow**
+The five metrics each watch a different point on the path from EWR to production, and lead time spans all of it.
 
-```mermaid
-flowchart TB
-  subgraph R1[" "]
-    direction LR
-    N1["<b>EWR</b><br/>intake"]
-    N2["<b>EWP</b><br/>design and ROM"]
-    N3["<b>Build</b><br/>work items"]
-    N4["<b>Validate</b><br/>next quarter"]
-    N5["<b>Live</b><br/>production"]
-    N1 --> N2 --> N3 --> N4 --> N5
-  end
-  style R1 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  style N4 fill:#DEEBFF,stroke:#0052CC
-  style N5 fill:#DEEBFF,stroke:#0052CC
-  subgraph R2[" "]
-    direction LR
-    N6["<b>Lead time spans the whole flow</b>"]
-  end
-  style R2 fill:none,stroke:none
-  style N6 fill:#172B4D,color:#fff,stroke:#172B4D
-  N1 ~~~ N6
-  subgraph R3[" "]
-    direction LR
-    N7["<b>ROM accuracy</b><br/>EWP vs actual"]
-    N8["<b>Carry-over rate</b><br/>planned vs finished"]
-    N9["<b>Validation pass rate</b><br/>first time"]
-    N10["<b>Escaped defects</b><br/>found in production"]
-  end
-  style R3 fill:none,stroke:none
-  style N7 fill:#F4F5F7,stroke:#B3BAC5
-  style N8 fill:#F4F5F7,stroke:#B3BAC5
-  style N9 fill:#F4F5F7,stroke:#B3BAC5
-  style N10 fill:#F4F5F7,stroke:#B3BAC5
-  N6 ~~~ N7
+```flow
+title: Where each metric sits in the flow
+caption: Lead time runs across the whole flow, and each of the other four metrics is read at one stage.
+stage: EWR accepted
+  icon: inbox
+  purpose: EWR-to-launch lead time starts when an EWR is accepted.
+  owner: Program team and triage
+  artifact: Date on the EWR record
+  link: 00-delivery-workflow/ewr-intake-and-triage.md
+stage: EWP and ROM
+  icon: estimate
+  purpose: ROM accuracy compares the final effort with the estimated low-to-high range.
+  owner: SA and SE
+  artifact: Share of EWPs inside the range
+  link: 00-delivery-workflow/design-documents-and-rom-estimates.md
+stage: Build under a capability
+  icon: build
+  purpose: Carry-over rate is the share of committed work not finished by quarter end.
+  owner: Engineering manager and TPM
+  artifact: Open items divided by committed items
+  link: 00-delivery-workflow/quarterly-cadence-and-pi-planning.md
+stage: Validate
+  icon: test
+  purpose: Validation pass rate is the share of work items that pass validation the first time.
+  owner: SRE and validation owner
+  artifact: Items passed without being sent back
+  link: 00-delivery-workflow/validation-and-launch-readiness.md
+stage: Live
+  icon: run
+  purpose: Escaped defects are production defects that validation should have caught.
+  owner: Engineering team
+  artifact: Count of defects traced to a release, with the stage that could have caught each
+  detail: Lead time ends when the work goes live. Break it into stage times to see where the time goes.
 ```
 
+Read each number with a note on what changed, and report by team and capability, never by person.
 
 ### 1. EWR-to-launch lead time
 

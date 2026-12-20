@@ -63,16 +63,61 @@ Status: inferred | confirmed by <name> on <date>
 
 ## Step-by-step procedure
 
-1. **Scope.** Pick one repo or service. Write the owner's name and the question: what do we want to know? Record the commit hash you are reading.
-2. **Prepare.** Check the data rules. Create a draft folder, for example `docs/_draft-reverse-engineering/`, outside the official docs. Give the agent read-only access.
-3. **Inventory.** Ask the agent to list the repo's top-level layout, build files, entry points, config files and test folders. This is facts only, with paths.
-4. **Behaviour.** Ask for what the service does: its inputs, outputs, and main flows, each with citations. Run this per entry point, not for the whole repo at once.
-5. **Dependencies.** Ask for every outside thing it talks to: services, queues, databases, buckets, third-party APIs, feature flags, config sources. Each with the file and line where the call or setting appears.
-6. **Operations.** Ask for what exists for running it: logs, metrics, alerts, health checks, deploy files, rollback steps. Then ask what is missing: the runbook gaps.
-7. **Draft intent.** Only now, ask for a draft `intent.md` in the template from [AI-SDLC Boilerplate Starter Repo](ai-sdlc-boilerplate-starter-repo.md). The "problem" and "who it is for" parts are usually inferred. Label them so.
-8. **Check.** A second pass, ideally a separate agent session that has not seen the first, tries to find claims the evidence does not support. See [Agentic PR Review](agentic-pr-review.md) for the same idea.
-9. **Confirm.** The owner and one other engineer go through the claims. Mark each confirmed, corrected or rejected. Corrections are fed back into the draft by a person.
-10. **Publish.** Move confirmed content to the official docs by pull request. Keep "inferred" items in an open-questions list. Record the owner sign-off.
+The flow below shows the ten steps of a read-only reverse-engineering run, from scope to published documents, with the agent drafting and people confirming.
+
+```flow
+title: Reverse-engineering a service, step by step
+caption: The agent drafts and a person confirms; nothing counts as known until a person says so. Click a step for details.
+lanes: Owner and engineers | Agent, read-only
+stage: Scope
+  lane: Owner and engineers
+  icon: flag
+  purpose: Pick one repo or service, write the owner's name and the question, and record the commit hash you are reading.
+  owner: Named owner
+stage: Prepare
+  lane: Owner and engineers
+  icon: shield
+  purpose: Check the data rules, create a draft folder outside the official docs and give the agent read-only access.
+  gate: The repo may be sent to the tool
+  link: 07-ai-engineering/ai-code-security-and-data-rules.md
+stage: Inventory
+  lane: Agent, read-only
+  icon: doc
+  purpose: List the top-level layout, build files, entry points, config files and test folders, as facts with paths.
+stage: Behaviour
+  lane: Agent, read-only
+  icon: code
+  purpose: Describe inputs, outputs and main flows per entry point, each claim with a file and line.
+stage: Dependencies
+  lane: Agent, read-only
+  icon: cloud
+  purpose: List every outside service, queue, database, bucket, API, feature flag and config source, with the file and line where it appears.
+stage: Operations
+  lane: Agent, read-only
+  icon: run
+  purpose: List the logs, metrics, alerts, health checks, deploy files and rollback steps that exist, then the runbook gaps.
+stage: Draft intent
+  lane: Agent, read-only
+  icon: plan
+  purpose: Draft intent.md in the starter repo template, labelling the problem and audience as inferred.
+  artifact: Draft intent.md
+  link: 07-ai-engineering/ai-sdlc-boilerplate-starter-repo.md
+stage: Check
+  lane: Agent, read-only
+  icon: review
+  purpose: A second pass, ideally a separate agent session, tries to find claims the evidence does not support.
+  link: 07-ai-engineering/agentic-pr-review.md
+stage: Confirm
+  lane: Owner and engineers
+  icon: check
+  purpose: The owner and one other engineer mark each claim confirmed, corrected or rejected, and a person feeds corrections into the draft.
+  gate: A human confirms each claim before it enters official docs
+stage: Publish
+  lane: Owner and engineers
+  icon: launch
+  purpose: Move confirmed content to the official docs by pull request, keep inferred items in an open-questions list and record the owner sign-off.
+  owner: Service owner
+```
 
 Expect the agent to need several short sessions, not one big one. Keep each question narrow, so the evidence list stays short enough for a person to check.
 

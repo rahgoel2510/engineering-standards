@@ -47,47 +47,59 @@ Validation answers four questions.
 3. Can we run it? Check monitoring, runbooks and on-call readiness.
 4. Can we undo it? Check the rollback.
 
-**Validation to launch**
+Validation runs through six stages, from collecting the build evidence to a go-live decision and a review after launch. Click a stage for its details.
 
-```mermaid
-flowchart TB
-  subgraph R1[" "]
-    direction LR
-    N1["<b>Collect</b><br/>gather build evidence"]
-    N2["<b>Prove</b><br/>test in a production-like place"]
-    N3["<b>Review</b><br/>production readiness review"]
-    N4["<b>Rollout</b><br/>staged release with stop conditions"]
-    N5["<b>Decide</b><br/>go-live decision"]
-    N6["<b>Learn</b><br/>post-launch review"]
-    N1 --> N2 --> N3 --> N4 --> N5 --> N6
-  end
-  style R1 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  style N4 fill:#DEEBFF,stroke:#0052CC
-  style N5 fill:#DEEBFF,stroke:#0052CC
-  style N6 fill:#DEEBFF,stroke:#0052CC
-  subgraph R2[" "]
-    direction LR
-    N7["<b>Any failed check sends work back to the owner, with a reason</b>"]
-  end
-  style R2 fill:none,stroke:none
-  style N7 fill:#172B4D,color:#fff,stroke:#172B4D
-  N1 ~~~ N7
-  subgraph R3[" "]
-    direction LR
-    N8["<b>Evidence links</b>"]
-    N9["<b>Rollback tried</b>"]
-    N10["<b>Decision recorded</b>"]
-  end
-  style R3 fill:none,stroke:none
-  style N8 fill:#F4F5F7,stroke:#B3BAC5
-  style N9 fill:#F4F5F7,stroke:#B3BAC5
-  style N10 fill:#F4F5F7,stroke:#B3BAC5
-  N7 ~~~ N8
+```flow
+title: Validation to launch
+caption: Any failed check sends the work back to its owner with a reason.
+lanes: Engineering | DevOps and SRE
+stage: Collect
+  lane: Engineering
+  icon: doc
+  purpose: Gather the evidence saved during build.
+  owner: Validation owner
+  artifact: Evidence links
+  gate: Missing evidence sends the work item back to its owner
+  link: 00-delivery-workflow/build-and-quality-gates.md
+stage: Prove
+  lane: Engineering
+  icon: test
+  purpose: Test in a production-like place and check the four questions: does it do the job, is it safe, can we run it, can we undo it.
+  owner: Validation owner
+  artifact: Test, scan and performance results
+  gate: Results map to acceptance criteria
+stage: Review
+  lane: DevOps and SRE
+  icon: review
+  purpose: Hold the production readiness review.
+  owner: SRE
+  artifact: ORR record
+  gate: Review recorded before launch
+stage: Rollout
+  lane: DevOps and SRE
+  icon: cloud
+  purpose: Plan a staged release with bake times and stop conditions, and try the rollback outside production.
+  owner: SRE and engineers
+  artifact: Rollout plan and rollback test record
+  gate: Rollback tried and timed
+stage: Decide
+  lane: DevOps and SRE
+  icon: flag
+  purpose: Make a yes, a no or a yes with conditions, on evidence.
+  owner: Deciding role is TBD
+  artifact: Completed launch checklist and decision record
+  gate: Decision recorded with who, when, evidence and open risks
+stage: Learn
+  lane: Engineering
+  icon: learn
+  purpose: Hold a blameless post-launch review with owned, dated actions.
+  owner: Engineering manager is accountable
+  artifact: Review record and actions
+  gate: Actions owned and dated
+  link: 00-delivery-workflow/workflow-metrics.md
 ```
 
+The sections below cover the evidence, the readiness review, the rollout and the decision in turn.
 
 ## Test evidence
 

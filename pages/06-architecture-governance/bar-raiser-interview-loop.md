@@ -61,6 +61,58 @@ A hire stays for years. A weak hire costs the team in delivery and in morale. A 
 
 The number and length of rounds is TBD with HR.
 
+The flow below shows the five interview rounds and the written debrief that follows, with the Bar Raiser taking the final round and speaking last.
+
+```flow
+title: Interview loop and debrief
+caption: Notes and scores are written before anyone talks; the Bar Raiser speaks last. Click a stage for details.
+lanes: Interviewers | Bar Raiser | Debrief
+stage: Screen
+  lane: Interviewers
+  icon: inbox
+  purpose: Role fit and basics.
+  owner: Recruiter or hiring manager
+stage: Coding and technical depth
+  lane: Interviewers
+  icon: code
+  purpose: Technical depth and working code.
+  owner: Team interviewer
+stage: Design
+  lane: Interviewers
+  icon: design
+  purpose: Design, trade-offs and scale.
+  owner: Senior interviewer
+stage: Ownership and collaboration
+  lane: Interviewers
+  icon: people
+  purpose: Past work, conflict and operations.
+  owner: Manager or peer
+stage: Final round
+  lane: Bar Raiser
+  icon: shield
+  purpose: A raise-the-bar view across all six competencies, probing the weakest evidence.
+  owner: Bar Raiser
+  artifact: Written vote with evidence
+stage: Written scores and notes
+  lane: Debrief
+  icon: doc
+  purpose: Everyone submits scores (1 to 4) and evidence notes before the debrief, without seeing others' scores first.
+  gate: All notes in before the debrief opens
+stage: Debrief
+  lane: Debrief
+  icon: review
+  purpose: The facilitator reads scores without names, interviewers speak in round order with evidence, and the Bar Raiser speaks last and gives the vote.
+  owner: Facilitator
+stage: Decision
+  lane: Debrief
+  icon: check
+  purpose: The group agrees a decision, a level and follow-up, and the hiring manager records it; a no hire vote holds the decision until discussed.
+  owner: Hiring manager
+  artifact: Debrief record
+```
+
+The number and length of rounds is still to be set with HR.
+
 ### Question banks by level
 
 These are examples to show the style. The real bank is kept by the program owner (TBD) and refreshed so questions do not leak.
@@ -116,12 +168,7 @@ Score (1-4): _        Confidence (low/med/high): _
 
 ### Debrief process
 
-1. Everyone submits written scores and notes first.
-2. The facilitator (not the Bar Raiser) opens the debrief and reads the scores without names, competency by competency.
-3. Interviewers speak in order of the round, with evidence.
-4. The Bar Raiser speaks last, adds the final-round evidence and gives the vote.
-5. The group agrees on a decision, a level and any follow-up. The hiring manager records the decision.
-
+The debrief runs as the last three stages of the flow above, and this template records it.
 Debrief template:
 
 ```text

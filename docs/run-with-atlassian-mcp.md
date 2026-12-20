@@ -1,6 +1,6 @@
 # Publishing through the Atlassian MCP (optional)
 
-The primary path is the script (`tools/publish.py`), which needs no AI tool: see the README. This page is the alternative for people who prefer to publish through an MCP client that has the Atlassian connector (Jira and Confluence), for example Claude Code or Claude Desktop.
+The primary path is the script (`tools/publish.py`), which needs no AI tool: see the README. This page is the alternative for people who prefer to publish through an MCP client that has the Atlassian connector (Jira and Confluence), if your company allows one.
 
 ## Prerequisites
 1. A Confluence space you can write to (for example key `ENGHB`). Spaces are created in the Confluence UI: Spaces, Create space. The MCP connector cannot create spaces.

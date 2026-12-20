@@ -108,6 +108,20 @@ Prefer ephemeral per-PR environments built from the same infrastructure-as-code 
 
 ## Trade-offs and decisions
 
+The cards below summarise how to stand in for a dependency or an environment in a test; the table after them keeps the full rules.
+
+```compare
+title: Choose how to test against a dependency
+caption: Each option trades speed against fidelity, so match it to what could break.
+option: Mocks for dependencies | Fast, but mocks drift from reality. | Pure logic with a stable, simple interface | Avoid when the dependency semantics matter (SQL, S3 consistency, retries)
+option: Real dependency in a container | Slower, with high fidelity. | Data access, messaging, serialization | Avoid when the dependency is slow to start or licensed
+option: Emulators such as LocalStack | Fidelity gaps; verify in a real account for those. | AWS API shape and basic behavior | Avoid when IAM, throttling or eventual consistency matter
+option: Full end-to-end on every PR | Slow and flaky; prefer contracts plus post-merge end-to-end. | Small system with a fast suite | Avoid with many services or long journeys
+option: Test in production | Needs strong isolation and tagging. | Confirming real-world behavior with canaries and synthetics | Avoid for destructive or irreversible actions
+```
+
+The full table follows.
+
 | Option | Use when | Avoid when | Cost |
 |---|---|---|---|
 | Mocks for dependencies | Pure logic with a stable, simple interface | The dependency semantics matter (SQL, S3 consistency, retries) | Fast, but mocks drift from reality |

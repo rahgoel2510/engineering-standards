@@ -44,36 +44,39 @@ Scenario: a mobile API serves users on three continents from one region. Median 
 
 ## The request path
 
-**Request path from client to data**
+The flow below follows one request from the client to the data store, with a latency allowance, a timeout and a failure behavior at every hop; below the gateway there are no public addresses.
 
-```mermaid
-flowchart TB
-  subgraph R2[" "]
-    direction LR
-    N1["<i>Each hop has a latency allowance, a timeout and a failure behavior</i><br/><b>Client</b><br/>resolver, TLS"]
-    N2["<b>DNS</b><br/>health-aware answers"]
-    N3["<b>CDN and WAF</b><br/>cache, filter, terminate TLS"]
-    N4["<b>API gateway</b><br/>authN, throttle, route"]
-    N5["<b>Load balancer</b><br/>L7 to services"]
-    N6["<b>Service and data</b><br/>private subnets"]
-    N1 --> N2 --> N3 --> N4 --> N5 --> N6
-  end
-  style R2 fill:none,stroke:none
-  style N1 fill:#DEEBFF,stroke:#0052CC
-  style N2 fill:#DEEBFF,stroke:#0052CC
-  style N3 fill:#DEEBFF,stroke:#0052CC
-  style N4 fill:#DEEBFF,stroke:#0052CC
-  style N5 fill:#DEEBFF,stroke:#0052CC
-  style N6 fill:#DEEBFF,stroke:#0052CC
-  subgraph R3[" "]
-    direction LR
-    N7["<b>Private network, no public IPs below the gateway</b>"]
-  end
-  style R3 fill:none,stroke:none
-  style N7 fill:#172B4D,color:#fff,stroke:#172B4D
-  N1 ~~~ N7
+```flow
+title: Request path from client to data
+caption: Each hop has a latency allowance, a timeout and a failure behavior. Click a stage for details.
+lanes: Internet | Edge | Private network
+stage: Client
+  lane: Internet
+  icon: inbox
+  purpose: The client resolves the name and sets up TLS.
+stage: DNS
+  lane: Internet
+  icon: cloud
+  purpose: Health-aware answers send the client to a healthy endpoint.
+stage: CDN and WAF
+  lane: Edge
+  icon: shield
+  purpose: Cache, filter malicious requests and terminate TLS at the edge.
+stage: API gateway
+  lane: Edge
+  icon: flag
+  purpose: Authenticate, throttle and route the request.
+stage: Load balancer
+  lane: Private network
+  icon: tasks
+  purpose: Spread layer 7 traffic across healthy services.
+stage: Service and data
+  lane: Private network
+  icon: code
+  purpose: Services and data stores sit in private subnets, with no public IPs below the gateway.
 ```
 
+The table below names the AWS and Azure product for each hop.
 
 | Hop | What it does | AWS | Azure |
 |-----|--------------|-----|-------|

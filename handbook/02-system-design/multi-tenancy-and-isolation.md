@@ -51,6 +51,18 @@ Scenario: a B2B analytics product runs all customers on one database with a tena
 | Bridge | Some layers (often compute and edge) | Some layers (often a schema or database per tenant) | Shared service tier, separate database or schema per tenant, or per-tenant queues |
 | Silo | Only the control plane and tooling | Entire stack per tenant: compute, data, network, keys | Account or subscription per tenant, or stack per tenant |
 
+The cards below summarise the three tenancy models; the table after the diagram compares them factor by factor.
+
+```compare
+title: Choose a tenancy model
+caption: Most products mix them, with pool for small tenants and silo or a dedicated cell for large or regulated ones.
+option: Pool | Everything is shared and the tenant is a key or a column. | Lowest cost per tenant; supports thousands to millions of tenants; instant onboarding | High noisy-neighbour risk; all tenants share the blast radius; weak compliance fit
+option: Bridge | Some layers are shared, often compute, with separate data per tenant. | Medium cost; hundreds to thousands of tenants; moderate isolation and compliance fit | Depends on which layers are shared; medium operations complexity
+option: Silo | Each tenant gets an entire stack, with only the control plane shared. | Lowest noisy-neighbour risk; one-tenant blast radius; strong compliance and easy per-tenant restore | Highest cost; tens to hundreds of tenants; N stacks need automation and risk drift
+```
+
+The diagram below shows the same three models from shared to dedicated.
+
 **Isolation models, from shared to dedicated**
 
 ```mermaid

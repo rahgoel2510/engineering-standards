@@ -25,19 +25,19 @@ ICONS = {
 # n, title, one-line tag, what you get, icon, colour, sections on this stop, page to land on
 STOPS = [
     (1, "One way of working", "Every team plans, builds, validates and launches the same way.",
-     "Predictable delivery from PI planning to production.", "route", "#0c66e4",
+     "Predictable delivery, from the quarterly plan to a running service.", "route", "#0c66e4",
      ["00-delivery-workflow"], "00-delivery-workflow/_index.md"),
-    (2, "Standards that stick", "Practices, design and reliability written as rules a machine can check.",
+    (2, "Standards that stick", "Good engineering habits written down as clear rules, each with a way to check it.",
      "Quality that does not depend on who reviews.", "layers", "#6554c0",
      ["01-engineering-practices", "02-system-design", "03-scaling-and-reliability", "05-reference-architectures", "09-templates"],
      "01-engineering-practices/_index.md"),
-    (3, "Move to AWS", "Guardrails first, then waves, with proof before Azure is switched off.",
+    (3, "Move to AWS", "Set the safety rules first, move in small groups, and prove each group works before Azure is switched off.",
      "A safe, governed landing on AWS.", "cloud", "#ff9900",
      ["11-azure-to-aws-migration", "04-aws-cloud-enforcement", "10-azure-cloud-enforcement"], "11-azure-to-aws-migration/_index.md"),
-    (4, "AI-first with Kiro", "Specs before code. Steering and hooks carry our standards. People decide at every gate.",
+    (4, "AI-first with Kiro", "Kiro writes a plan before any code. Written project rules guide the AI, and a person approves at every checkpoint.",
      "Faster delivery without lowering the bar.", "spark", "#8270db",
      ["07-ai-engineering"], "07-ai-engineering/_index.md"),
-    (5, "Decide well", "Hard-to-reverse choices get written reasoning and independent review.",
+    (5, "Decide well", "Choices that are hard to undo are written down with their reasons and reviewed by someone outside the team.",
      "Decisions that last, and reasons that outlive the people.", "compass", "#c9372c",
      ["06-architecture-governance"], "06-architecture-governance/_index.md"),
     (6, "Measure and improve", "One set of numbers with agreed meanings: delivery, quality and developer experience.",
@@ -104,9 +104,9 @@ def render_home(frm, home, by_rel, rel_link, counts: dict, extra_html: str = "")
     gl = href("glossary.md")
     gloss_btn = f'<a class="ln-btn" href="{gl}">Glossary</a>' if gl else ""
     gov = [
-        ("1. Guardrails, not reminders", "Every standard has a level (Must, Should or May) and a stated way it is checked, so a rule does not depend on who is reviewing.", href("01-engineering-practices/_index.md"), "See the standards"),
-        ("2. Match the review to the risk", "A decision that is easy to undo is made quickly by the team. A decision that is hard to undo gets written reasoning and a senior review first.", href("06-architecture-governance/one-way-and-two-way-doors.md"), "See the two kinds of decision"),
-        ("3. Independent review", "A trained reviewer from outside the team applies the same bar to every design, so the bar does not move with the team's schedule.", href("06-architecture-governance/bar-raising.md"), "See how Bar Raisers work"),
+        ("1. Rules that a tool checks, not rules people must remember", "Every standard says how strongly it applies (Must, Should or May) and how it is checked, ideally by an automatic check. A rule that depends on someone remembering it is easily forgotten.", href("01-engineering-practices/_index.md"), "See the standards"),
+        ("2. Match the review to the risk", "A decision that is easy to undo is made quickly by the team. A decision that is hard to undo is written down with its reasons and reviewed by a senior engineer first.", href("06-architecture-governance/one-way-and-two-way-doors.md"), "See the two kinds of decision"),
+        ("3. Independent review", "A trained reviewer from outside the team, called a Bar Raiser, checks every important design against the same standard, so quality does not depend on how busy the team is.", href("06-architecture-governance/bar-raising.md"), "See how Bar Raisers work"),
         ("4. Measure the system, not people", "Measures describe how work flows through teams and never rank individual engineers.", href("08-operating-rhythm-and-metrics/_index.md"), "See the measures"),
         ("5. AI drafts, a person decides", "AI tools such as Kiro and GitHub Copilot may draft work at every stage. A named person accepts or rejects the result.", href("07-ai-engineering/_index.md"), "See the AI-first approach"),
     ]

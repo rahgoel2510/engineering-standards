@@ -67,13 +67,17 @@ Collect the list from the owner teams, then check it against what actually runs.
 
 Each disposition answers one question: how much do we change on the way?
 
-| Disposition | What it means | Pick it when |
-|-------------|---------------|--------------|
-| Rehost | Move as is to equivalent compute on AWS | The system is stable, the date is tight, and it has no Azure-only parts |
-| Replatform | Move with small changes, such as a managed database instead of one on a VM | A managed service removes work with low code change |
-| Refactor | Change the design to fit AWS better | The old design blocks the goal, or an Azure-only feature has no match |
-| Retire | Switch it off, do not move | Nobody uses it, or another system covers it |
-| Retain | Leave it on Azure for now | A hard reason exists, such as a contract, with a review date |
+The cards below compare the five dispositions; the strengths line says when to pick one and the limits line says the watch-out.
+
+```compare
+title: Choose the disposition for a workload
+caption: Each disposition answers how much we change on the way. The default is the cheapest change that meets the date.
+option: Rehost | Move as is to equivalent compute on AWS. | Pick it when: the system is stable; the date is tight; no Azure-only parts | Watch out: if everything is rehost, Azure-only parts stay hidden until cutover week
+option: Replatform | Move with small changes, such as a managed database instead of one on a VM. | Pick it when: a managed service removes work with low code change | Watch out: change only what you must
+option: Refactor | Change the design to fit AWS better. | Pick it when: the old design blocks the goal; an Azure-only feature has no match | Watch out: tempting and slow, so do not refactor everything
+option: Retire | Switch it off and do not move it. | Pick it when: nobody uses it; another system covers it | Watch out: confirm with the owner that nobody uses it
+option: Retain | Leave it on Azure for now. | Pick it when: a hard reason exists, such as a contract, with a review date | Watch out: a retain is not done; it is reported as an open item
+```
 
 Use these questions in order. Stop at the first yes.
 
